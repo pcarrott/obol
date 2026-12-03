@@ -595,7 +595,8 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
             None => (false, false),
         };
 
-        let (lang_item, diagnostic_item) = if let Some(def_id) = item_src.as_def_id() {
+        let (lang_item, diagnostic_item, visible_path) = if let Some(def_id) = item_src.as_def_id()
+        {
             let internal_id = rustc_internal::internal(self.tcx, def_id);
             let lang_item = self
                 .tcx
@@ -605,9 +606,12 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                 .tcx
                 .get_diagnostic_name(internal_id)
                 .map(|name| name.to_ident_string());
-            (lang_item, diagnostic_item)
+            let visible_path = (!internal_id.is_local()).then(|| {
+                rustc_middle::ty::print::with_no_trimmed_paths!(self.tcx.def_path_str(internal_id))
+            });
+            (lang_item, diagnostic_item, visible_path)
         } else {
-            (None, None)
+            (None, None, None)
         };
 
         let name_opacity = self.options.opacity_for_name(&self.translated, &name);
@@ -629,6 +633,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
             opacity,
             lang_item,
             diagnostic_item,
+            visible_path,
             has_errors: false,
         };
         self.cached_item_metas
