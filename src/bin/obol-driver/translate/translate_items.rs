@@ -240,6 +240,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                 opacity: ItemOpacity::Transparent,
                 lang_item: None,
                 diagnostic_item: None,
+                visible_path: None,
                 has_errors: false,
             },
             is_unsafe: false,
