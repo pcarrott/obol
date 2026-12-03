@@ -57,11 +57,10 @@ fn main()
     bb0: {
         storage_live(_0);
         storage_live(_4);
-        _0 = ();
         storage_live(_m);
         storage_live(_2);
         storage_live(_3);
-        _4 = const cast<&'_ ()>(&raw const anon_const_0);
+        _4 = const &anon_const_0.uninit;
         _3 = &(*_4);
         _2 = &(*_3);
         _m = unsize_cast<&'_ (dyn test_crate::Broken), cast<*const ()>(&raw const {vtable}::test_crate::Broken::<()>)>(move _2);
@@ -82,7 +81,7 @@ fn drop_glue::<()>(_1: &'_ mut ())
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }
@@ -95,7 +94,6 @@ pub fn broken::<()>(self: &'_ ())
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

@@ -22,7 +22,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         _1 = bar::<bool>() -> bb1 (unwind: bb2);
     }

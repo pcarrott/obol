@@ -65,7 +65,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(f);
         f = fn_def_to_fn_ptr(const get);
         storage_live(v);

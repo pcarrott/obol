@@ -17,6 +17,7 @@ pub enum Option::<NonNull::<Node::<u8>>> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<Node::<u8>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Node::<u8>> {
   pointer: *const Node::<u8> is !null,
@@ -39,7 +40,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(list);
         list = new::<u8>() -> bb1 (unwind: bb2);
     }

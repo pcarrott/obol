@@ -7,11 +7,11 @@ struct () {}
 #[fundamental]
 #[lang_item(OwnedBox)]
 pub struct Box::<(dyn T), Global> {
-  _0: Unique::<(dyn T)>,
+  _0: BoxRaw::<(dyn T)>,
   _1: Global,
 }
 
-// Full name: alloc::rc::Rc::<(dyn T), Global>
+// Full name: alloc::rcs::rc::Rc::<(dyn T), Global>
 #[diagnostic_item("Rc")]
 pub struct Rc::<(dyn T), Global> {
   ptr: NonNull::<RcInner::<(dyn T)>>,
@@ -20,19 +20,20 @@ pub struct Rc::<(dyn T), Global> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<RcInner::<(dyn T)>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<RcInner::<(dyn T)>> {
   pointer: *const RcInner::<(dyn T)> is !null,
 }
 
-// Full name: alloc::rc::RcInner::<(dyn T)>
+// Full name: alloc::rcs::rc::RcInner::<(dyn T)>
 struct RcInner::<(dyn T)> {
   strong: Cell::<usize>,
   weak: Cell::<usize>,
   value: (dyn T),
 }
 
-// Full name: alloc::sync::Arc::<(dyn T), Global>
+// Full name: alloc::rcs::arc::Arc::<(dyn T), Global>
 #[diagnostic_item("Arc")]
 pub struct Arc::<(dyn T), Global> {
   ptr: NonNull::<ArcInner::<(dyn T)>>,
@@ -41,12 +42,13 @@ pub struct Arc::<(dyn T), Global> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<ArcInner::<(dyn T)>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<ArcInner::<(dyn T)>> {
   pointer: *const ArcInner::<(dyn T)> is !null,
 }
 
-// Full name: alloc::sync::ArcInner::<(dyn T)>
+// Full name: alloc::rcs::arc::ArcInner::<(dyn T)>
 struct ArcInner::<(dyn T)> {
   strong: Atomic::<usize>,
   weak: Atomic::<usize>,
@@ -71,8 +73,8 @@ pub struct Pin::<Box::<(dyn T), Global>> {
 #[lang_item(GlobalAlloc)]
 pub struct Global {}
 
-// Full name: core::ptr::unique::Unique::<(dyn T)>
-pub struct Unique::<(dyn T)> {
+// Full name: alloc::boxed::BoxRaw::<(dyn T)>
+struct BoxRaw::<(dyn T)> {
   pointer: NonNull::<(dyn T)>,
   _marker: PhantomData::<(dyn T)>,
 }
@@ -98,6 +100,7 @@ pub struct Atomic::<usize> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<(dyn T)>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<(dyn T)> {
   pointer: *const (dyn T) is !null,
@@ -142,7 +145,6 @@ pub fn call_box(x: Box::<(dyn T), Global>)
     bb0: {
         storage_live(_0);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         _2 = move x;
         storage_live(_3);
@@ -173,7 +175,6 @@ pub fn call_rc(x: Rc::<(dyn T), Global>)
     bb0: {
         storage_live(_0);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         _2 = move x;
         storage_live(_3);
@@ -204,7 +205,6 @@ pub fn call_arc(x: Arc::<(dyn T), Global>)
     bb0: {
         storage_live(_0);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         _2 = move x;
         storage_live(_3);
@@ -235,7 +235,6 @@ pub fn call_pin_mut(x: Pin::<&'_ mut (dyn T)>)
     bb0: {
         storage_live(_0);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         _2 = move x;
         storage_live(_3);
@@ -266,7 +265,6 @@ pub fn call_pin_box(x: Pin::<Box::<(dyn T), Global>>)
     bb0: {
         storage_live(_0);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         _2 = move x;
         storage_live(_3);

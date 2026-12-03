@@ -14,7 +14,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(ptr);
         ptr = null::<()>() -> bb1 (unwind: bb2);
     }

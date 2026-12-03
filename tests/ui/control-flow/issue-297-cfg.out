@@ -34,12 +34,14 @@ struct str {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -113,6 +115,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -129,6 +132,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -270,7 +274,7 @@ fn f1(a: &'_ [u8]) -> usize
         _6 = const 0usize;
         _7 = noretag copy a.metadata;
         _8 = copy _6 < copy _7;
-        assert assert(move _8 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb18);
+        assert assert(move _8 == true) (bounds_check) -> bb1 (unwind: bb18);
     }
 
     bb1: {
@@ -288,7 +292,7 @@ fn f1(a: &'_ [u8]) -> usize
         _11 = const 1usize;
         _12 = noretag copy a.metadata;
         _13 = copy _11 < copy _12;
-        assert assert(move _13 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb3 (unwind: bb10);
+        assert assert(move _13 == true) (bounds_check) -> bb3 (unwind: bb10);
     }
 
     bb3: {
@@ -304,7 +308,7 @@ fn f1(a: &'_ [u8]) -> usize
     }
 
     bb5: {
-        assert assert(move _14._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb7);
+        assert assert(move _14._1 == false) (overflow) -> bb6 (unwind: bb7);
     }
 
     bb6: {
@@ -350,7 +354,7 @@ fn f1(a: &'_ [u8]) -> usize
     }
 
     bb14: {
-        assert assert(move _15._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb15 (unwind: bb16);
+        assert assert(move _15._1 == false) (overflow) -> bb15 (unwind: bb16);
     }
 
     bb15: {
@@ -529,7 +533,7 @@ fn f2(a: &'_ [u8], result: &'_ mut [i16]) -> usize
         _18 = const 0usize;
         _19 = noretag copy bytes.metadata;
         _20 = copy _18 < copy _19;
-        assert assert(move _20 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb7 (unwind: bb42);
+        assert assert(move _20 == true) (bounds_check) -> bb7 (unwind: bb42);
     }
 
     bb7: {
@@ -543,7 +547,7 @@ fn f2(a: &'_ [u8], result: &'_ mut [i16]) -> usize
         _23 = const 1usize;
         _24 = noretag copy bytes.metadata;
         _25 = copy _23 < copy _24;
-        assert assert(move _25 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb8 (unwind: bb41);
+        assert assert(move _25 == true) (bounds_check) -> bb8 (unwind: bb41);
     }
 
     bb8: {
@@ -557,7 +561,7 @@ fn f2(a: &'_ [u8], result: &'_ mut [i16]) -> usize
         _28 = const 2usize;
         _29 = noretag copy bytes.metadata;
         _30 = copy _28 < copy _29;
-        assert assert(move _30 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb9 (unwind: bb40);
+        assert assert(move _30 == true) (bounds_check) -> bb9 (unwind: bb40);
     }
 
     bb9: {
@@ -574,7 +578,7 @@ fn f2(a: &'_ [u8], result: &'_ mut [i16]) -> usize
         storage_dead(_34);
         _35 = cast<u32>(const 8i32);
         _36 = move _35 < const 16u32;
-        assert assert(move _36 == true) (overflow) (panic_fn: panic_const_shl_overflow) -> bb10 (unwind: bb39);
+        assert assert(move _36 == true) (overflow) -> bb10 (unwind: bb39);
     }
 
     bb10: {
@@ -591,7 +595,7 @@ fn f2(a: &'_ [u8], result: &'_ mut [i16]) -> usize
         _40 = copy b3;
         _41 = cast<u32>(const 4i32);
         _42 = move _41 < const 16u32;
-        assert assert(move _42 == true) (overflow) (panic_fn: panic_const_shl_overflow) -> bb11 (unwind: bb38);
+        assert assert(move _42 == true) (overflow) -> bb11 (unwind: bb38);
     }
 
     bb11: {
@@ -602,7 +606,7 @@ fn f2(a: &'_ [u8], result: &'_ mut [i16]) -> usize
         _44 = copy b2;
         _45 = cast<u32>(const 4i32);
         _46 = move _45 < const 16u32;
-        assert assert(move _46 == true) (overflow) (panic_fn: panic_const_shr_overflow) -> bb12 (unwind: bb37);
+        assert assert(move _46 == true) (overflow) -> bb12 (unwind: bb37);
     }
 
     bb12: {
@@ -637,7 +641,7 @@ fn f2(a: &'_ [u8], result: &'_ mut [i16]) -> usize
         _54 = &raw const (*result) with_metadata(read result.metadata);
         _55 = noretag copy _54.metadata;
         _56 = copy _53 < copy _55;
-        assert assert(move _56 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb15 (unwind: bb20);
+        assert assert(move _56 == true) (bounds_check) -> bb15 (unwind: bb20);
     }
 
     bb15: {
@@ -648,7 +652,7 @@ fn f2(a: &'_ [u8], result: &'_ mut [i16]) -> usize
     }
 
     bb16: {
-        assert assert(move _57._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb17 (unwind: bb18);
+        assert assert(move _57._1 == false) (overflow) -> bb17 (unwind: bb18);
     }
 
     bb17: {
@@ -713,7 +717,7 @@ fn f2(a: &'_ [u8], result: &'_ mut [i16]) -> usize
         _64 = &raw const (*result) with_metadata(read result.metadata);
         _65 = noretag copy _64.metadata;
         _66 = copy _63 < copy _65;
-        assert assert(move _66 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb27 (unwind: bb32);
+        assert assert(move _66 == true) (bounds_check) -> bb27 (unwind: bb32);
     }
 
     bb27: {
@@ -724,7 +728,7 @@ fn f2(a: &'_ [u8], result: &'_ mut [i16]) -> usize
     }
 
     bb28: {
-        assert assert(move _67._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb29 (unwind: bb30);
+        assert assert(move _67._1 == false) (overflow) -> bb29 (unwind: bb30);
     }
 
     bb29: {
@@ -825,7 +829,7 @@ fn panic_bounds_check(_1: usize, _2: usize) -> !
 
 // Full name: core::intrinsics::add_with_overflow::<usize>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<usize>(x_1: usize, y_2: usize) -> (usize, bool)
+pub fn add_with_overflow::<usize>(_1: usize, _2: usize) -> (usize, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_add_overflow
@@ -1166,7 +1170,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -1325,10 +1329,10 @@ pub fn split_at::<u8>(self: &'_ [u8], mid: usize) -> (&'_ [u8], &'_ [u8])
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -1369,7 +1373,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::integer_min::{fallback}::<usize>
 #[miri::intrinsic_fallback_is_spec]
@@ -1417,7 +1421,7 @@ pub fn {fallback}::<usize>(a: usize, b: usize) -> usize
     }
 
     bb5: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -1574,13 +1578,13 @@ fn core::slice::{[T]}::split_at_unchecked::precondition_check(mid: usize, len: u
         storage_live(_0);
         storage_live(msg);
         storage_live(_5);
-        _0 = ();
         storage_live(_3);
         _3 = copy mid <= copy len;
         if move _3 -> bb1 else -> bb2;
     }
 
     bb1: {
+        _0 = const ();
         storage_dead(_3);
         return;
     }
@@ -1657,7 +1661,6 @@ fn core::slice::raw::from_raw_parts::precondition_check(data: *mut (), size: usi
         storage_live(_0);
         storage_live(msg);
         storage_live(_9);
-        _0 = ();
         storage_live(_5);
         storage_live(ptr);
         ptr = cast<*const ()>(copy data);
@@ -1708,6 +1711,7 @@ fn core::slice::raw::from_raw_parts::precondition_check(data: *mut (), size: usi
     }
 
     bb7: {
+        _0 = const ();
         storage_dead(_7);
         storage_dead(_5);
         return;
@@ -1763,7 +1767,7 @@ fn core::slice::raw::from_raw_parts::precondition_check(data: *mut (), size: usi
     }
 
     bb13: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -1796,7 +1800,7 @@ pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -1902,6 +1906,11 @@ pub fn is_aligned_to::<()>(self: *const (), align: usize) -> bool
     }
 }
 
+// Full name: core::panicking::panic_cannot_unwind
+#[lang_item(PanicCannotUnwind)]
+fn panic_cannot_unwind() -> !
+= <missing>
+
 // Full name: core::panicking::panic_nounwind_fmt::compiletime
 #[track_caller]
 fn compiletime(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
@@ -1926,7 +1935,7 @@ fn compiletime(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
 
 // Full name: core::intrinsics::ctpop::<usize>
 #[rustc_intrinsic]
-pub fn ctpop::<usize>(x_1: usize) -> u32
+pub fn ctpop::<usize>(_1: usize) -> u32
 = <intrinsic:ctpop>
 
 // Full name: core::cmp::impls::{impl PartialOrd<usize> for usize}::lt

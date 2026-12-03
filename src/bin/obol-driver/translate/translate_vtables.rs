@@ -137,6 +137,7 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
         let ty = Self::vtable_global_ty(&principal);
         let value = ConstantExpr::new(ConstantExprKind::Array(entries), ty.clone());
         let self_ty = self.translate_ty(span, from_ty)?;
+        let trait_ref = self.translate_principal_ref(span, from_ty, &principal)?;
         let impl_ref = TraitImplRef {
             id: self.register_vtable_impl(span, from_ty, principal),
             generics: Box::new(GenericArgs::empty()),
@@ -151,6 +152,7 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
             global_kind: GlobalKind::VTable,
             src: GlobalSource::VTableInstance {
                 self_ty,
+                trait_ref,
                 impl_ref: Some(impl_ref),
             },
             ty,
@@ -241,7 +243,7 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
         let tcx = self.t_ctx.tcx;
         let internal = rustc_public::rustc_internal::internal(tcx, trait_ref);
         rustc_trait_selection::traits::supertraits(tcx, mty::Binder::dummy(internal))
-            .map(|sup| tcx.instantiate_bound_regions_with_erased(sup))
+            .map(|sup| tcx.instantiate_bound_regions_with_erased(sup.skip_normalization()))
             .filter(|sup| {
                 *sup != internal
                     && !tcx.trait_is_auto(sup.def_id)

@@ -40,7 +40,6 @@ fn {impl test_crate::Trait for i32}::consume(self: &'_ i32)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -54,7 +53,6 @@ fn another(self: &'_ i32)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -77,7 +75,6 @@ fn main()
         storage_live(_0);
         storage_live(_6);
         storage_live(_8);
-        _0 = ();
         storage_live(b);
         storage_live(_2);
         storage_live(_3);
@@ -121,7 +118,7 @@ fn drop_glue::<i32>(_1: &'_ mut i32)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }

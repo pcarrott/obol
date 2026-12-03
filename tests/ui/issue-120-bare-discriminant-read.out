@@ -50,12 +50,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -104,6 +106,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -120,6 +123,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -165,6 +169,7 @@ const anon_const_2: [u8; 29usize] = [97u8, 115u8, 115u8, 101u8, 114u8, 116u8, 10
 // Full name: anon_const_3
 const anon_const_3: isize = 0isize
 
+#[lang_item(Debug)]
 #[diagnostic_item("Debug")]
 vtable {vtable}::core::fmt::Debug::<&'_ isize>: [*const (); 4usize] = [cast<*const ()>(fnptr(drop_glue::<&'_ isize>)), no-provenance 8, no-provenance 8, cast<*const ()>(fnptr({impl core::fmt::Debug for &'_ T}::fmt::<'_, isize>))]
 
@@ -174,6 +179,7 @@ vtable unknown_trait::<&'_ isize>: [*const (); 3usize] = [cast<*const ()>(fnptr(
 // Full name: FakeTrait
 trait FakeTrait
 
+#[lang_item(Debug)]
 #[diagnostic_item("Debug")]
 trait core::fmt::Debug
 
@@ -193,7 +199,7 @@ trait Display
 
 // Full name: {impl core::fmt::Debug for &'_ isize}
 impl core::fmt::Debug for &'_ isize {
-    proof ImpliedClause0: (&'_ isize: FakeTrait) = {impl FakeTrait for &'_ isize}
+    proof ImpliedClause0: (&'_ isize: FakeTrait) = impl_FakeTrait_for_ref
     vtable: {vtable}::core::fmt::Debug::<&'_ isize>
 }
 
@@ -223,7 +229,7 @@ impl "impl_Display_for_isize" Display for isize {
 }
 
 // Full name: {impl FakeTrait for &'_ isize}
-impl FakeTrait for &'_ isize {
+impl "impl_FakeTrait_for_ref" FakeTrait for &'_ isize {
     vtable: unknown_trait::<&'_ isize>
 }
 
@@ -286,7 +292,6 @@ fn main()
         storage_live(_0);
         storage_live(_49);
         storage_live(_50);
-        _0 = ();
         storage_live(x);
         x = Option::<u32>::Some { _0: const 42u32 };
         storage_live(_2);
@@ -742,7 +747,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -803,10 +808,10 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 fn assert_failed_inner(_1: AssertKind, _2: &'_ (dyn core::fmt::Debug), _3: &'_ (dyn core::fmt::Debug), _4: Option::<Arguments::<'_>>) -> !
 = <missing>
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -847,7 +852,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]
@@ -868,7 +873,7 @@ fn drop_glue::<&'_ isize>(_1: &'_ mut &'_ isize)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }

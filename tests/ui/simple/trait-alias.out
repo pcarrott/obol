@@ -42,7 +42,6 @@ fn use_alias()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         _2 = Struct {  };
@@ -71,7 +70,6 @@ fn takes_alias::<Struct>(x: Struct)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = &x;

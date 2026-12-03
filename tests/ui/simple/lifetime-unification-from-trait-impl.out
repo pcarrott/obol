@@ -10,7 +10,7 @@ trait FakeTrait
 trait Convert
 
 // Full name: test_crate::{impl Convert<&'_ [u8; 4usize]> for &'_ u32}
-impl<'a> Convert<&'_ [u8; 4usize]> for &'_ u32 {
+impl<'a> "impl_Convert_ref_for_ref" Convert<&'_ [u8; 4usize]> for &'_ u32 {
     vtable: unknown // obol doesn't translate trait impl vtables
 }
 

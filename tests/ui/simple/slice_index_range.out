@@ -39,6 +39,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -59,12 +60,14 @@ pub enum Result::<(), Error> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -121,6 +124,7 @@ pub struct FormattingOptions {
 pub struct Error {}
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -295,7 +299,7 @@ pub fn {impl SliceIndex<[T]> for RangeInclusive::<usize>}::index::<u8>(self_1: R
         storage_live(_7);
         storage_live(_8);
         _8 = copy end;
-        _7 = move _8 < copy len;
+        _7 = copy len > move _8;
         if move _7 -> bb1 else -> bb6;
     }
 
@@ -1034,7 +1038,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -1090,10 +1094,10 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -1133,7 +1137,7 @@ fn core::panic::panic_info::{PanicInfo::<'_>}::new::<'_>(message: &'_ Arguments:
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]

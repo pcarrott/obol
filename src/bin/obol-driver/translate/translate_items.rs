@@ -243,6 +243,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                 has_errors: false,
             },
             is_unsafe: false,
+            is_auto: false,
             generics: GenericParams::empty(),
             implied_clauses: vec![].into(),
             consts: IndexMap::new(),
@@ -551,7 +552,7 @@ impl ItemTransCtx<'_, '_> {
         match exported {
             ExportedFns::None => LinkedExtern::Unlinked,
             ExportedFns::Strong(def_id) => LinkedExtern::StronglyLinked(fun_ref(def_id)),
-            ExportedFns::Weak(def_id) => LinkedExtern::WeaklyLinked(fun_ref(def_id)),
+            ExportedFns::Weak(def_id) => LinkedExtern::WeaklyLinked(vec![fun_ref(def_id)]),
             ExportedFns::AllocatorShim(def_id) => LinkedExtern::AllocatorShim(fun_ref(def_id)),
             ExportedFns::Many => {
                 register_error!(
@@ -861,6 +862,7 @@ impl ItemTransCtx<'_, '_> {
     ) -> Result<TraitDecl, Error> {
         let internal = rustc_public::rustc_internal::internal(self.t_ctx.tcx, trait_def_id);
         let is_unsafe = self.t_ctx.tcx.trait_def(internal).safety.is_unsafe();
+        let is_auto = self.t_ctx.tcx.trait_is_auto(internal);
         let impl_restriction = match self.t_ctx.tcx.trait_def(internal).impl_restriction {
             rustc_middle::ty::RestrictionKind::Unrestricted => ImplRestriction::Unrestricted,
             rustc_middle::ty::RestrictionKind::Restricted(mod_id, _) => {
@@ -876,6 +878,7 @@ impl ItemTransCtx<'_, '_> {
             src: TraitDeclSource::Normal,
             impl_restriction,
             is_unsafe,
+            is_auto,
             generics: GenericParams::empty(),
             implied_clauses: vec![].into(),
             consts: IndexMap::new(),

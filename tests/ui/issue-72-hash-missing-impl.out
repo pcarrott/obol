@@ -34,7 +34,6 @@ fn main()
     bb0: {
         storage_live(_0);
         storage_live(_6);
-        _0 = ();
         storage_live(hasher);
         hasher = DefaultHasher {  };
         storage_live(_2);
@@ -72,7 +71,6 @@ pub fn hash::<DefaultHasher>(self: &'_ u32, _state: &'_ mut DefaultHasher)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

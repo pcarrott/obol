@@ -22,7 +22,6 @@ pub fn test1(map: HashMap::<()>)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = move map;
@@ -55,7 +54,6 @@ pub fn test2(map: HashMap::<()>)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = move map;
@@ -86,7 +84,6 @@ pub fn top_level_get::<(), ()>(_x: HashMap::<()>, _k: ())
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -101,7 +98,6 @@ pub fn get::<(), ()>(_x: HashMap::<()>, _k: ())
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

@@ -38,11 +38,12 @@ pub struct FormattingOptions {
 // Full name: core::fmt::Error
 pub struct Error {}
 
-#[diagnostic_item("Debug")]
-vtable {vtable}::core::fmt::Debug::<u32>: [*const (); 4usize] = [cast<*const ()>(fnptr(drop_glue::<u32>)), no-provenance 4, no-provenance 4, cast<*const ()>(fnptr({impl core::fmt::Debug for u32}::fmt))]
-
 // Full name: anon_const_0
 const anon_const_0: [u8; 43usize] = [99u8, 97u8, 108u8, 108u8, 101u8, 100u8, 32u8, 96u8, 82u8, 101u8, 115u8, 117u8, 108u8, 116u8, 58u8, 58u8, 117u8, 110u8, 119u8, 114u8, 97u8, 112u8, 40u8, 41u8, 96u8, 32u8, 111u8, 110u8, 32u8, 97u8, 110u8, 32u8, 96u8, 69u8, 114u8, 114u8, 96u8, 32u8, 118u8, 97u8, 108u8, 117u8, 101u8]
+
+#[lang_item(Debug)]
+#[diagnostic_item("Debug")]
+vtable {vtable}::core::fmt::Debug::<u32>: [*const (); 4usize] = [cast<*const ()>(fnptr(drop_glue::<u32>)), no-provenance 4, no-provenance 4, cast<*const ()>(fnptr({impl core::fmt::Debug for u32}::fmt))]
 
 // Full name: {vtable}::unknown_trait::<u32>
 vtable unknown_trait::<u32>: [*const (); 3usize] = [cast<*const ()>(fnptr(drop_glue::<u32>)), no-provenance 4, no-provenance 4]
@@ -50,6 +51,7 @@ vtable unknown_trait::<u32>: [*const (); 3usize] = [cast<*const ()>(fnptr(drop_g
 // Full name: FakeTrait
 trait FakeTrait
 
+#[lang_item(Debug)]
 #[diagnostic_item("Debug")]
 trait core::fmt::Debug
 
@@ -129,8 +131,6 @@ pub fn core::result::{Result::<_, _>}::unwrap::<u32, u32>(self: Result::<u32, u3
     let mut _2: isize; // anonymous local
     let e: u32; // local
     let mut _4: !; // anonymous local
-    let mut _5: &'_ (dyn core::fmt::Debug); // anonymous local
-    let _6: &'_ u32; // anonymous local
 
     bb0: {
         storage_live(t);
@@ -148,11 +148,7 @@ pub fn core::result::{Result::<_, _>}::unwrap::<u32, u32>(self: Result::<u32, u3
     bb2: {
         storage_live(e);
         e = move (self as variant Result::<u32, u32>::Err)._0;
-        storage_live(_5);
-        storage_live(_6);
-        _6 = &e;
-        _5 = unsize_cast<&'_ (dyn core::fmt::Debug), cast<*const ()>(&raw const {vtable}::core::fmt::Debug::<u32>)>(copy _6);
-        _4 = unwrap_failed(const unsize_cast<&'_ str, 43usize>(&raw const anon_const_0), move _5) -> bb3 (unwind: bb4);
+        _4 = unwrap_failed::<u32>(const unsize_cast<&'_ str, 43usize>(&raw const anon_const_0), move e) -> bb3 (unwind: bb4);
     }
 
     bb3: {
@@ -168,9 +164,37 @@ pub fn core::result::{Result::<_, _>}::unwrap::<u32, u32>(self: Result::<u32, u3
     }
 }
 
-// Full name: core::result::unwrap_failed
+// Full name: core::result::unwrap_failed::<u32>
 #[track_caller]
-fn unwrap_failed(_1: &'_ str, _2: &'_ (dyn core::fmt::Debug)) -> !
+fn unwrap_failed::<u32>(msg: &'_ str, error: u32) -> !
+{
+    let mut _0: !; // return
+    let msg: &'_ str; // arg #1
+    let error: u32; // arg #2
+    let mut _3: &'_ (dyn core::fmt::Debug); // anonymous local
+    let _4: &'_ u32; // anonymous local
+
+    bb0: {
+        storage_live(_0);
+        storage_live(_3);
+        storage_live(_4);
+        _4 = &error;
+        _3 = unsize_cast<&'_ (dyn core::fmt::Debug), cast<*const ()>(&raw const {vtable}::core::fmt::Debug::<u32>)>(copy _4);
+        _0 = unwrap_failed_inner(move msg, move _3) -> bb1 (unwind: bb2);
+    }
+
+    bb1: {
+        undefined_behavior;
+    }
+
+    bb2: {
+        unwind_continue;
+    }
+}
+
+// Full name: core::result::unwrap_failed::unwrap_failed_inner
+#[track_caller]
+fn unwrap_failed_inner(_1: &'_ str, _2: &'_ (dyn core::fmt::Debug)) -> !
 = <missing>
 
 // Full name: core::ptr::drop_glue::<u32>
@@ -182,7 +206,7 @@ fn drop_glue::<u32>(_1: &'_ mut u32)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }

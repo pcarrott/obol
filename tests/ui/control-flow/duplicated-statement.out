@@ -27,12 +27,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -81,6 +83,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -97,6 +100,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -177,7 +181,7 @@ fn rej_sample(a: &'_ [u8]) -> usize
         _6 = const 0usize;
         _7 = noretag copy a.metadata;
         _8 = copy _6 < copy _7;
-        assert assert(move _8 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb18);
+        assert assert(move _8 == true) (bounds_check) -> bb1 (unwind: bb18);
     }
 
     bb1: {
@@ -195,7 +199,7 @@ fn rej_sample(a: &'_ [u8]) -> usize
         _11 = const 1usize;
         _12 = noretag copy a.metadata;
         _13 = copy _11 < copy _12;
-        assert assert(move _13 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb3 (unwind: bb10);
+        assert assert(move _13 == true) (bounds_check) -> bb3 (unwind: bb10);
     }
 
     bb3: {
@@ -211,7 +215,7 @@ fn rej_sample(a: &'_ [u8]) -> usize
     }
 
     bb5: {
-        assert assert(move _14._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb7);
+        assert assert(move _14._1 == false) (overflow) -> bb6 (unwind: bb7);
     }
 
     bb6: {
@@ -249,7 +253,7 @@ fn rej_sample(a: &'_ [u8]) -> usize
     }
 
     bb13: {
-        assert assert(move _15._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb14 (unwind: bb16);
+        assert assert(move _15._1 == false) (overflow) -> bb14 (unwind: bb16);
     }
 
     bb14: {
@@ -288,7 +292,7 @@ fn panic_bounds_check(_1: usize, _2: usize) -> !
 
 // Full name: core::intrinsics::add_with_overflow::<usize>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<usize>(x_1: usize, y_2: usize) -> (usize, bool)
+pub fn add_with_overflow::<usize>(_1: usize, _2: usize) -> (usize, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_add_overflow
@@ -396,7 +400,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -452,10 +456,10 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -496,7 +500,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]

@@ -4,6 +4,7 @@
 struct () {}
 
 // Full name: core::num::nonzero::NonZero::<u32>
+#[rustc_nonnull_optimization_guaranteed]
 #[diagnostic_item("NonZero")]
 pub struct NonZero::<u32> {
   _0: NonZeroU32Inner,
@@ -43,18 +44,13 @@ struct RawVec::<u32, Global> {
 
 // Full name: alloc::raw_vec::RawVecInner::<Global>
 struct RawVecInner::<Global> {
-  ptr: Unique::<u8>,
+  ptr: NonNull::<u8>,
   cap: UsizeNoHighBit,
   alloc: Global,
 }
 
-// Full name: core::ptr::unique::Unique::<u8>
-pub struct Unique::<u8> {
-  pointer: NonNull::<u8>,
-  _marker: PhantomData::<u8>,
-}
-
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
@@ -64,10 +60,6 @@ pub struct NonNull::<u8> {
 pub struct Alignment {
   _inner_repr_trick: AlignmentEnum,
 }
-
-// Full name: core::marker::PhantomData::<u8>
-#[lang_item(PhantomData)]
-pub struct PhantomData::<u8> {}
 
 // Full name: core::num::niche_types::UsizeNoHighBit
 pub struct UsizeNoHighBit {
@@ -107,6 +99,7 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -218,6 +211,7 @@ pub enum Result::<!, TryReserveError> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<[u8]>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<[u8]> {
   pointer: *const [u8] is !null,
@@ -378,13 +372,6 @@ pub enum Option::<NonNull::<u8>> {
   Some { _0: NonNull::<u8> },
 }
 
-// Full name: core::result::Result::<!, AllocError>
-#[diagnostic_item("Result")]
-pub enum Result::<!, AllocError> {
-  Ok { _0: ! },
-  Err { _0: AllocError },
-}
-
 // Full name: core::alloc::AllocError
 pub struct AllocError {}
 
@@ -412,6 +399,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -421,6 +409,13 @@ pub struct NonNull::<str> {
 #[lang_item(PhantomData)]
 pub struct PhantomData::<&'_ str> {}
 
+// Full name: core::result::Result::<!, AllocError>
+#[diagnostic_item("Result")]
+pub enum Result::<!, AllocError> {
+  Ok { _0: ! },
+  Err { _0: AllocError },
+}
+
 // Full name: core::fmt::rt::ArgumentType::<'_>
 enum ArgumentType::<'_> {
   Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>, _lifetime: PhantomData::<&'_ ()> },
@@ -428,6 +423,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -585,7 +581,6 @@ pub fn test_new_non_zero_u32(x: u32) -> NonZero::<u32>
 }
 
 // Full name: test_crate::test_vec_push
-#[allow(clippy::vec_init_then_push)]
 pub fn test_vec_push()
 {
     let mut _0: (); // return
@@ -603,7 +598,6 @@ pub fn test_vec_push()
         storage_live(_5);
         storage_live(_6);
         storage_live(_7);
-        _0 = ();
         storage_live(v);
         v = alloc::vec::{Vec::<_, Global>}::new::<u32>() -> bb1 (unwind: bb7);
     }
@@ -638,7 +632,7 @@ pub fn test_vec_push()
     }
 
     bb6: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 
     bb7: {
@@ -682,7 +676,6 @@ pub fn incr(rc: &'_ mut Cell::<u32>)
     bb0: {
         storage_live(_0);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = &two-phase-mut (*rc);
@@ -695,7 +688,7 @@ pub fn incr(rc: &'_ mut Cell::<u32>)
     }
 
     bb2: {
-        assert assert(move _4._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb3 (unwind: bb4);
+        assert assert(move _4._1 == false) (overflow) -> bb3 (unwind: bb4);
     }
 
     bb3: {
@@ -776,18 +769,14 @@ pub fn alloc::vec::{Vec::<_, Global>}::new::<u32>() -> Vec::<u32, Global>
     let mut _0: Vec::<u32, Global>; // return
     let mut _1: RawVec::<u32, Global>; // anonymous local
     let mut _2: RawVecInner::<Global>; // anonymous local
-    let _3: Unique::<u8>; // anonymous local
-    let mut _4: NonNull::<u8>; // anonymous local
+    let _3: NonNull::<u8>; // anonymous local
 
     bb0: {
         storage_live(_0);
         storage_live(_1);
         storage_live(_2);
         storage_live(_3);
-        storage_live(_4);
-        _4 = transmute<NonNull::<u8>>(const ALIGNMENT::<u32>);
-        _3 = Unique::<u8> { pointer: copy _4, _marker: const PhantomData::<u8> {  } };
-        storage_dead(_4);
+        _3 = transmute<NonNull::<u8>>(const ALIGNMENT::<u32>);
         _2 = RawVecInner::<Global> { ptr: copy _3, cap: const UsizeNoHighBit { _0: 0usize }, alloc: const Global {  } };
         storage_dead(_3);
         _1 = RawVec::<u32, Global> { inner: move _2, _marker: const PhantomData::<u32> {  } };
@@ -808,13 +797,13 @@ pub fn push::<u32, Global>(self: &'_ mut Vec::<u32, Global>, value: u32)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_3);
         _3 = push_mut::<u32, Global>(move self, move value) -> bb1 (unwind: bb2);
     }
 
     bb1: {
         storage_dead(_3);
+        _0 = const ();
         return;
     }
 
@@ -844,7 +833,6 @@ fn drop_glue::<Vec::<u32, Global>>(_1: &'_ mut Vec::<u32, Global>)
         storage_live(_5);
         storage_live(_6);
         storage_live(_7);
-        _0 = ();
         _2 = &mut (*_1);
         _3 = {impl Drop for Vec::<_, _>}::drop::<u32, Global>(move _2) -> bb1 (unwind: bb4);
     }
@@ -855,6 +843,7 @@ fn drop_glue::<Vec::<u32, Global>>(_1: &'_ mut Vec::<u32, Global>)
     }
 
     bb2: {
+        _0 = const ();
         return;
     }
 
@@ -872,9 +861,14 @@ fn drop_glue::<Vec::<u32, Global>>(_1: &'_ mut Vec::<u32, Global>)
     }
 
     bb6: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 }
+
+// Full name: core::panicking::panic_in_cleanup
+#[lang_item(PanicInCleanup)]
+fn panic_in_cleanup() -> !
+= <missing>
 
 // Full name: core::cell::{Cell::<_>}::get::<u32>
 pub fn get::<u32>(self: &'_ Cell::<u32>) -> u32
@@ -912,7 +906,7 @@ pub fn get_mut::<u32>(self: &'_ mut Cell::<u32>) -> &'_ mut u32
 
 // Full name: core::intrinsics::add_with_overflow::<u32>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<u32>(x_1: u32, y_2: u32) -> (u32, bool)
+pub fn add_with_overflow::<u32>(_1: u32, _2: u32) -> (u32, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_add_overflow
@@ -1040,7 +1034,7 @@ pub fn push_mut::<u32, Global>(self_1: &'_ mut Vec::<u32, Global>, value: u32) -
         storage_dead(_4);
         storage_live(self_9);
         storage_live(_12);
-        _12 = copy (*self_1).buf.inner.ptr.pointer;
+        _12 = copy (*self_1).buf.inner.ptr;
         self_9 = transmute<*mut u32>(copy _12);
         storage_dead(_12);
         storage_live(_13);
@@ -1071,11 +1065,10 @@ pub fn {impl Drop for Vec::<_, _>}::drop::<u32, Global>(self_1: &'_ mut Vec::<u3
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(self_2);
         storage_live(self_3);
         storage_live(_5);
-        _5 = copy (*self_1).buf.inner.ptr.pointer;
+        _5 = copy (*self_1).buf.inner.ptr;
         self_3 = transmute<*mut u32>(copy _5);
         storage_dead(_5);
         storage_live(len);
@@ -1112,12 +1105,12 @@ fn drop_glue::<RawVec::<u32, Global>>(_1: &'_ mut RawVec::<u32, Global>)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &mut (*_1);
         _3 = {impl Drop for RawVec::<_, _>}::drop::<u32, Global>(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -1198,7 +1191,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -1308,7 +1301,6 @@ fn grow_one::<u32, Global>(self_1: &'_ mut RawVec::<u32, Global>)
     bb0: {
         storage_live(_0);
         storage_live(_8);
-        _0 = ();
         storage_live(self_2);
         self_2 = &two-phase-mut (*self_1).inner;
         storage_live(_6);
@@ -1343,6 +1335,7 @@ fn grow_one::<u32, Global>(self_1: &'_ mut RawVec::<u32, Global>)
 
     bb5: {
         storage_dead(_3);
+        _0 = const ();
         storage_dead(_6);
         storage_dead(self_2);
         return;
@@ -1366,7 +1359,7 @@ fn drop_glue::<[u32]>(_1: &'_ mut [u32])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }
@@ -1380,7 +1373,6 @@ pub fn {impl Drop for RawVec::<_, _>}::drop::<u32, Global>(self: &'_ mut RawVec:
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         _2 = &two-phase-mut (*self).inner;
         _0 = alloc::raw_vec::{RawVecInner::<_>}::deallocate::<Global>(move _2, const LAYOUT::<u32>) -> bb1 (unwind: bb2);
@@ -1396,10 +1388,10 @@ pub fn {impl Drop for RawVec::<_, _>}::drop::<u32, Global>(self: &'_ mut RawVec:
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -1439,7 +1431,7 @@ fn core::panic::panic_info::{PanicInfo::<'_>}::new::<'_>(message: &'_ Arguments:
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: alloc::raw_vec::{RawVecInner::<_>}::grow_amortized::<Global>
 fn grow_amortized::<Global>(self_1: &'_ mut RawVecInner::<Global>, len: usize, additional: usize, elem_layout: Layout) -> Result::<(), TryReserveError>
@@ -1483,16 +1475,15 @@ fn grow_amortized::<Global>(self_1: &'_ mut RawVecInner::<Global>, len: usize, a
     let v_36: NonNull::<[u8]>; // local
     let e_37: TryReserveError; // local
     let mut _38: Result::<!, TryReserveError>; // anonymous local
-    let mut _39: Unique::<u8>; // anonymous local
-    let mut _40: NonNull::<u8>; // anonymous local
-    let mut _41: UsizeNoHighBit; // anonymous local
-    let mut _42: *mut u8; // anonymous local
-    let mut _43: *mut [u8]; // anonymous local
-    let mut _44: isize; // anonymous local
-    let e_45: TryReserveError; // local
-    let mut _46: bool; // anonymous local
+    let mut _39: NonNull::<u8>; // anonymous local
+    let mut _40: UsizeNoHighBit; // anonymous local
+    let mut _41: *mut u8; // anonymous local
+    let mut _42: *mut [u8]; // anonymous local
+    let mut _43: isize; // anonymous local
+    let e_44: TryReserveError; // local
+    let mut _45: bool; // anonymous local
+    let mut _46: (); // anonymous local
     let mut _47: (); // anonymous local
-    let mut _48: (); // anonymous local
 
     bb0: {
         storage_live(_0);
@@ -1500,8 +1491,8 @@ fn grow_amortized::<Global>(self_1: &'_ mut RawVecInner::<Global>, len: usize, a
         storage_live(required_cap);
         storage_live(ptr);
         storage_live(_25);
+        storage_live(_46);
         storage_live(_47);
-        storage_live(_48);
         size = copy elem_layout.size;
         switch copy size -> 0usize: bb1, otherwise: bb2;
     }
@@ -1549,7 +1540,7 @@ fn grow_amortized::<Global>(self_1: &'_ mut RawVecInner::<Global>, len: usize, a
         storage_live(_33);
         _30 = @discriminant(residual_9);
         _33 = copy _30 == const 1isize;
-        _47 = assume(move _33) -> bb6 (unwind: bb7);
+        _46 = assume(move _33) -> bb6 (unwind: bb7);
     }
 
     bb6: {
@@ -1669,22 +1660,19 @@ fn grow_amortized::<Global>(self_1: &'_ mut RawVecInner::<Global>, len: usize, a
         ptr = copy (_17 as variant ControlFlow::<Result::<!, TryReserveError>, NonNull::<[u8]>>::Continue)._0;
         storage_dead(_17);
         storage_live(_39);
-        storage_live(_40);
+        storage_live(_41);
         storage_live(_42);
-        storage_live(_43);
-        _43 = transmute<*mut [u8]>(copy ptr);
-        _42 = cast<*mut u8>(copy _43);
-        storage_dead(_43);
-        _40 = transmute<NonNull::<u8>>(copy _42);
+        _42 = transmute<*mut [u8]>(copy ptr);
+        _41 = cast<*mut u8>(copy _42);
         storage_dead(_42);
-        _39 = Unique::<u8> { pointer: copy _40, _marker: const PhantomData::<u8> {  } };
-        storage_dead(_40);
+        _39 = transmute<NonNull::<u8>>(copy _41);
+        storage_dead(_41);
         (*self_1).ptr = move _39;
         storage_dead(_39);
-        storage_live(_41);
-        _41 = transmute<UsizeNoHighBit>(copy cap_15);
-        (*self_1).cap = move _41;
-        storage_dead(_41);
+        storage_live(_40);
+        _40 = transmute<UsizeNoHighBit>(copy cap_15);
+        (*self_1).cap = move _40;
+        storage_dead(_40);
         _0 = const Result::<(), TryReserveError>::Ok { _0: () };
         storage_dead(cap_15);
         storage_dead(cap_11);
@@ -1703,20 +1691,20 @@ fn grow_amortized::<Global>(self_1: &'_ mut RawVecInner::<Global>, len: usize, a
         storage_dead(self_18);
         storage_live(residual_20);
         residual_20 = move (_17 as variant ControlFlow::<Result::<!, TryReserveError>, NonNull::<[u8]>>::Break)._0;
-        storage_live(_44);
-        storage_live(_46);
-        _44 = @discriminant(residual_20);
-        _46 = copy _44 == const 1isize;
-        _48 = assume(move _46) -> bb21 (unwind: bb23);
+        storage_live(_43);
+        storage_live(_45);
+        _43 = @discriminant(residual_20);
+        _45 = copy _43 == const 1isize;
+        _47 = assume(move _45) -> bb21 (unwind: bb23);
     }
 
     bb21: {
-        storage_live(e_45);
-        e_45 = copy (residual_20 as variant Result::<!, TryReserveError>::Err)._0;
-        _0 = Result::<(), TryReserveError>::Err { _0: copy e_45 };
-        storage_dead(e_45);
-        storage_dead(_46);
-        storage_dead(_44);
+        storage_live(e_44);
+        e_44 = copy (residual_20 as variant Result::<!, TryReserveError>::Err)._0;
+        _0 = Result::<(), TryReserveError>::Err { _0: copy e_44 };
+        storage_dead(e_44);
+        storage_dead(_45);
+        storage_dead(_43);
         storage_dead(residual_20);
         storage_dead(_17);
         storage_dead(cap_15);
@@ -1833,7 +1821,6 @@ fn alloc::raw_vec::{RawVecInner::<_>}::deallocate::<Global>(self: &'_ mut RawVec
         storage_live(_0);
         storage_live(_5);
         storage_live(_8);
-        _0 = ();
         storage_live(_3);
         storage_live(_4);
         _4 = &(*self);
@@ -1858,6 +1845,7 @@ fn alloc::raw_vec::{RawVecInner::<_>}::deallocate::<Global>(self: &'_ mut RawVec
 
     bb3: {
         storage_dead(_9);
+        _0 = const ();
         storage_dead(layout);
         storage_dead(ptr);
         storage_dead(_3);
@@ -1870,6 +1858,7 @@ fn alloc::raw_vec::{RawVecInner::<_>}::deallocate::<Global>(self: &'_ mut RawVec
 
     bb5: {
         storage_dead(_3);
+        _0 = const ();
         goto bb6;
     }
 
@@ -1898,7 +1887,7 @@ fn panic_handler(_1: &'_ PanicInfo::<'_>) -> !
 
 // Full name: core::intrinsics::add_with_overflow::<usize>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<usize>(x_1: usize, y_2: usize) -> (usize, bool)
+pub fn add_with_overflow::<usize>(_1: usize, _2: usize) -> (usize, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::intrinsics::cold_path
@@ -2349,21 +2338,19 @@ fn current_memory::<Global>(self_1: &'_ RawVecInner::<Global>, elem_layout: Layo
     let layout: Layout; // local
     let mut align: usize; // local
     let mut _11: (NonNull::<u8>, Layout); // anonymous local
-    let _12: (); // anonymous local
-    let mut _13: Alignment; // anonymous local
-    let _14: (); // anonymous local
-    let mut self_15: NonNull::<u8>; // local
-    let mut self_16: PhantomData::<u8>; // local
+    let mut _12: NonNull::<u8>; // anonymous local
+    let _13: (); // anonymous local
+    let mut _14: Alignment; // anonymous local
+    let _15: (); // anonymous local
+    let mut _16: bool; // anonymous local
     let mut _17: bool; // anonymous local
-    let mut _18: bool; // anonymous local
 
     bb0: {
         storage_live(_0);
         storage_live(self_3);
-        storage_live(_12);
         storage_live(_13);
         storage_live(_14);
-        storage_live(self_15);
+        storage_live(_15);
         self_3 = copy elem_layout.size;
         switch copy self_3 -> 0usize: bb3, otherwise: bb1;
     }
@@ -2395,13 +2382,13 @@ fn current_memory::<Global>(self_1: &'_ RawVecInner::<Global>, elem_layout: Layo
         self_8 = copy (*self_1).cap;
         rhs = transmute<usize>(copy self_8);
         storage_dead(self_8);
-        storage_live(_17);
-        _17 = ub_checks;
-        if move _17 -> bb5 else -> bb7;
+        storage_live(_16);
+        _16 = ub_checks;
+        if move _16 -> bb5 else -> bb7;
     }
 
     bb5: {
-        _12 = core::num::{usize}::unchecked_mul::precondition_check(copy self_3, copy rhs) -> bb7 (unwind: bb6);
+        _13 = core::num::{usize}::unchecked_mul::precondition_check(copy self_3, copy rhs) -> bb7 (unwind: bb6);
     }
 
     bb6: {
@@ -2413,15 +2400,15 @@ fn current_memory::<Global>(self_1: &'_ RawVecInner::<Global>, elem_layout: Layo
         storage_dead(rhs);
         storage_live(layout);
         storage_live(align);
-        _13 = copy elem_layout.align;
-        align = transmute<usize>(copy _13);
-        storage_live(_18);
-        _18 = ub_checks;
-        if move _18 -> bb8 else -> bb10;
+        _14 = copy elem_layout.align;
+        align = transmute<usize>(copy _14);
+        storage_live(_17);
+        _17 = ub_checks;
+        if move _17 -> bb8 else -> bb10;
     }
 
     bb8: {
-        _14 = core::alloc::layout::{Layout}::from_size_align_unchecked::precondition_check(copy alloc_size, move align) -> bb10 (unwind: bb9);
+        _15 = core::alloc::layout::{Layout}::from_size_align_unchecked::precondition_check(copy alloc_size, move align) -> bb10 (unwind: bb9);
     }
 
     bb9: {
@@ -2429,14 +2416,13 @@ fn current_memory::<Global>(self_1: &'_ RawVecInner::<Global>, elem_layout: Layo
     }
 
     bb10: {
-        layout = Layout { size: copy alloc_size, align: copy _13 };
+        layout = Layout { size: copy alloc_size, align: copy _14 };
         storage_dead(align);
         storage_live(_11);
-        storage_live(self_16);
-        self_15 = copy (*self_1).ptr.pointer;
-        self_16 = copy (*self_1).ptr._marker;
-        storage_dead(self_16);
-        _11 = (copy self_15, copy layout);
+        storage_live(_12);
+        _12 = copy (*self_1).ptr;
+        _11 = (move _12, copy layout);
+        storage_dead(_12);
         _0 = Option::<(NonNull::<u8>, Layout)>::Some { _0: move _11 };
         storage_dead(_11);
         storage_dead(layout);
@@ -2461,29 +2447,33 @@ pub fn impl_Allocator_for_Global::deallocate(self: &'_ Global, ptr: NonNull::<u8
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_4);
         _4 = copy layout.size;
-        switch copy _4 -> 0usize: bb3, otherwise: bb1;
+        switch copy _4 -> 0usize: bb1, otherwise: bb2;
     }
 
     bb1: {
-        storage_live(_5);
-        _5 = copy layout.align;
-        _0 = __rust_dealloc(move ptr, move _4, move _5) -> bb2 (unwind: bb4);
+        _0 = const ();
+        goto bb4;
     }
 
     bb2: {
-        storage_dead(_5);
-        goto bb3;
+        storage_live(_5);
+        _5 = copy layout.align;
+        _0 = __rust_dealloc(move ptr, move _4, move _5) -> bb3 (unwind: bb5);
     }
 
     bb3: {
+        storage_dead(_5);
+        goto bb4;
+    }
+
+    bb4: {
         storage_dead(_4);
         return;
     }
 
-    bb4: {
+    bb5: {
         undefined_behavior;
     }
 }
@@ -2496,7 +2486,7 @@ pub fn core::intrinsics::cold_path::{fallback}()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }
@@ -2546,7 +2536,7 @@ pub fn core::intrinsics::integer_max::{fallback}::<usize>(a: usize, b: usize) ->
     }
 
     bb5: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -2560,11 +2550,11 @@ pub fn core::intrinsics::assume::{fallback}(b: bool)
     bb0: {
         storage_live(_0);
         storage_live(_2);
-        _0 = ();
         _2 = assume(copy b) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -2575,7 +2565,7 @@ pub fn core::intrinsics::assume::{fallback}(b: bool)
 
 // Full name: core::intrinsics::mul_with_overflow::<u64>
 #[rustc_intrinsic]
-pub fn mul_with_overflow::<u64>(x_1: u64, y_2: u64) -> (u64, bool)
+pub fn mul_with_overflow::<u64>(_1: u64, _2: u64) -> (u64, bool)
 = <intrinsic:mul_with_overflow>
 
 // Full name: alloc::alloc::{impl Allocator for Global}::allocate
@@ -2620,11 +2610,11 @@ fn core::hint::assert_unchecked::precondition_check(cond: bool)
         storage_live(_0);
         storage_live(msg);
         storage_live(_3);
-        _0 = ();
         if copy cond -> bb1 else -> bb2;
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -2750,7 +2740,6 @@ fn core::num::{usize}::unchecked_mul::precondition_check(lhs: usize, rhs: usize)
         storage_live(msg);
         storage_live(_4);
         storage_live(_6);
-        _0 = ();
         storage_live(_7);
         storage_live(_8);
         _8 = cast<u64>(copy lhs);
@@ -2807,6 +2796,7 @@ fn core::num::{usize}::unchecked_mul::precondition_check(lhs: usize, rhs: usize)
     }
 
     bb5: {
+        _0 = const ();
         return;
     }
 
@@ -2847,7 +2837,6 @@ fn core::alloc::layout::{Layout}::from_size_align_unchecked::precondition_check(
         storage_live(_5);
         storage_live(alignment);
         storage_live(_10);
-        _0 = ();
         storage_live(_3);
         storage_live(_7);
         storage_live(_9);
@@ -2888,6 +2877,7 @@ fn core::alloc::layout::{Layout}::from_size_align_unchecked::precondition_check(
     }
 
     bb6: {
+        _0 = const ();
         storage_dead(_3);
         return;
     }
@@ -2942,8 +2932,9 @@ fn core::alloc::layout::{Layout}::from_size_align_unchecked::precondition_check(
 }
 
 // Full name: alloc::alloc::__rust_dealloc
+#[rustc_deallocator]
 extern fn __rust_dealloc(_1: NonNull::<u8>, _2: usize, _3: Alignment)
-= <extern:_RNvCs<hash>_7___rustc14___rust_dealloc>
+= <extern:_RNvCs<hash>_7___rustc14___rust_dealloc> linked(alloc) to __rdl_dealloc
 
 // Full name: alloc::alloc::{Global}::alloc_impl_runtime
 fn alloc_impl_runtime(layout: Layout, zeroed: bool) -> Result::<NonNull::<[u8]>, AllocError>
@@ -2958,49 +2949,43 @@ fn alloc_impl_runtime(layout: Layout, zeroed: bool) -> Result::<NonNull::<[u8]>,
     let mut _7: ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>; // anonymous local
     let mut self_8: Result::<NonNull::<u8>, AllocError>; // local
     let mut self_9: Option::<NonNull::<u8>>; // local
-    let mut _10: Result::<!, AllocError>; // anonymous local
-    let ptr_11: NonNull::<u8>; // local
-    let mut _12: NonNull::<[u8]>; // anonymous local
-    let mut _13: Alignment; // anonymous local
-    let mut ptr_14: *mut [u8]; // local
-    let mut self_15: *mut u8; // local
-    let _16: (); // anonymous local
-    let mut _17: *mut (); // anonymous local
-    let _18: (); // anonymous local
-    let mut _19: Alignment; // anonymous local
-    let _20: (); // anonymous local
-    let mut _21: Alignment; // anonymous local
-    let mut _22: bool; // anonymous local
-    let mut _23: NonNull::<u8>; // anonymous local
-    let mut _24: usize; // anonymous local
-    let _25: (); // anonymous local
-    let mut _26: *mut (); // anonymous local
+    let ptr_10: NonNull::<u8>; // local
+    let mut _11: NonNull::<[u8]>; // anonymous local
+    let mut _12: Alignment; // anonymous local
+    let mut ptr_13: *mut [u8]; // local
+    let mut self_14: *mut u8; // local
+    let _15: (); // anonymous local
+    let mut _16: *mut (); // anonymous local
+    let _17: (); // anonymous local
+    let mut _18: Alignment; // anonymous local
+    let _19: (); // anonymous local
+    let mut _20: Alignment; // anonymous local
+    let mut _21: bool; // anonymous local
+    let mut _22: NonNull::<u8>; // anonymous local
+    let mut _23: usize; // anonymous local
+    let _24: (); // anonymous local
+    let mut _25: *mut (); // anonymous local
+    let v_26: NonNull::<u8>; // local
     let v_27: NonNull::<u8>; // local
-    let v_28: NonNull::<u8>; // local
-    let mut ptr_29: *mut [u8]; // local
-    let mut self_30: *mut u8; // local
-    let _31: (); // anonymous local
-    let mut _32: *mut (); // anonymous local
-    let mut _33: isize; // anonymous local
+    let mut ptr_28: *mut [u8]; // local
+    let mut self_29: *mut u8; // local
+    let _30: (); // anonymous local
+    let mut _31: *mut (); // anonymous local
+    let mut _32: bool; // anonymous local
+    let mut _33: bool; // anonymous local
     let mut _34: bool; // anonymous local
     let mut _35: bool; // anonymous local
-    let mut _36: (); // anonymous local
-    let mut _37: bool; // anonymous local
-    let mut _38: bool; // anonymous local
-    let mut _39: bool; // anonymous local
 
     bb0: {
         storage_live(_0);
         storage_live(raw_ptr);
-        storage_live(_10);
-        storage_live(ptr_11);
-        storage_live(_13);
-        storage_live(_16);
-        storage_live(_18);
-        storage_live(_20);
-        storage_live(_25);
-        storage_live(_31);
-        storage_live(_36);
+        storage_live(ptr_10);
+        storage_live(_12);
+        storage_live(_15);
+        storage_live(_17);
+        storage_live(_19);
+        storage_live(_24);
+        storage_live(_30);
         storage_live(size);
         size = copy layout.size;
         switch copy size -> 0usize: bb1, otherwise: bb6;
@@ -3009,26 +2994,26 @@ fn alloc_impl_runtime(layout: Layout, zeroed: bool) -> Result::<NonNull::<[u8]>,
     bb1: {
         storage_live(_4);
         storage_live(self_5);
-        _13 = copy layout.align;
-        self_5 = transmute<NonNull::<u8>>(copy _13);
-        storage_live(ptr_14);
-        storage_live(self_15);
-        self_15 = transmute<*mut u8>(copy _13);
-        ptr_14 = *mut  (copy self_15, const 0usize);
-        storage_dead(self_15);
-        storage_live(_35);
-        _35 = ub_checks;
-        if move _35 -> bb2 else -> bb5;
+        _12 = copy layout.align;
+        self_5 = transmute<NonNull::<u8>>(copy _12);
+        storage_live(ptr_13);
+        storage_live(self_14);
+        self_14 = transmute<*mut u8>(copy _12);
+        ptr_13 = *mut  (copy self_14, const 0usize);
+        storage_dead(self_14);
+        storage_live(_32);
+        _32 = ub_checks;
+        if move _32 -> bb2 else -> bb5;
     }
 
     bb2: {
-        storage_live(_17);
-        _17 = transmute<*mut ()>(copy _13);
-        _16 = core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(move _17) -> bb3 (unwind: bb4);
+        storage_live(_16);
+        _16 = transmute<*mut ()>(copy _12);
+        _15 = core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(move _16) -> bb3 (unwind: bb4);
     }
 
     bb3: {
-        storage_dead(_17);
+        storage_dead(_16);
         goto bb5;
     }
 
@@ -3037,12 +3022,12 @@ fn alloc_impl_runtime(layout: Layout, zeroed: bool) -> Result::<NonNull::<[u8]>,
     }
 
     bb5: {
-        _4 = transmute<NonNull::<[u8]>>(copy ptr_14);
-        storage_dead(ptr_14);
+        _4 = transmute<NonNull::<[u8]>>(copy ptr_13);
+        storage_dead(ptr_13);
         storage_dead(self_5);
         _0 = Result::<NonNull::<[u8]>, AllocError>::Ok { _0: move _4 };
         storage_dead(_4);
-        goto bb28;
+        goto bb26;
     }
 
     bb6: {
@@ -3050,17 +3035,17 @@ fn alloc_impl_runtime(layout: Layout, zeroed: bool) -> Result::<NonNull::<[u8]>,
     }
 
     bb7: {
-        _18 = __rust_no_alloc_shim_is_unstable_v2() -> bb8 (unwind: bb11);
+        _17 = __rust_no_alloc_shim_is_unstable_v2() -> bb8 (unwind: bb11);
     }
 
     bb8: {
-        storage_live(_19);
-        _19 = copy layout.align;
-        raw_ptr = __rust_alloc_zeroed(copy size, move _19) -> bb9 (unwind: bb10);
+        storage_live(_18);
+        _18 = copy layout.align;
+        raw_ptr = __rust_alloc_zeroed(copy size, move _18) -> bb9 (unwind: bb10);
     }
 
     bb9: {
-        storage_dead(_19);
+        storage_dead(_18);
         goto bb15;
     }
 
@@ -3073,17 +3058,17 @@ fn alloc_impl_runtime(layout: Layout, zeroed: bool) -> Result::<NonNull::<[u8]>,
     }
 
     bb12: {
-        _20 = __rust_no_alloc_shim_is_unstable_v2() -> bb13 (unwind: bb31);
+        _19 = __rust_no_alloc_shim_is_unstable_v2() -> bb13 (unwind: bb29);
     }
 
     bb13: {
-        storage_live(_21);
-        _21 = copy layout.align;
-        raw_ptr = __rust_alloc(copy size, move _21) -> bb14 (unwind: bb30);
+        storage_live(_20);
+        _20 = copy layout.align;
+        raw_ptr = __rust_alloc(copy size, move _20) -> bb14 (unwind: bb28);
     }
 
     bb14: {
-        storage_dead(_21);
+        storage_dead(_20);
         goto bb15;
     }
 
@@ -3091,130 +3076,116 @@ fn alloc_impl_runtime(layout: Layout, zeroed: bool) -> Result::<NonNull::<[u8]>,
         storage_live(_7);
         storage_live(self_8);
         storage_live(self_9);
-        storage_live(_22);
-        storage_live(_24);
-        storage_live(_39);
-        _39 = copy raw_ptr != const no-provenance 0;
-        _24 = cast<usize>(move _39);
-        storage_dead(_39);
-        _22 = move _24 == const 0usize;
-        storage_dead(_24);
-        if move _22 -> bb16 else -> bb19;
+        storage_live(_21);
+        storage_live(_23);
+        storage_live(_35);
+        _35 = copy raw_ptr != const no-provenance 0;
+        _23 = cast<usize>(move _35);
+        storage_dead(_35);
+        _21 = move _23 == const 0usize;
+        storage_dead(_23);
+        if move _21 -> bb16 else -> bb17;
     }
 
     bb16: {
         self_9 = const Option::<NonNull::<u8>>::None {  };
-        storage_dead(_22);
+        storage_dead(_21);
         self_8 = const Result::<NonNull::<u8>, AllocError>::Err { _0: AllocError {  } };
         storage_dead(self_9);
         storage_dead(self_8);
-        storage_live(_33);
-        storage_live(_34);
-        _33 = @discriminant(_10);
-        _34 = copy _33 == const 1isize;
-        _36 = assume(move _34) -> bb17 (unwind: bb18);
-    }
-
-    bb17: {
         _0 = const Result::<NonNull::<[u8]>, AllocError>::Err { _0: AllocError {  } };
-        storage_dead(_34);
-        storage_dead(_33);
         storage_dead(_7);
         storage_dead(size);
-        goto bb29;
-    }
-
-    bb18: {
-        undefined_behavior;
-    }
-
-    bb19: {
-        storage_live(_23);
-        storage_live(_37);
-        _37 = ub_checks;
-        if move _37 -> bb20 else -> bb23;
-    }
-
-    bb20: {
-        storage_live(_26);
-        _26 = cast<*mut ()>(copy raw_ptr);
-        _25 = core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(move _26) -> bb21 (unwind: bb22);
-    }
-
-    bb21: {
-        storage_dead(_26);
-        goto bb23;
-    }
-
-    bb22: {
-        undefined_behavior;
-    }
-
-    bb23: {
-        _23 = transmute<NonNull::<u8>>(copy raw_ptr);
-        self_9 = Option::<NonNull::<u8>>::Some { _0: move _23 };
-        storage_dead(_23);
-        storage_dead(_22);
-        storage_live(v_27);
-        v_27 = move (self_9 as variant Option::<NonNull::<u8>>::Some)._0;
-        self_8 = Result::<NonNull::<u8>, AllocError>::Ok { _0: copy v_27 };
-        storage_dead(v_27);
-        storage_dead(self_9);
-        storage_live(v_28);
-        v_28 = move (self_8 as variant Result::<NonNull::<u8>, AllocError>::Ok)._0;
-        _7 = ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>::Continue { _0: copy v_28 };
-        storage_dead(v_28);
-        storage_dead(self_8);
-        ptr_11 = copy (_7 as variant ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>::Continue)._0;
-        storage_dead(_7);
-        storage_live(_12);
-        storage_live(ptr_29);
-        storage_live(self_30);
-        self_30 = transmute<*mut u8>(copy ptr_11);
-        ptr_29 = *mut  (copy self_30, copy size);
-        storage_dead(self_30);
-        storage_live(_38);
-        _38 = ub_checks;
-        if move _38 -> bb24 else -> bb27;
-    }
-
-    bb24: {
-        storage_live(_32);
-        _32 = transmute<*mut ()>(copy ptr_11);
-        _31 = core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(move _32) -> bb25 (unwind: bb26);
-    }
-
-    bb25: {
-        storage_dead(_32);
         goto bb27;
     }
 
-    bb26: {
+    bb17: {
+        storage_live(_22);
+        storage_live(_33);
+        _33 = ub_checks;
+        if move _33 -> bb18 else -> bb21;
+    }
+
+    bb18: {
+        storage_live(_25);
+        _25 = cast<*mut ()>(copy raw_ptr);
+        _24 = core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(move _25) -> bb19 (unwind: bb20);
+    }
+
+    bb19: {
+        storage_dead(_25);
+        goto bb21;
+    }
+
+    bb20: {
         undefined_behavior;
+    }
+
+    bb21: {
+        _22 = transmute<NonNull::<u8>>(copy raw_ptr);
+        self_9 = Option::<NonNull::<u8>>::Some { _0: move _22 };
+        storage_dead(_22);
+        storage_dead(_21);
+        storage_live(v_26);
+        v_26 = move (self_9 as variant Option::<NonNull::<u8>>::Some)._0;
+        self_8 = Result::<NonNull::<u8>, AllocError>::Ok { _0: copy v_26 };
+        storage_dead(v_26);
+        storage_dead(self_9);
+        storage_live(v_27);
+        v_27 = move (self_8 as variant Result::<NonNull::<u8>, AllocError>::Ok)._0;
+        _7 = ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>::Continue { _0: copy v_27 };
+        storage_dead(v_27);
+        storage_dead(self_8);
+        ptr_10 = copy (_7 as variant ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>::Continue)._0;
+        storage_dead(_7);
+        storage_live(_11);
+        storage_live(ptr_28);
+        storage_live(self_29);
+        self_29 = transmute<*mut u8>(copy ptr_10);
+        ptr_28 = *mut  (copy self_29, copy size);
+        storage_dead(self_29);
+        storage_live(_34);
+        _34 = ub_checks;
+        if move _34 -> bb22 else -> bb25;
+    }
+
+    bb22: {
+        storage_live(_31);
+        _31 = transmute<*mut ()>(copy ptr_10);
+        _30 = core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(move _31) -> bb23 (unwind: bb24);
+    }
+
+    bb23: {
+        storage_dead(_31);
+        goto bb25;
+    }
+
+    bb24: {
+        undefined_behavior;
+    }
+
+    bb25: {
+        _11 = transmute<NonNull::<[u8]>>(copy ptr_28);
+        storage_dead(ptr_28);
+        _0 = Result::<NonNull::<[u8]>, AllocError>::Ok { _0: move _11 };
+        storage_dead(_11);
+        goto bb26;
+    }
+
+    bb26: {
+        storage_dead(size);
+        goto bb27;
     }
 
     bb27: {
-        _12 = transmute<NonNull::<[u8]>>(copy ptr_29);
-        storage_dead(ptr_29);
-        _0 = Result::<NonNull::<[u8]>, AllocError>::Ok { _0: move _12 };
-        storage_dead(_12);
-        goto bb28;
-    }
-
-    bb28: {
-        storage_dead(size);
-        goto bb29;
-    }
-
-    bb29: {
         return;
     }
 
-    bb30: {
+    bb28: {
         undefined_behavior;
     }
 
-    bb31: {
+    bb29: {
         undefined_behavior;
     }
 }
@@ -3248,7 +3219,7 @@ pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -3271,86 +3242,74 @@ fn grow_impl_runtime(self_1: &'_ Global, ptr_2: NonNull::<u8>, old_layout: Layou
     let mut _13: ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>; // anonymous local
     let mut self_14: Result::<NonNull::<u8>, AllocError>; // local
     let mut self_15: Option::<NonNull::<u8>>; // local
-    let mut _16: Result::<!, AllocError>; // anonymous local
-    let ptr_17: NonNull::<u8>; // local
-    let _18: (); // anonymous local
-    let mut self_19: *mut u8; // local
+    let ptr_16: NonNull::<u8>; // local
+    let _17: (); // anonymous local
+    let mut self_18: *mut u8; // local
     let mut count: usize; // local
-    let mut _21: NonNull::<[u8]>; // anonymous local
-    let mut _22: ControlFlow::<Result::<!, AllocError>, NonNull::<[u8]>>; // anonymous local
-    let mut self_23: Result::<NonNull::<[u8]>, AllocError>; // local
-    let mut _24: Result::<!, AllocError>; // anonymous local
+    let mut _20: NonNull::<[u8]>; // anonymous local
+    let mut _21: ControlFlow::<Result::<!, AllocError>, NonNull::<[u8]>>; // anonymous local
+    let mut self_22: Result::<NonNull::<[u8]>, AllocError>; // local
     let new_ptr: NonNull::<[u8]>; // local
     let mut src: *const u8; // local
     let mut dst: *mut u8; // local
-    let _28: (); // anonymous local
-    let mut _29: Alignment; // anonymous local
-    let mut _30: Alignment; // anonymous local
-    let _31: (); // anonymous local
-    let mut _32: bool; // anonymous local
-    let mut _33: NonNull::<u8>; // anonymous local
-    let mut _34: usize; // anonymous local
-    let _35: (); // anonymous local
-    let mut _36: *mut (); // anonymous local
-    let v_37: NonNull::<u8>; // local
-    let v_38: NonNull::<u8>; // local
-    let mut _39: isize; // anonymous local
-    let mut _40: bool; // anonymous local
-    let _41: (); // anonymous local
-    let mut _42: *const (); // anonymous local
-    let mut _43: bool; // anonymous local
-    let mut ptr_44: *mut [u8]; // local
-    let mut self_45: *mut u8; // local
-    let _46: (); // anonymous local
-    let mut _47: *mut (); // anonymous local
-    let mut _48: isize; // anonymous local
-    let v_49: NonNull::<[u8]>; // local
-    let mut _50: isize; // anonymous local
-    let mut _51: bool; // anonymous local
-    let mut _52: NonNull::<u8>; // anonymous local
-    let mut _53: *mut u8; // anonymous local
-    let mut _54: *mut [u8]; // anonymous local
-    let _55: (); // anonymous local
-    let mut _56: *const (); // anonymous local
-    let mut _57: *mut (); // anonymous local
+    let _26: (); // anonymous local
+    let mut _27: Alignment; // anonymous local
+    let mut _28: Alignment; // anonymous local
+    let _29: (); // anonymous local
+    let mut _30: bool; // anonymous local
+    let mut _31: NonNull::<u8>; // anonymous local
+    let mut _32: usize; // anonymous local
+    let _33: (); // anonymous local
+    let mut _34: *mut (); // anonymous local
+    let v_35: NonNull::<u8>; // local
+    let v_36: NonNull::<u8>; // local
+    let _37: (); // anonymous local
+    let mut _38: *const (); // anonymous local
+    let mut _39: bool; // anonymous local
+    let mut ptr_40: *mut [u8]; // local
+    let mut self_41: *mut u8; // local
+    let _42: (); // anonymous local
+    let mut _43: *mut (); // anonymous local
+    let mut _44: isize; // anonymous local
+    let v_45: NonNull::<[u8]>; // local
+    let mut _46: NonNull::<u8>; // anonymous local
+    let mut _47: *mut u8; // anonymous local
+    let mut _48: *mut [u8]; // anonymous local
+    let _49: (); // anonymous local
+    let mut _50: *const (); // anonymous local
+    let mut _51: *mut (); // anonymous local
+    let mut _52: bool; // anonymous local
+    let mut _53: (); // anonymous local
+    let mut _54: bool; // anonymous local
+    let mut _55: bool; // anonymous local
+    let mut _56: (); // anonymous local
+    let mut _57: usize; // anonymous local
     let mut _58: bool; // anonymous local
-    let mut _59: (); // anonymous local
+    let mut _59: bool; // anonymous local
     let mut _60: bool; // anonymous local
-    let mut _61: (); // anonymous local
-    let mut _62: (); // anonymous local
-    let mut _63: bool; // anonymous local
-    let mut _64: (); // anonymous local
-    let mut _65: usize; // anonymous local
-    let mut _66: bool; // anonymous local
-    let mut _67: bool; // anonymous local
-    let mut _68: bool; // anonymous local
 
     bb0: {
         storage_live(_0);
-        storage_live(_16);
-        storage_live(ptr_17);
-        storage_live(_18);
-        storage_live(_24);
+        storage_live(ptr_16);
+        storage_live(_17);
         storage_live(new_ptr);
-        storage_live(_28);
+        storage_live(_26);
+        storage_live(_27);
         storage_live(_29);
-        storage_live(_31);
-        storage_live(_35);
-        storage_live(_41);
+        storage_live(_33);
+        storage_live(_37);
+        storage_live(_42);
         storage_live(_46);
-        storage_live(_52);
-        storage_live(_55);
-        storage_live(_59);
-        storage_live(_61);
-        storage_live(_62);
-        storage_live(_64);
+        storage_live(_49);
+        storage_live(_53);
+        storage_live(_56);
         storage_live(old_size);
         old_size = copy old_layout.size;
         switch copy old_size -> 0usize: bb1, otherwise: bb3;
     }
 
     bb1: {
-        _0 = alloc_impl_runtime(move new_layout, move zeroed) -> bb41 (unwind: bb2);
+        _0 = alloc_impl_runtime(move new_layout, move zeroed) -> bb39 (unwind: bb2);
     }
 
     bb2: {
@@ -3360,15 +3319,15 @@ fn grow_impl_runtime(self_1: &'_ Global, ptr_2: NonNull::<u8>, old_layout: Layou
     bb3: {
         storage_live(_7);
         storage_live(_8);
-        _29 = copy old_layout.align;
-        _8 = transmute<usize>(copy _29);
+        _27 = copy old_layout.align;
+        _8 = transmute<usize>(copy _27);
         storage_live(_9);
-        storage_live(_30);
-        _30 = copy new_layout.align;
-        _9 = transmute<usize>(copy _30);
-        storage_dead(_30);
+        storage_live(_28);
+        _28 = copy new_layout.align;
+        _9 = transmute<usize>(copy _28);
+        storage_dead(_28);
         _7 = move _8 == move _9;
-        if move _7 -> bb4 else -> bb32;
+        if move _7 -> bb4 else -> bb30;
     }
 
     bb4: {
@@ -3378,14 +3337,14 @@ fn grow_impl_runtime(self_1: &'_ Global, ptr_2: NonNull::<u8>, old_layout: Layou
         storage_live(new_size);
         new_size = copy new_layout.size;
         storage_live(cond);
-        cond = copy new_size >= copy old_size;
-        storage_live(_58);
-        _58 = ub_checks;
-        if move _58 -> bb5 else -> bb7;
+        cond = copy old_size <= copy new_size;
+        storage_live(_52);
+        _52 = ub_checks;
+        if move _52 -> bb5 else -> bb7;
     }
 
     bb5: {
-        _31 = core::hint::assert_unchecked::precondition_check(copy cond) -> bb7 (unwind: bb6);
+        _29 = core::hint::assert_unchecked::precondition_check(copy cond) -> bb7 (unwind: bb6);
     }
 
     bb6: {
@@ -3393,164 +3352,164 @@ fn grow_impl_runtime(self_1: &'_ Global, ptr_2: NonNull::<u8>, old_layout: Layou
     }
 
     bb7: {
-        _59 = assume(copy cond) -> bb8 (unwind: bb31);
+        _53 = assume(copy cond) -> bb8 (unwind: bb29);
     }
 
     bb8: {
         storage_dead(cond);
         storage_live(raw_ptr);
-        raw_ptr = __rust_realloc(move ptr_2, copy old_size, move _29, copy new_size) -> bb9 (unwind: bb30);
+        raw_ptr = __rust_realloc(move ptr_2, copy old_size, move _27, copy new_size) -> bb9 (unwind: bb28);
     }
 
     bb9: {
         storage_live(_13);
         storage_live(self_14);
         storage_live(self_15);
+        storage_live(_30);
         storage_live(_32);
-        storage_live(_34);
-        storage_live(_68);
-        _68 = copy raw_ptr != const no-provenance 0;
-        _34 = cast<usize>(move _68);
-        storage_dead(_68);
-        _32 = move _34 == const 0usize;
-        storage_dead(_34);
-        if move _32 -> bb10 else -> bb13;
+        storage_live(_60);
+        _60 = copy raw_ptr != const no-provenance 0;
+        _32 = cast<usize>(move _60);
+        storage_dead(_60);
+        _30 = move _32 == const 0usize;
+        storage_dead(_32);
+        if move _30 -> bb10 else -> bb11;
     }
 
     bb10: {
         self_15 = const Option::<NonNull::<u8>>::None {  };
-        storage_dead(_32);
+        storage_dead(_30);
         self_14 = const Result::<NonNull::<u8>, AllocError>::Err { _0: AllocError {  } };
         storage_dead(self_15);
         storage_dead(self_14);
-        storage_live(_39);
-        storage_live(_40);
-        _39 = @discriminant(_16);
-        _40 = copy _39 == const 1isize;
-        _62 = assume(move _40) -> bb11 (unwind: bb12);
-    }
-
-    bb11: {
         _0 = const Result::<NonNull::<[u8]>, AllocError>::Err { _0: AllocError {  } };
-        storage_dead(_40);
-        storage_dead(_39);
         storage_dead(_13);
         storage_dead(raw_ptr);
         storage_dead(new_size);
-        goto bb46;
+        goto bb43;
+    }
+
+    bb11: {
+        storage_live(_31);
+        storage_live(_55);
+        _55 = ub_checks;
+        if move _55 -> bb12 else -> bb15;
     }
 
     bb12: {
-        undefined_behavior;
+        storage_live(_34);
+        _34 = cast<*mut ()>(copy raw_ptr);
+        _33 = core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(move _34) -> bb13 (unwind: bb14);
     }
 
     bb13: {
-        storage_live(_33);
-        storage_live(_63);
-        _63 = ub_checks;
-        if move _63 -> bb14 else -> bb17;
+        storage_dead(_34);
+        goto bb15;
     }
 
     bb14: {
-        storage_live(_36);
-        _36 = cast<*mut ()>(copy raw_ptr);
-        _35 = core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(move _36) -> bb15 (unwind: bb16);
+        undefined_behavior;
     }
 
     bb15: {
-        storage_dead(_36);
-        goto bb17;
+        _31 = transmute<NonNull::<u8>>(copy raw_ptr);
+        self_15 = Option::<NonNull::<u8>>::Some { _0: move _31 };
+        storage_dead(_31);
+        storage_dead(_30);
+        storage_live(v_35);
+        v_35 = move (self_15 as variant Option::<NonNull::<u8>>::Some)._0;
+        self_14 = Result::<NonNull::<u8>, AllocError>::Ok { _0: copy v_35 };
+        storage_dead(v_35);
+        storage_dead(self_15);
+        storage_live(v_36);
+        v_36 = move (self_14 as variant Result::<NonNull::<u8>, AllocError>::Ok)._0;
+        _13 = ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>::Continue { _0: copy v_36 };
+        storage_dead(v_36);
+        storage_dead(self_14);
+        ptr_16 = copy (_13 as variant ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>::Continue)._0;
+        storage_dead(_13);
+        if copy zeroed -> bb16 else -> bb23;
     }
 
     bb16: {
-        undefined_behavior;
+        storage_live(self_18);
+        storage_live(_57);
+        _57 = copy old_size ub.* const size_of::<u8>();
+        self_18 = &raw mut (*raw_ptr).offset!(copy _57);
+        storage_live(count);
+        count = copy new_size wrap.- copy old_size;
+        storage_live(_58);
+        _58 = ub_checks;
+        if move _58 -> bb17 else -> bb20;
     }
 
     bb17: {
-        _33 = transmute<NonNull::<u8>>(copy raw_ptr);
-        self_15 = Option::<NonNull::<u8>>::Some { _0: move _33 };
-        storage_dead(_33);
-        storage_dead(_32);
-        storage_live(v_37);
-        v_37 = move (self_15 as variant Option::<NonNull::<u8>>::Some)._0;
-        self_14 = Result::<NonNull::<u8>, AllocError>::Ok { _0: copy v_37 };
-        storage_dead(v_37);
-        storage_dead(self_15);
-        storage_live(v_38);
-        v_38 = move (self_14 as variant Result::<NonNull::<u8>, AllocError>::Ok)._0;
-        _13 = ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>::Continue { _0: copy v_38 };
-        storage_dead(v_38);
-        storage_dead(self_14);
-        ptr_17 = copy (_13 as variant ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>::Continue)._0;
-        storage_dead(_13);
-        if copy zeroed -> bb18 else -> bb25;
+        storage_live(_38);
+        _38 = cast<*const ()>(copy self_18);
+        storage_live(_39);
+        _39 = copy count == const 0usize;
+        _37 = core::ptr::write_bytes::precondition_check(move _38, const 1usize, move _39) -> bb18 (unwind: bb19);
     }
 
     bb18: {
-        storage_live(self_19);
-        storage_live(_65);
-        _65 = copy old_size ub.* const size_of::<u8>();
-        self_19 = &raw mut (*raw_ptr).offset!(copy _65);
-        storage_live(count);
-        count = copy new_size wrap.- copy old_size;
-        storage_live(_66);
-        _66 = ub_checks;
-        if move _66 -> bb19 else -> bb22;
+        storage_dead(_39);
+        storage_dead(_38);
+        goto bb20;
     }
 
     bb19: {
-        storage_live(_42);
-        _42 = cast<*const ()>(copy self_19);
-        storage_live(_43);
-        _43 = copy count == const 0usize;
-        _41 = core::ptr::write_bytes::precondition_check(move _42, const 1usize, move _43) -> bb20 (unwind: bb21);
+        undefined_behavior;
     }
 
     bb20: {
-        storage_dead(_43);
-        storage_dead(_42);
-        goto bb22;
+        _17 = write_bytes::<u8>(move self_18, const 0u8, move count) -> bb21 (unwind: bb22);
     }
 
     bb21: {
-        undefined_behavior;
+        storage_dead(count);
+        storage_dead(self_18);
+        goto bb23;
     }
 
     bb22: {
-        _18 = write_bytes::<u8>(move self_19, const 0u8, move count) -> bb23 (unwind: bb24);
-    }
-
-    bb23: {
-        storage_dead(count);
-        storage_dead(self_19);
-        goto bb25;
-    }
-
-    bb24: {
         undefined_behavior;
     }
 
+    bb23: {
+        storage_live(_20);
+        storage_live(ptr_40);
+        storage_live(self_41);
+        self_41 = transmute<*mut u8>(copy ptr_16);
+        ptr_40 = *mut  (copy self_41, copy new_size);
+        storage_dead(self_41);
+        storage_live(_59);
+        _59 = ub_checks;
+        if move _59 -> bb24 else -> bb27;
+    }
+
+    bb24: {
+        storage_live(_43);
+        _43 = transmute<*mut ()>(copy ptr_16);
+        _42 = core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(move _43) -> bb25 (unwind: bb26);
+    }
+
     bb25: {
-        storage_live(_21);
-        storage_live(ptr_44);
-        storage_live(self_45);
-        self_45 = transmute<*mut u8>(copy ptr_17);
-        ptr_44 = *mut  (copy self_45, copy new_size);
-        storage_dead(self_45);
-        storage_live(_67);
-        _67 = ub_checks;
-        if move _67 -> bb26 else -> bb29;
+        storage_dead(_43);
+        goto bb27;
     }
 
     bb26: {
-        storage_live(_47);
-        _47 = transmute<*mut ()>(copy ptr_17);
-        _46 = core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(move _47) -> bb27 (unwind: bb28);
+        undefined_behavior;
     }
 
     bb27: {
-        storage_dead(_47);
-        goto bb29;
+        _20 = transmute<NonNull::<[u8]>>(copy ptr_40);
+        storage_dead(ptr_40);
+        _0 = Result::<NonNull::<[u8]>, AllocError>::Ok { _0: move _20 };
+        storage_dead(_20);
+        storage_dead(raw_ptr);
+        storage_dead(new_size);
+        goto bb39;
     }
 
     bb28: {
@@ -3558,152 +3517,124 @@ fn grow_impl_runtime(self_1: &'_ Global, ptr_2: NonNull::<u8>, old_layout: Layou
     }
 
     bb29: {
-        _21 = transmute<NonNull::<[u8]>>(copy ptr_44);
-        storage_dead(ptr_44);
-        _0 = Result::<NonNull::<[u8]>, AllocError>::Ok { _0: move _21 };
-        storage_dead(_21);
-        storage_dead(raw_ptr);
-        storage_dead(new_size);
-        goto bb41;
+        undefined_behavior;
     }
 
     bb30: {
-        undefined_behavior;
-    }
-
-    bb31: {
-        undefined_behavior;
-    }
-
-    bb32: {
         storage_dead(_9);
         storage_dead(_8);
         storage_dead(_7);
-        storage_live(_22);
-        storage_live(self_23);
-        self_23 = alloc_impl_runtime(move new_layout, move zeroed) -> bb33 (unwind: bb50);
+        storage_live(_21);
+        storage_live(self_22);
+        self_22 = alloc_impl_runtime(move new_layout, move zeroed) -> bb31 (unwind: bb46);
     }
 
-    bb33: {
-        storage_live(_48);
-        _48 = @discriminant(self_23);
-        switch move _48 -> 0isize: bb34, 1isize: bb44, otherwise: bb49;
+    bb31: {
+        storage_live(_44);
+        _44 = @discriminant(self_22);
+        switch move _44 -> 0isize: bb32, 1isize: bb42, otherwise: bb45;
     }
 
-    bb34: {
-        storage_live(v_49);
-        v_49 = move (self_23 as variant Result::<NonNull::<[u8]>, AllocError>::Ok)._0;
-        _22 = ControlFlow::<Result::<!, AllocError>, NonNull::<[u8]>>::Continue { _0: copy v_49 };
-        storage_dead(v_49);
-        storage_dead(_48);
-        storage_dead(self_23);
-        new_ptr = copy (_22 as variant ControlFlow::<Result::<!, AllocError>, NonNull::<[u8]>>::Continue)._0;
-        storage_dead(_22);
+    bb32: {
+        storage_live(v_45);
+        v_45 = move (self_22 as variant Result::<NonNull::<[u8]>, AllocError>::Ok)._0;
+        _21 = ControlFlow::<Result::<!, AllocError>, NonNull::<[u8]>>::Continue { _0: copy v_45 };
+        storage_dead(v_45);
+        storage_dead(_44);
+        storage_dead(self_22);
+        new_ptr = copy (_21 as variant ControlFlow::<Result::<!, AllocError>, NonNull::<[u8]>>::Continue)._0;
+        storage_dead(_21);
         storage_live(src);
         src = transmute<*const u8>(copy ptr_2);
         storage_live(dst);
-        storage_live(_53);
+        storage_live(_47);
+        storage_live(_48);
+        _48 = transmute<*mut [u8]>(copy new_ptr);
+        _47 = cast<*mut u8>(copy _48);
+        storage_dead(_48);
+        _46 = transmute<NonNull::<u8>>(copy _47);
+        storage_dead(_47);
+        dst = transmute<*mut u8>(copy _46);
         storage_live(_54);
-        _54 = transmute<*mut [u8]>(copy new_ptr);
-        _53 = cast<*mut u8>(copy _54);
-        storage_dead(_54);
-        _52 = transmute<NonNull::<u8>>(copy _53);
-        storage_dead(_53);
-        dst = transmute<*mut u8>(copy _52);
-        storage_live(_60);
-        _60 = ub_checks;
-        if move _60 -> bb35 else -> bb38;
+        _54 = ub_checks;
+        if move _54 -> bb33 else -> bb36;
+    }
+
+    bb33: {
+        storage_live(_50);
+        _50 = transmute<*const ()>(copy ptr_2);
+        storage_live(_51);
+        _51 = transmute<*mut ()>(copy _46);
+        _49 = core::ptr::copy_nonoverlapping::precondition_check(move _50, move _51, const 1usize, const 1usize, copy old_size) -> bb34 (unwind: bb35);
+    }
+
+    bb34: {
+        storage_dead(_51);
+        storage_dead(_50);
+        goto bb36;
     }
 
     bb35: {
-        storage_live(_56);
-        _56 = transmute<*const ()>(copy ptr_2);
-        storage_live(_57);
-        _57 = transmute<*mut ()>(copy _52);
-        _55 = core::ptr::copy_nonoverlapping::precondition_check(move _56, move _57, const 1usize, const 1usize, copy old_size) -> bb36 (unwind: bb37);
+        undefined_behavior;
     }
 
     bb36: {
-        storage_dead(_57);
-        storage_dead(_56);
-        goto bb38;
+        _56 = copy_nonoverlapping::<u8>(copy src, copy dst, copy old_size) -> bb37 (unwind: bb41);
     }
 
     bb37: {
-        undefined_behavior;
+        storage_dead(dst);
+        storage_dead(src);
+        _26 = __rust_dealloc(move ptr_2, move old_size, move _27) -> bb38 (unwind: bb40);
     }
 
     bb38: {
-        _64 = copy_nonoverlapping::<u8>(copy src, copy dst, copy old_size) -> bb39 (unwind: bb43);
+        _0 = Result::<NonNull::<[u8]>, AllocError>::Ok { _0: copy new_ptr };
+        goto bb39;
     }
 
     bb39: {
-        storage_dead(dst);
-        storage_dead(src);
-        _28 = __rust_dealloc(move ptr_2, move old_size, move _29) -> bb40 (unwind: bb42);
+        storage_dead(old_size);
+        goto bb44;
     }
 
     bb40: {
-        _0 = Result::<NonNull::<[u8]>, AllocError>::Ok { _0: copy new_ptr };
-        goto bb41;
+        undefined_behavior;
     }
 
     bb41: {
-        storage_dead(old_size);
-        goto bb47;
+        undefined_behavior;
     }
 
     bb42: {
-        undefined_behavior;
+        storage_dead(_44);
+        storage_dead(self_22);
+        _0 = const Result::<NonNull::<[u8]>, AllocError>::Err { _0: AllocError {  } };
+        storage_dead(_21);
+        goto bb43;
     }
 
     bb43: {
-        undefined_behavior;
+        storage_dead(old_size);
+        goto bb44;
     }
 
     bb44: {
-        storage_dead(_48);
-        storage_dead(self_23);
-        storage_live(_50);
-        storage_live(_51);
-        _50 = @discriminant(_24);
-        _51 = copy _50 == const 1isize;
-        _61 = assume(move _51) -> bb45 (unwind: bb48);
-    }
-
-    bb45: {
-        _0 = const Result::<NonNull::<[u8]>, AllocError>::Err { _0: AllocError {  } };
-        storage_dead(_51);
-        storage_dead(_50);
-        storage_dead(_22);
-        goto bb46;
-    }
-
-    bb46: {
-        storage_dead(old_size);
-        goto bb47;
-    }
-
-    bb47: {
         return;
     }
 
-    bb48: {
+    bb45: {
         undefined_behavior;
     }
 
-    bb49: {
-        undefined_behavior;
-    }
-
-    bb50: {
+    bb46: {
         unwind_continue;
     }
 }
 
 // Full name: core::intrinsics::ctpop::<usize>
 #[rustc_intrinsic]
-pub fn ctpop::<usize>(x_1: usize) -> u32
+pub fn ctpop::<usize>(_1: usize) -> u32
 = <intrinsic:ctpop>
 
 #[track_caller]
@@ -3729,7 +3660,6 @@ fn core::mem::alignment::{Alignment}::new_unchecked::precondition_check(align: u
         storage_live(_0);
         storage_live(msg);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         storage_live(_6);
         _6 = ctpop::<usize>(move align) -> bb1 (unwind: bb6);
@@ -3742,6 +3672,7 @@ fn core::mem::alignment::{Alignment}::new_unchecked::precondition_check(align: u
     }
 
     bb2: {
+        _0 = const ();
         storage_dead(_2);
         return;
     }
@@ -3790,6 +3721,10 @@ fn core::mem::alignment::{Alignment}::new_unchecked::precondition_check(align: u
     }
 }
 
+// Full name: std::alloc::__default_lib_allocator::__rdl_dealloc
+pub fn __rdl_dealloc(_1: *mut u8, _2: usize, _3: usize)
+= <missing>
+
 #[track_caller]
 fn core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(ptr: *mut ())
 {
@@ -3814,7 +3749,6 @@ fn core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(ptr: *
         storage_live(_0);
         storage_live(msg);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         storage_live(_6);
         storage_live(_15);
@@ -3866,6 +3800,7 @@ fn core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(ptr: *
     }
 
     bb4: {
+        _0 = const ();
         storage_dead(_2);
         return;
     }
@@ -3876,12 +3811,15 @@ extern fn __rust_no_alloc_shim_is_unstable_v2()
 = <extern:_RNvCs<hash>_7___rustc35___rust_no_alloc_shim_is_unstable_v2>
 
 // Full name: alloc::alloc::__rust_alloc_zeroed
+#[rustc_allocator_zeroed]
 extern fn __rust_alloc_zeroed(_1: usize, _2: Alignment) -> *mut u8
-= <extern:_RNvCs<hash>_7___rustc19___rust_alloc_zeroed>
+= <extern:_RNvCs<hash>_7___rustc19___rust_alloc_zeroed> linked(alloc) to __rdl_alloc_zeroed
 
 // Full name: alloc::alloc::__rust_alloc
+#[rustc_allocator_zeroed_variant = "__rust_alloc_zeroed"]
+#[rustc_allocator]
 extern fn __rust_alloc(_1: usize, _2: Alignment) -> *mut u8
-= <extern:_RNvCs<hash>_7___rustc12___rust_alloc>
+= <extern:_RNvCs<hash>_7___rustc12___rust_alloc> linked(alloc) to __rdl_alloc
 
 // Full name: core::panicking::panic_nounwind_fmt::compiletime
 #[track_caller]
@@ -3905,9 +3843,15 @@ fn compiletime(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 }
 
+// Full name: core::panicking::panic_cannot_unwind
+#[lang_item(PanicCannotUnwind)]
+fn panic_cannot_unwind() -> !
+= <missing>
+
 // Full name: alloc::alloc::__rust_realloc
+#[rustc_reallocator]
 extern fn __rust_realloc(_1: NonNull::<u8>, _2: usize, _3: Alignment, _4: usize) -> *mut u8
-= <extern:_RNvCs<hash>_7___rustc14___rust_realloc>
+= <extern:_RNvCs<hash>_7___rustc14___rust_realloc> linked(alloc) to __rdl_realloc
 
 #[track_caller]
 fn core::ptr::copy_nonoverlapping::precondition_check(src: *const (), dst: *mut (), size: usize, align: usize, count: usize)
@@ -3950,7 +3894,6 @@ fn core::ptr::copy_nonoverlapping::precondition_check(src: *const (), dst: *mut 
         storage_live(ptr);
         storage_live(msg);
         storage_live(_13);
-        _0 = ();
         storage_live(_6);
         switch copy count -> 0usize: bb1, otherwise: bb2;
     }
@@ -4048,12 +3991,13 @@ fn core::ptr::copy_nonoverlapping::precondition_check(src: *const (), dst: *mut 
     }
 
     bb15: {
+        _0 = const ();
         storage_dead(_6);
         return;
     }
 
     bb16: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 
     bb17: {
@@ -4062,7 +4006,7 @@ fn core::ptr::copy_nonoverlapping::precondition_check(src: *const (), dst: *mut 
     }
 
     bb18: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 
     bb19: {
@@ -4121,13 +4065,13 @@ fn core::ptr::copy_nonoverlapping::precondition_check(src: *const (), dst: *mut 
     }
 
     bb25: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
 // Full name: core::intrinsics::copy_nonoverlapping::<u8>
 #[rustc_intrinsic]
-pub fn copy_nonoverlapping::<u8>(src_1: *const u8, dst_2: *mut u8, count_3: usize)
+pub fn copy_nonoverlapping::<u8>(_1: *const u8, _2: *mut u8, _3: usize)
 = <intrinsic:copy_nonoverlapping>
 
 #[track_caller]
@@ -4158,7 +4102,6 @@ fn core::ptr::write_bytes::precondition_check(addr: *const (), align: usize, zer
         storage_live(_0);
         storage_live(msg);
         storage_live(_6);
-        _0 = ();
         storage_live(_4);
         storage_live(_8);
         _8 = is_aligned_to::<()>(copy addr, move align) -> bb1 (unwind: bb10);
@@ -4193,6 +4136,7 @@ fn core::ptr::write_bytes::precondition_check(addr: *const (), align: usize, zer
     }
 
     bb5: {
+        _0 = const ();
         storage_dead(_4);
         return;
     }
@@ -4242,14 +4186,26 @@ fn core::ptr::write_bytes::precondition_check(addr: *const (), align: usize, zer
     }
 
     bb10: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
 // Full name: core::intrinsics::write_bytes::<u8>
 #[rustc_intrinsic]
-pub fn write_bytes::<u8>(dst_1: *mut u8, val_2: u8, count_3: usize)
+pub fn write_bytes::<u8>(_1: *mut u8, _2: u8, _3: usize)
 = <intrinsic:write_bytes>
+
+// Full name: std::alloc::__default_lib_allocator::__rdl_alloc_zeroed
+pub fn __rdl_alloc_zeroed(_1: usize, _2: usize) -> *mut u8
+= <missing>
+
+// Full name: std::alloc::__default_lib_allocator::__rdl_alloc
+pub fn __rdl_alloc(_1: usize, _2: usize) -> *mut u8
+= <missing>
+
+// Full name: std::alloc::__default_lib_allocator::__rdl_realloc
+pub fn __rdl_realloc(_1: *mut u8, _2: usize, _3: usize, _4: usize) -> *mut u8
+= <missing>
 
 // Full name: core::ptr::const_ptr::{*const T}::is_aligned_to::<()>
 pub fn is_aligned_to::<()>(self: *const (), align: usize) -> bool
@@ -4455,7 +4411,7 @@ fn runtime(src: *const (), dst: *const (), size_3: usize, count: usize) -> bool
 
     bb10: {
         storage_dead(_18);
-        _0 = move diff >= copy size_8;
+        _0 = copy size_8 <= move diff;
         storage_dead(size_8);
         storage_dead(dst_usize);
         storage_dead(src_usize);
@@ -4500,7 +4456,7 @@ pub fn panic_nounwind(expr: &'_ str) -> !
     }
 
     bb4: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 

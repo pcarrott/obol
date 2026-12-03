@@ -33,12 +33,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -87,6 +89,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -103,6 +106,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -172,7 +176,6 @@ fn main()
         storage_live(_6);
         storage_live(_8);
         storage_live(_9);
-        _0 = ();
         storage_live(x);
         x = const 52usize;
         storage_live(y);
@@ -186,7 +189,7 @@ fn main()
     }
 
     bb1: {
-        assert assert(move _6._1 == false) (overflow) (panic_fn: panic_const_sub_overflow) -> bb2 (unwind: bb5);
+        assert assert(move _6._1 == false) (overflow) -> bb2 (unwind: bb5);
     }
 
     bb2: {
@@ -196,7 +199,7 @@ fn main()
         storage_live(a);
         _8 = cast<u32>(const 64i32);
         _9 = move _8 < const 128u32;
-        assert assert(move _9 == true) (overflow) (panic_fn: panic_const_shl_overflow) -> bb3 (unwind: bb4);
+        assert assert(move _9 == true) (overflow) -> bb3 (unwind: bb4);
     }
 
     bb3: {
@@ -227,7 +230,7 @@ fn main()
 
 // Full name: core::intrinsics::sub_with_overflow::<usize>
 #[rustc_intrinsic]
-pub fn sub_with_overflow::<usize>(x_1: usize, y_2: usize) -> (usize, bool)
+pub fn sub_with_overflow::<usize>(_1: usize, _2: usize) -> (usize, bool)
 = <intrinsic:sub_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_sub_overflow
@@ -368,7 +371,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -424,10 +427,10 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]

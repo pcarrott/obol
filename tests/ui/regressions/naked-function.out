@@ -14,7 +14,6 @@ pub fn just_return()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         naked_asm!("ret") -> unwind: bb1;
     }
 

@@ -22,12 +22,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -76,6 +78,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -92,6 +95,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -143,7 +147,7 @@ fn my_panic(_x: u32) -> !
 
     bb0: {
         storage_live(_0);
-        _0 = panic(const unsize_cast<&'_ str, 14usize>(&raw const anon_const_0)) -> bb1 (unwind: bb2);
+        _0 = panic_default_msg() -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -162,7 +166,6 @@ fn do_something_else()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -176,9 +179,28 @@ fn call_my_panic()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         _1 = my_panic(const 0u32) -> bb1 (unwind: bb2);
+    }
+
+    bb1: {
+        undefined_behavior;
+    }
+
+    bb2: {
+        unwind_continue;
+    }
+}
+
+// Full name: core::panicking::panic_default_msg
+#[track_caller]
+pub fn panic_default_msg() -> !
+{
+    let mut _0: !; // return
+
+    bb0: {
+        storage_live(_0);
+        _0 = panic(const unsize_cast<&'_ str, 14usize>(&raw const anon_const_0)) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -300,7 +322,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -356,10 +378,10 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -400,7 +422,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]

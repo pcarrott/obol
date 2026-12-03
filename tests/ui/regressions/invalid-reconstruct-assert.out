@@ -36,12 +36,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -113,6 +115,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -129,6 +132,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -220,7 +224,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(a);
         a = [const 1u32, const 2u32, const 3u32, const 4u32, const 5u32];
         storage_live(b);
@@ -294,13 +297,13 @@ pub fn binary_search_by::<'_, u32, test_crate::main::{closure}::{closure}>(self:
     let mut _31: usize; // anonymous local
     let mut _32: bool; // anonymous local
     let mut _33: usize; // anonymous local
-    let _34: i8; // anonymous local
+    let mut _34: i8; // anonymous local
     let _35: *const u32; // anonymous local
     let _36: (); // anonymous local
     let mut _37: usize; // anonymous local
     let mut _38: bool; // anonymous local
     let mut _39: usize; // anonymous local
-    let _40: i8; // anonymous local
+    let mut _40: i8; // anonymous local
     let _41: (); // anonymous local
     let _42: (); // anonymous local
     let mut _43: bool; // anonymous local
@@ -365,7 +368,7 @@ pub fn binary_search_by::<'_, u32, test_crate::main::{closure}::{closure}>(self:
         storage_live(mid);
         storage_live(_11);
         _11 = copy base;
-        mid = move _11 wrap.+ copy half;
+        mid = copy half wrap.+ move _11;
         storage_dead(_11);
         storage_live(cmp_12);
         storage_live(_13);
@@ -417,7 +420,7 @@ pub fn binary_search_by::<'_, u32, test_crate::main::{closure}::{closure}>(self:
         storage_live(_17);
         storage_live(_34);
         _34 = @discriminant(cmp_12);
-        _17 = copy _34 == const 1i8;
+        _17 = move _34 == const 1i8;
         storage_dead(_34);
         _16 = core::hint::select_unpredictable::<usize>(move _17, move base, move mid) -> bb11 (unwind: bb34);
     }
@@ -607,13 +610,13 @@ fn impl_SliceIndex_slice_for_usize::get_unchecked::precondition_check(this: usiz
         storage_live(_0);
         storage_live(msg);
         storage_live(_5);
-        _0 = ();
         storage_live(_3);
         _3 = copy this < copy len;
         if move _3 -> bb1 else -> bb2;
     }
 
     bb1: {
+        _0 = const ();
         storage_dead(_3);
         return;
     }
@@ -820,7 +823,7 @@ pub fn core::hint::select_unpredictable::<usize>(condition: bool, true_val_2: us
     }
 
     bb10: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 
     bb11: {
@@ -853,11 +856,11 @@ fn core::hint::assert_unchecked::precondition_check(cond: bool)
         storage_live(_0);
         storage_live(msg);
         storage_live(_3);
-        _0 = ();
         if copy cond -> bb1 else -> bb2;
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -930,7 +933,7 @@ pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -944,11 +947,11 @@ pub fn core::intrinsics::assume::{fallback}(b: bool)
     bb0: {
         storage_live(_0);
         storage_live(_2);
-        _0 = ();
         _2 = assume(copy b) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -993,7 +996,7 @@ fn drop_glue::<usize>(_1: &'_ mut usize)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }
@@ -1016,12 +1019,12 @@ fn drop_glue::<DropOnPanic::<usize>>(_1: &'_ mut DropOnPanic::<usize>)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &mut (*_1);
         _3 = drop::<usize>(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -1029,6 +1032,11 @@ fn drop_glue::<DropOnPanic::<usize>>(_1: &'_ mut DropOnPanic::<usize>)
         unwind_continue;
     }
 }
+
+// Full name: core::panicking::panic_in_cleanup
+#[lang_item(PanicInCleanup)]
+fn panic_in_cleanup() -> !
+= <missing>
 
 // Full name: core::intrinsics::assert_inhabited::<usize>
 #[rustc_intrinsic]
@@ -1056,6 +1064,11 @@ fn compiletime(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
         unwind_continue;
     }
 }
+
+// Full name: core::panicking::panic_cannot_unwind
+#[lang_item(PanicCannotUnwind)]
+fn panic_cannot_unwind() -> !
+= <missing>
 
 #[miri::intrinsic_fallback_is_spec]
 #[rustc_intrinsic]
@@ -1125,7 +1138,6 @@ pub fn drop::<usize>(self_1: &'_ mut DropOnPanic::<usize>)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(self_2);
         self_2 = copy (*self_1).inner;
         storage_live(_3);
@@ -1171,7 +1183,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -1227,10 +1239,10 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -1271,7 +1283,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]

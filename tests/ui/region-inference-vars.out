@@ -17,7 +17,7 @@ trait FakeTrait
 trait MyTryFrom
 
 // Full name: test_crate::{impl MyTryFrom<&'_ bool> for bool}
-impl<'_> "impl_MyTryFrom_for_bool" MyTryFrom<&'_ bool> for bool {
+impl<'_> "impl_MyTryFrom_ref_for_bool" MyTryFrom<&'_ bool> for bool {
     vtable: unknown // obol doesn't translate trait impl vtables
 }
 

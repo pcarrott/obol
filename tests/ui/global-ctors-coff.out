@@ -17,7 +17,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -43,7 +42,6 @@ fn coff_ctor()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

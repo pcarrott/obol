@@ -64,7 +64,6 @@ fn main()
         storage_live(_4);
         storage_live(_7);
         storage_live(_11);
-        _0 = ();
         storage_live(x_1);
         x_1 = Foo::A {  };
         storage_live(_2);

@@ -51,7 +51,6 @@ fn main()
     bb0: {
         storage_live(_0);
         storage_live(_27);
-        _0 = ();
         storage_live(fooint1);
         fooint1 = fn_def_to_fn_ptr(const foo::<u8>);
         storage_live(fooint2);
@@ -186,7 +185,6 @@ fn foo::<u8>(x: &'_ u8)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -200,7 +198,6 @@ fn foo::<char>(x: &'_ char)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -214,7 +211,6 @@ fn foo::<u32>(x: &'_ u32)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -234,7 +230,6 @@ fn takes_closure::<foo::<u32>>(c: foo::<u32>)
     bb0: {
         storage_live(_0);
         storage_live(_6);
-        _0 = ();
         storage_live(_2);
         _2 = &c;
         storage_live(_3);
@@ -269,7 +264,6 @@ pub fn call::<foo::<u32>, (&'_ u32,)>(_1: &'_ foo::<u32>, _2: (&'_ u32,))
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = foo::<u32>(move _2._0) -> bb1 (unwind: bb2);
     }
 

@@ -241,7 +241,9 @@ impl ItemTransCtx<'_, '_> {
 
         match (lr, rr) {
             (ty::RigidTy::Ref(_, a, _), ty::RigidTy::Ref(_, b, _) | ty::RigidTy::RawPtr(b, _))
-            | (ty::RigidTy::RawPtr(a, _), ty::RigidTy::RawPtr(b, _)) => Some((vec![], *a, *b)),
+            | (ty::RigidTy::RawPtr(a, _), ty::RigidTy::RawPtr(b, _)) => {
+                Some((MetadataPath::new(), *a, *b))
+            }
             (ty::RigidTy::Adt(def_a, args1), ty::RigidTy::Adt(def_b, args2)) => {
                 // The coerced field is the one whose type differs between the source and
                 // the target, skipping 1-ZSTs
@@ -280,12 +282,18 @@ impl ItemTransCtx<'_, '_> {
 
         // A coercion between identical types leaves the metadata untouched
         if src_ty == tgt_ty {
-            return Ok((vec![], UnsizingMetadata::VTableUpcast(vec![])));
+            return Ok((
+                MetadataPath::new(),
+                UnsizingMetadata::VTableUpcast(MetadataPath::new()),
+            ));
         }
 
         let Some((path, src_ty, tgt_ty)) = self.deref_middle_tys(src_ty, tgt_ty) else {
-            trace!("Couldn't deref middle for {src_ty:?} => {tgt_ty:?}");
-            return Ok((vec![], UnsizingMetadata::Unknown));
+            raise_error!(
+                self,
+                span,
+                "Couldn't find the coerced pointers for {src_ty:?} => {tgt_ty:?}"
+            )
         };
 
         use rustc_middle::ty;
@@ -308,10 +316,10 @@ impl ItemTransCtx<'_, '_> {
                     && let Some(vptr_entry_idx) =
                         self.t_ctx.tcx.supertrait_vtable_slot((src_ty, tgt_ty))
                 {
-                    UnsizingMetadata::VTableUpcast(vec![FieldId::new(vptr_entry_idx)])
+                    UnsizingMetadata::VTableUpcast([FieldId::new(vptr_entry_idx)].into())
                 } else {
                     // Fallback to original vtable
-                    UnsizingMetadata::VTableUpcast(vec![])
+                    UnsizingMetadata::VTableUpcast(MetadataPath::new())
                 }
             }
             (_, ty::Dynamic(preds, ..)) => {
@@ -325,11 +333,14 @@ impl ItemTransCtx<'_, '_> {
                     stable.with_self_ty(self_ty)
                 });
                 let meta = self.translate_vtable_ptr_const(span, self_ty, trait_ref);
-                UnsizingMetadata::VTable(self.dummy_trait_ref(), meta)
+                UnsizingMetadata::VTable(Box::new(self.dummy_trait_ref()), meta)
             }
             _ => {
-                trace!("Unknown unsize for ({src_ty:?}) => ({tgt_ty:?})");
-                UnsizingMetadata::Unknown
+                raise_error!(
+                    self,
+                    span,
+                    "Unknown unsizing metadata for {src_ty:?} => {tgt_ty:?}"
+                )
             }
         };
         Ok((path, meta))
@@ -777,12 +788,12 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
                 self.statements.push(Statement {
                     span,
                     kind: StatementKind::StorageLive(local.as_local().unwrap()),
-                    comments_before: vec![],
+                    comments_before: Default::default(),
                 });
                 self.statements.push(Statement {
                     span,
                     kind: StatementKind::Assign(local.clone(), Rvalue::NullaryOp(op)),
-                    comments_before: vec![],
+                    comments_before: Default::default(),
                 });
                 Ok((Operand::Move(local), Ty::mk_bool()))
             }
@@ -1325,7 +1336,10 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
                 TerminatorKind::Switch { data, branches }
             }
             mir::TerminatorKind::Resume => TerminatorKind::UnwindResume,
-            mir::TerminatorKind::Abort => TerminatorKind::UnwindTerminate,
+            mir::TerminatorKind::Abort => {
+                let reason = self.unwind_terminate_reason(mir_block_id);
+                self.translate_unwind_terminate(span, reason)?
+            }
             mir::TerminatorKind::Return => TerminatorKind::Return,
             // A MIR `Unreachable` terminator indicates undefined behavior of the rust abstract
             // machine.
@@ -1366,7 +1380,7 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
                 let operand = Operand::Move(ptr_place.clone());
 
                 let drop_fn_id = self.register_fun_decl_id(span, drop_shim);
-                let on_unwind = self.translate_unwind(span, unwind);
+                let on_unwind = self.translate_unwind(span, mir_block_id, unwind)?;
                 let fn_ptr = FnPtr {
                     kind: Box::new(FnPtrKind::Fun(drop_fn_id)),
                     generics: Box::new(GenericArgs::empty()),
@@ -1380,7 +1394,7 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
                         .project(ProjectionElem::PtrMetadata, unit_ptr_ptr_ptr_ty)
                         .deref();
                     FnOperand::Dynamic(
-                        Operand::Copy(drop_pointer, self.dummy_copy_proof()),
+                        Box::new(Operand::Copy(drop_pointer, self.dummy_copy_proof())),
                         RegionArgs::empty(),
                     )
                 } else {
@@ -1403,7 +1417,15 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
                 destination,
                 target,
                 unwind,
-            } => self.translate_function_call(span, func, args, destination, target, unwind)?,
+            } => self.translate_function_call(
+                span,
+                mir_block_id,
+                func,
+                args,
+                destination,
+                target,
+                unwind,
+            )?,
             mir::TerminatorKind::Assert {
                 cond,
                 expected,
@@ -1412,14 +1434,31 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
                 unwind, // We model unwinding as an effet, we don't represent it in control flow
             } => {
                 let kind = self.translate_assert_kind(span, msg)?;
+                let Some(panic_fn) = self.translate_assert_panic_fn(span, msg) else {
+                    raise_error!(self, span, "Unsupported assert: {msg:?}")
+                };
+                let args = match &kind {
+                    BuiltinAssertKind::BoundsCheck { len, index } => {
+                        vec![index.clone(), len.clone()]
+                    }
+                    BuiltinAssertKind::MisalignedPointerDereference { required, found } => {
+                        vec![required.clone(), found.clone()]
+                    }
+                    BuiltinAssertKind::InvalidEnumConstruction(source) => vec![source.clone()],
+                    _ => vec![],
+                };
                 let assert = Assert {
                     cond: self.translate_operand(span, cond)?,
                     expected: *expected,
                     check_kind: Some(kind),
-                    panic_fn: self.translate_assert_panic_fn(span, msg),
+                    call: Box::new(Call {
+                        func: FnOperand::Regular(panic_fn.into()),
+                        args,
+                        safety: CallSafety::Inherit,
+                    }),
                 };
                 let target = self.translate_basic_block_id(*target);
-                let on_unwind = self.translate_unwind(span, unwind);
+                let on_unwind = self.translate_unwind(span, mir_block_id, unwind)?;
                 TerminatorKind::Assert {
                     assert,
                     target,
@@ -1563,14 +1602,14 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
             None
         };
         let labels = targets.collect();
-        let on_unwind = self.translate_unwind(span, unwind);
+        let on_unwind = self.translate_unwind(span, mir_block_id, unwind)?;
         Ok(TerminatorKind::InlineAsm {
-            asm: InlineAsm {
+            asm: Box::new(InlineAsm {
                 kind,
                 template,
                 operands,
                 options,
-            },
+            }),
             fallthrough,
             labels,
             on_unwind,
@@ -1714,8 +1753,13 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
         })
     }
 
-    fn translate_unwind(&mut self, span: Span, unwind: &mir::UnwindAction) -> BlockId {
-        match unwind {
+    fn translate_unwind(
+        &mut self,
+        span: Span,
+        mir_block_id: mir::BasicBlockIdx,
+        unwind: &mir::UnwindAction,
+    ) -> Result<BlockId, Error> {
+        Ok(match unwind {
             mir::UnwindAction::Continue => {
                 let unwind_continue = Terminator::new(span, TerminatorKind::UnwindResume);
                 self.blocks
@@ -1726,11 +1770,51 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
                 self.blocks.push(abort.into_block(UnwindKind::Regular))
             }
             mir::UnwindAction::Terminate => {
-                let abort = Terminator::new(span, TerminatorKind::UnwindTerminate);
+                let reason = self.unwind_terminate_reason(mir_block_id);
+                let kind = self.translate_unwind_terminate(span, reason)?;
+                let abort = Terminator::new(span, kind);
                 self.blocks.push(abort.into_block(UnwindKind::Regular))
             }
             mir::UnwindAction::Cleanup(bb) => self.translate_basic_block_id(*bb),
+        })
+    }
+
+    /// The reason why unwinding must stop at the terminator of `mir_block_id`, which either is an
+    /// `UnwindTerminate` terminator or has an `UnwindAction::Terminate` unwind action. Rustc_public
+    /// doesn't expose it, so we read it from the internal MIR.
+    fn unwind_terminate_reason(
+        &self,
+        mir_block_id: mir::BasicBlockIdx,
+    ) -> rustc_middle::mir::UnwindTerminateReason {
+        use rustc_middle::mir as internal;
+        let terminator = self.internal_body.basic_blocks
+            [internal::BasicBlock::from_usize(mir_block_id)]
+        .terminator();
+        match (&terminator.kind, terminator.unwind()) {
+            (internal::TerminatorKind::UnwindTerminate(reason), _)
+            | (_, Some(internal::UnwindAction::Terminate(reason))) => *reason,
+            _ => unreachable!("the internal MIR terminator doesn't terminate unwinding"),
         }
+    }
+
+    /// Stop unwinding, calling the lang item rustc calls in that case.
+    fn translate_unwind_terminate(
+        &mut self,
+        span: Span,
+        reason: rustc_middle::mir::UnwindTerminateReason,
+    ) -> Result<TerminatorKind, Error> {
+        let tcx = self.t_ctx.tcx;
+        let def_id = tcx.require_lang_item(reason.lang_item(), rustc_span::DUMMY_SP);
+        let instance = rustc_internal::stable(rustc_middle::ty::Instance::mono(tcx, def_id));
+        let fun_ref = FunDeclRef {
+            id: self.register_fun_decl_id(span, instance),
+            generics: Box::new(GenericArgs::empty()),
+        };
+        let reason = match reason {
+            rustc_middle::mir::UnwindTerminateReason::Abi => UnwindTerminateReason::Abi,
+            rustc_middle::mir::UnwindTerminateReason::InCleanup => UnwindTerminateReason::InCleanup,
+        };
+        Ok(TerminatorKind::UnwindTerminate(reason, fun_ref))
     }
 
     /// Translate a function call statement.
@@ -1741,6 +1825,7 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
     fn translate_function_call(
         &mut self,
         span: Span,
+        mir_block_id: mir::BasicBlockIdx,
         fun: &mir::Operand,
         args: &Vec<mir::Operand>,
         destination: &mir::Place,
@@ -1776,12 +1861,13 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
                     };
 
                     if matches!(dyn_element_place.ty.kind(), TyKind::DynTrait(_)) {
-                        let PlaceKind::Projection(dyn_ref_place, ProjectionElem::Deref) =
-                            dyn_element_place.kind
-                        else {
+                        let PlaceKind::Projection(proj) = &dyn_element_place.kind else {
                             panic!("dyn variable without a deref?")
                         };
-                        dyn_element_place = *dyn_ref_place.clone();
+                        let (dyn_ref_place, ProjectionElem::Deref) = &**proj else {
+                            panic!("dyn variable without a deref?")
+                        };
+                        dyn_element_place = dyn_ref_place.clone();
                     }
 
                     // Smart-pointer receivers (e.g. `Rc<dyn Trait>`, `Pin<&mut dyn Trait>`)
@@ -1829,7 +1915,10 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
                     let fn_pointer_place = self.locals.new_var(None, unit_ptr_ptr_ty.clone());
                     extra_stts.push(StatementKind::Assign(fn_pointer_place.clone(), fn_pointer));
                     FnOperand::Dynamic(
-                        Operand::Copy(fn_pointer_place.deref(), self.dummy_copy_proof()),
+                        Box::new(Operand::Copy(
+                            fn_pointer_place.deref(),
+                            self.dummy_copy_proof(),
+                        )),
                         RegionArgs::empty(),
                     )
                 } else {
@@ -1842,7 +1931,7 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
                     TyKind::FnPtr(sig) => RegionArgs::erased(sig.regions.len()),
                     _ => RegionArgs::empty(),
                 };
-                FnOperand::Dynamic(fun, regions)
+                FnOperand::Dynamic(Box::new(fun), regions)
             }
         };
         let call = Call {
@@ -1858,7 +1947,7 @@ impl<'tcx> BlockTransCtx<'tcx, '_, '_, '_> {
                 self.blocks.push(abort.into_block(UnwindKind::Regular))
             }
         };
-        let on_unwind = self.translate_unwind(span, unwind);
+        let on_unwind = self.translate_unwind(span, mir_block_id, unwind)?;
         self.statements.extend(
             extra_stts
                 .into_iter()

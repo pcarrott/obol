@@ -60,7 +60,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         _2 = Option::<u32>::Some { _0: const 42u32 };
@@ -110,7 +109,6 @@ fn {impl GenericTrait<Option::<_>> for Override::<_>}::provided::<u32, Option::<
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_3);
         storage_live(_4);
         _4 = &y;
@@ -157,7 +155,6 @@ fn test_crate::GenericTrait::provided::<NoOverride::<u32>, Option::<u32>, Option
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_3);
         storage_live(_4);
         _4 = &y;
@@ -264,7 +261,6 @@ fn {impl GenericTrait<Option::<_>> for Override::<_>}::other_method::<u32>()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -277,7 +273,6 @@ fn {impl GenericTrait<Option::<_>> for NoOverride::<_>}::other_method::<u32>()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

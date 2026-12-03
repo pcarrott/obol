@@ -43,12 +43,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<core::io::io_slice::IoSlice::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<core::io::io_slice::IoSlice::<'_>> {
   pointer: *const core::io::io_slice::IoSlice::<'_> is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<[core::io::io_slice::IoSlice::<'_>]>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<[core::io::io_slice::IoSlice::<'_>]> {
   pointer: *const [core::io::io_slice::IoSlice::<'_>] is !null,
@@ -71,12 +73,14 @@ struct str {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -153,6 +157,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -187,6 +192,7 @@ pub struct ManuallyDrop::<[u8; 0usize]> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -256,7 +262,6 @@ pub fn foo(bufs: &'_ mut &'_ mut [core::io::io_slice::IoSlice::<'_>])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = &two-phase-mut (*bufs);
@@ -382,7 +387,6 @@ pub fn advance_slices::<'_>(bufs: &'_ mut &'_ mut [core::io::io_slice::IoSlice::
         storage_live(_43);
         storage_live(_50);
         storage_live(_68);
-        _0 = ();
         remove = const 0usize;
         self_17 = noretag copy (*bufs);
         storage_live(end_or_len_24);
@@ -501,7 +505,7 @@ pub fn advance_slices::<'_>(bufs: &'_ mut &'_ mut [core::io::io_slice::IoSlice::
         storage_dead(_41);
         storage_live(_45);
         _45 = copy self_8 < copy len_42;
-        if move _45 -> bb8 else -> bb26;
+        if move _45 -> bb8 else -> bb27;
     }
 
     bb8: {
@@ -569,14 +573,19 @@ pub fn advance_slices::<'_>(bufs: &'_ mut &'_ mut [core::io::io_slice::IoSlice::
         _56 = noretag copy self_18.metadata;
         _11 = move _56 == const 0usize;
         storage_dead(_56);
-        if move _11 -> bb14 else -> bb18;
+        if move _11 -> bb14 else -> bb19;
     }
 
     bb14: {
-        switch copy n -> 0usize: bb24, otherwise: bb15;
+        switch copy n -> 0usize: bb15, otherwise: bb16;
     }
 
     bb15: {
+        _0 = const ();
+        goto bb22;
+    }
+
+    bb16: {
         storage_live(_13);
         storage_live(s_57);
         s_57 = const unsize_cast<&'_ str, 39usize>(&raw const anon_const_1);
@@ -606,35 +615,57 @@ pub fn advance_slices::<'_>(bufs: &'_ mut &'_ mut [core::io::io_slice::IoSlice::
         storage_dead(_60);
         storage_dead(_58);
         storage_dead(s_57);
-        _12 = panic_fmt(move _13) -> bb16 (unwind: bb17);
-    }
-
-    bb16: {
-        undefined_behavior;
+        _12 = panic_fmt(move _13) -> bb17 (unwind: bb18);
     }
 
     bb17: {
-        unwind_continue;
+        undefined_behavior;
     }
 
     bb18: {
-        _19 = noretag copy (*bufs);
-        _15 = noretag copy _19.metadata;
-        _16 = const 0usize < copy _15;
-        assert assert(move _16 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb19 (unwind: bb25);
+        unwind_continue;
     }
 
     bb19: {
+        _19 = noretag copy (*bufs);
+        _15 = noretag copy _19.metadata;
+        _16 = copy _15 > const 0usize;
+        assert assert(move _16 == true) (bounds_check) -> bb20 (unwind: bb26);
+    }
+
+    bb20: {
         _20 = noretag copy (*bufs);
         self_14 = &two-phase-mut (*_20)[const 0usize];
         storage_live(_66);
         storage_live(_67);
         _67 = copy (*self_14)._0.vec.iov_len;
-        _66 = move _67 < copy n;
-        if move _66 -> bb20 else -> bb23;
+        _66 = copy n <= move _67;
+        if move _66 -> bb21 else -> bb23;
     }
 
-    bb20: {
+    bb21: {
+        storage_dead(_67);
+        storage_dead(_66);
+        (*self_14)._0.vec.iov_len = copy (*self_14)._0.vec.iov_len wrap.- copy n;
+        storage_live(_70);
+        storage_live(self_71);
+        self_71 = copy (*self_14)._0.vec.iov_base;
+        storage_live(_85);
+        _85 = copy n ub.* const size_of::<c_void>();
+        _70 = &raw mut (*self_71).offset!(copy _85);
+        storage_dead(self_71);
+        (*self_14)._0.vec.iov_base = copy _70;
+        storage_dead(_70);
+        _0 = const ();
+        goto bb22;
+    }
+
+    bb22: {
+        storage_dead(_11);
+        return;
+    }
+
+    bb23: {
         storage_dead(_67);
         storage_live(_69);
         storage_live(s_72);
@@ -665,36 +696,11 @@ pub fn advance_slices::<'_>(bufs: &'_ mut &'_ mut [core::io::io_slice::IoSlice::
         storage_dead(_75);
         storage_dead(_73);
         storage_dead(s_72);
-        _68 = panic_fmt(move _69) -> bb21 (unwind: bb22);
-    }
-
-    bb21: {
-        undefined_behavior;
-    }
-
-    bb22: {
-        unwind_continue;
-    }
-
-    bb23: {
-        storage_dead(_67);
-        storage_dead(_66);
-        (*self_14)._0.vec.iov_len = copy (*self_14)._0.vec.iov_len wrap.- copy n;
-        storage_live(_70);
-        storage_live(self_71);
-        self_71 = copy (*self_14)._0.vec.iov_base;
-        storage_live(_85);
-        _85 = copy n ub.* const size_of::<c_void>();
-        _70 = &raw mut (*self_71).offset!(copy _85);
-        storage_dead(self_71);
-        (*self_14)._0.vec.iov_base = copy _70;
-        storage_dead(_70);
-        goto bb24;
+        _68 = panic_fmt(move _69) -> bb24 (unwind: bb25);
     }
 
     bb24: {
-        storage_dead(_11);
-        return;
+        undefined_behavior;
     }
 
     bb25: {
@@ -702,6 +708,10 @@ pub fn advance_slices::<'_>(bufs: &'_ mut &'_ mut [core::io::io_slice::IoSlice::
     }
 
     bb26: {
+        unwind_continue;
+    }
+
+    bb27: {
         storage_live(_46);
         _46 = copy self_8 ub.- copy len_42;
         _7 = Option::<usize>::Some { _0: move _46 };
@@ -749,7 +759,6 @@ fn precondition_check(data: *mut (), size: usize, align: usize, len: usize)
         storage_live(_0);
         storage_live(msg);
         storage_live(_9);
-        _0 = ();
         storage_live(_5);
         storage_live(ptr);
         ptr = cast<*const ()>(copy data);
@@ -800,6 +809,7 @@ fn precondition_check(data: *mut (), size: usize, align: usize, len: usize)
     }
 
     bb7: {
+        _0 = const ();
         storage_dead(_7);
         storage_dead(_5);
         return;
@@ -855,7 +865,7 @@ fn precondition_check(data: *mut (), size: usize, align: usize, len: usize)
     }
 
     bb13: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -1047,7 +1057,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -1205,6 +1215,11 @@ pub fn is_aligned_to::<()>(self: *const (), align: usize) -> bool
     }
 }
 
+// Full name: core::panicking::panic_cannot_unwind
+#[lang_item(PanicCannotUnwind)]
+fn panic_cannot_unwind() -> !
+= <missing>
+
 // Full name: core::panicking::panic_nounwind_fmt
 #[track_caller]
 pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
@@ -1234,7 +1249,7 @@ pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -1322,10 +1337,10 @@ fn core::slice::index::slice_index_fail::do_panic#3(end: usize, len: usize) -> !
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -1366,11 +1381,11 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::ctpop::<usize>
 #[rustc_intrinsic]
-pub fn ctpop::<usize>(x_1: usize) -> u32
+pub fn ctpop::<usize>(_1: usize) -> u32
 = <intrinsic:ctpop>
 
 // Full name: core::panicking::panic_nounwind_fmt::compiletime

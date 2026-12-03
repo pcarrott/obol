@@ -98,7 +98,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         _2 = new::<u8>() -> bb1 (unwind: bb4);
@@ -179,8 +178,10 @@ extern fn __rust_no_alloc_shim_is_unstable_v2()
 = <extern:_RNvCs<hash>_7___rustc35___rust_no_alloc_shim_is_unstable_v2>
 
 // Full name: alloc::alloc::__rust_alloc
+#[rustc_allocator_zeroed_variant = "__rust_alloc_zeroed"]
+#[rustc_allocator]
 extern fn __rust_alloc(_1: usize, _2: Alignment) -> *mut u8
-= <extern:_RNvCs<hash>_7___rustc12___rust_alloc> linked to __rdl_alloc
+= <extern:_RNvCs<hash>_7___rustc12___rust_alloc> linked(alloc) to __rdl_alloc
 
 // Full name: std::alloc::__default_lib_allocator::__rdl_alloc
 pub fn __rdl_alloc(_1: usize, _2: usize) -> *mut u8

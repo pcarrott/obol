@@ -21,7 +21,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = method::<()>() -> bb1 (unwind: bb2);
     }
 
@@ -41,7 +40,6 @@ fn method::<()>()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

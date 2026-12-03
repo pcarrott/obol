@@ -67,7 +67,7 @@ impl ItemTransCtx<'_, '_> {
     ) -> Result<TypeSource, Error> {
         let signature = FunSig {
             is_unsafe: false,
-            abi: Abi::rust(),
+            abi: from_rustc::ExternAbi::rust(),
             is_variadic: false,
             inputs: vec![],
             output: Ty::mk_unit(),

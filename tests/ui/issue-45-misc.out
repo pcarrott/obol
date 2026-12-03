@@ -69,12 +69,14 @@ struct Drain::<'_, '_, i32, core::ops::try_trait::{NeverShortCircuit::<_>}::wrap
 }
 
 // Full name: core::ptr::non_null::NonNull::<i32>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<i32> {
   pointer: *const i32 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<ManuallyDrop::<[i32; 256usize]>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<ManuallyDrop::<[i32; 256usize]>> {
   pointer: *const ManuallyDrop::<[i32; 256usize]> is !null,
@@ -156,12 +158,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -198,6 +202,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -275,6 +280,7 @@ pub struct FormattingOptions {
 pub struct Error {}
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -291,6 +297,7 @@ pub struct Range::<usize> {
   end: usize,
 }
 
+#[lang_item(Debug)]
 #[diagnostic_item("Debug")]
 vtable {vtable}::core::fmt::Debug::<&'_ usize>: [*const (); 4usize] = [cast<*const ()>(fnptr(drop_glue::<&'_ usize>)), no-provenance 8, no-provenance 8, cast<*const ()>(fnptr({impl core::fmt::Debug for &'_ T}::fmt::<'_, usize>))]
 
@@ -334,6 +341,7 @@ vtable unknown_trait::<&'_ usize>: [*const (); 3usize] = [cast<*const ()>(fnptr(
 // Full name: FakeTrait
 trait FakeTrait
 
+#[lang_item(Debug)]
 #[diagnostic_item("Debug")]
 trait core::fmt::Debug
 
@@ -434,7 +442,7 @@ impl<'_, '_, _, _, T, F> Drop for Drain::<'_, '_, _, _> {
 }
 
 // Full name: core::array::drain::{impl FnMut<(usize,)> for &'_ mut Drain::<'_, '_, _, missing(@TypeFree(5))>}
-impl<'_, '_, '_, _, _, _, T, U, F> FnMut<(usize,)> for &'_ mut Drain::<'_, '_, _, missing(@TypeFree(5))> {
+impl<'_, '_, '_, _, _, _, T, U, F> "impl_FnMut_for_ref_mut" FnMut<(usize,)> for &'_ mut Drain::<'_, '_, _, missing(@TypeFree(5))> {
     vtable: unknown // obol doesn't translate trait impl vtables
 }
 
@@ -449,7 +457,7 @@ impl<'_, _, T> Drop for Guard::<'_, _> {
 }
 
 // Full name: core::fmt::{impl Display for &'_ T}
-impl<'_, _, T> Display for &'_ T {
+impl<'_, _, T> "impl_Display_for_ref" Display for &'_ T {
     vtable: unknown // obol doesn't translate trait impl vtables
 }
 
@@ -465,7 +473,7 @@ impl "impl_Display_for_str" Display for str {
 
 // Full name: {impl core::fmt::Debug for &'_ usize}
 impl core::fmt::Debug for &'_ usize {
-    proof ImpliedClause0: (&'_ usize: FakeTrait) = {impl FakeTrait for &'_ usize}
+    proof ImpliedClause0: (&'_ usize: FakeTrait) = impl_FakeTrait_for_ref
     vtable: {vtable}::core::fmt::Debug::<&'_ usize>
 }
 
@@ -495,7 +503,7 @@ impl "impl_Display_for_usize" Display for usize {
 }
 
 // Full name: {impl FakeTrait for &'_ usize}
-impl FakeTrait for &'_ usize {
+impl "impl_FakeTrait_for_ref" FakeTrait for &'_ usize {
     vtable: unknown_trait::<&'_ usize>
 }
 
@@ -550,7 +558,6 @@ fn cbd(prf_input: [u8; 33usize])
         storage_live(_5);
         storage_live(_10);
         storage_live(_14);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = Range::<u8> { start: const 0u8, end: const 3u8 };
@@ -598,7 +605,7 @@ fn cbd(prf_input: [u8; 33usize])
         storage_live(_13);
         _13 = const 0usize;
         _14 = copy _13 < const 33usize;
-        assert assert(move _14 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb6 (unwind: bb7);
+        assert assert(move _14 == true) (bounds_check) -> bb6 (unwind: bb7);
     }
 
     bb6: {
@@ -663,7 +670,6 @@ fn select(lhs: &'_ [u8], rhs: &'_ [u8])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_3);
         storage_live(_4);
         _4 = const true;
@@ -982,7 +988,7 @@ pub fn try_map::<i32, NeverShortCircuit::<i32>, core::ops::try_trait::{NeverShor
     }
 
     bb8: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 }
 
@@ -1159,12 +1165,12 @@ fn drop_glue::<Drain::<'_, '_, i32, core::ops::try_trait::{NeverShortCircuit::<_
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &mut (*_1);
         _3 = {impl Drop for Drain::<'_, '_, _, _>}::drop::<'_, '_, i32, core::ops::try_trait::{NeverShortCircuit::<_>}::wrap_mut_1::{closure}::{closure}>(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -1172,6 +1178,11 @@ fn drop_glue::<Drain::<'_, '_, i32, core::ops::try_trait::{NeverShortCircuit::<_
         unwind_continue;
     }
 }
+
+// Full name: core::panicking::panic_in_cleanup
+#[lang_item(PanicInCleanup)]
+fn panic_in_cleanup() -> !
+= <missing>
 
 // Full name: core::cmp::impls::{impl PartialOrd<u8> for u8}::lt
 pub fn lt(self: &'_ u8, other: &'_ u8) -> bool
@@ -1468,7 +1479,7 @@ fn try_from_fn_erased::<NeverShortCircuit::<i32>, &'_ mut Drain::<'_, '_, i32, c
     }
 
     bb22: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 
     bb23: {
@@ -1553,7 +1564,6 @@ pub fn {impl Drop for Drain::<'_, '_, _, _>}::drop::<'_, '_, i32, core::ops::try
         storage_live(self_12);
         storage_live(_14);
         storage_live(_19);
-        _0 = ();
         if const IS_ZST::<i32> -> bb1 else -> bb2;
     }
 
@@ -1695,7 +1705,6 @@ fn core::num::{u8}::unchecked_add::precondition_check(lhs: u8, rhs: u8)
         storage_live(_0);
         storage_live(msg);
         storage_live(_6);
-        _0 = ();
         storage_live(_3);
         storage_live(_4);
         _4 = add_with_overflow::<u8>(copy lhs, copy rhs) -> bb1 (unwind: bb6);
@@ -1748,6 +1757,7 @@ fn core::num::{u8}::unchecked_add::precondition_check(lhs: u8, rhs: u8)
 
     bb5: {
         storage_dead(_4);
+        _0 = const ();
         storage_dead(_3);
         return;
     }
@@ -1940,12 +1950,12 @@ fn drop_glue::<Guard::<'_, i32>>(_1: &'_ mut Guard::<'_, i32>)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &mut (*_1);
         _3 = {impl Drop for Guard::<'_, _>}::drop::<'_, i32>(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -1983,13 +1993,13 @@ fn impl_SliceIndex_slice_for_usize::get_unchecked_mut::precondition_check(this: 
         storage_live(_0);
         storage_live(msg);
         storage_live(_5);
-        _0 = ();
         storage_live(_3);
         _3 = copy this < copy len;
         if move _3 -> bb1 else -> bb2;
     }
 
     bb1: {
+        _0 = const ();
         storage_dead(_3);
         return;
     }
@@ -2066,7 +2076,6 @@ fn core::num::{usize}::unchecked_add::precondition_check(lhs: usize, rhs: usize)
         storage_live(msg);
         storage_live(_4);
         storage_live(_6);
-        _0 = ();
         storage_live(_7);
         storage_live(_8);
         _8 = cast<u64>(copy lhs);
@@ -2123,6 +2132,7 @@ fn core::num::{usize}::unchecked_add::precondition_check(lhs: usize, rhs: usize)
     }
 
     bb5: {
+        _0 = const ();
         return;
     }
 
@@ -2140,7 +2150,7 @@ fn drop_glue::<[i32]>(_1: &'_ mut [i32])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }
@@ -2168,13 +2178,13 @@ fn core::ptr::const_ptr::{*const T}::offset_from_unsigned::precondition_check(th
         storage_live(_0);
         storage_live(msg);
         storage_live(_5);
-        _0 = ();
         storage_live(_3);
         _3 = copy this >= copy origin;
         if move _3 -> bb1 else -> bb2;
     }
 
     bb1: {
+        _0 = const ();
         storage_dead(_3);
         return;
     }
@@ -2259,12 +2269,12 @@ pub fn panic(expr: &'_ str) -> !
 
 // Full name: core::intrinsics::ptr_offset_from_unsigned::<i32>
 #[rustc_intrinsic]
-pub fn ptr_offset_from_unsigned::<i32>(ptr_1: *const i32, base_2: *const i32) -> usize
+pub fn ptr_offset_from_unsigned::<i32>(_1: *const i32, _2: *const i32) -> usize
 = <intrinsic:ptr_offset_from_unsigned>
 
 // Full name: core::intrinsics::add_with_overflow::<u8>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<u8>(x_1: u8, y_2: u8) -> (u8, bool)
+pub fn add_with_overflow::<u8>(_1: u8, _2: u8) -> (u8, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_nounwind_fmt
@@ -2296,7 +2306,7 @@ pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -2362,7 +2372,6 @@ fn core::num::{usize}::unchecked_sub::precondition_check(lhs: usize, rhs: usize)
         storage_live(msg);
         storage_live(_4);
         storage_live(_6);
-        _0 = ();
         storage_live(_7);
         storage_live(_8);
         _8 = cast<u64>(copy lhs);
@@ -2419,6 +2428,7 @@ fn core::num::{usize}::unchecked_sub::precondition_check(lhs: usize, rhs: usize)
     }
 
     bb5: {
+        _0 = const ();
         return;
     }
 
@@ -2483,7 +2493,7 @@ pub fn conjure_zst::<i32>() -> i32
         _9 = transmute<NonNull::<()>>(copy _12);
         storage_live(_10);
         storage_live(_11);
-        _11 = fn_def_to_fn_ptr(const {impl Display for &'_ T}::fmt::<'_, str>);
+        _11 = fn_def_to_fn_ptr(const impl_Display_for_ref::fmt::<'_, str>);
         _10 = transmute<unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>>(copy _11);
         storage_dead(_11);
         _8 = ArgumentType::<'_>::Placeholder { value: move _9, formatter: copy _10, _lifetime: const PhantomData::<&'_ ()> {  } };
@@ -2541,7 +2551,6 @@ pub fn {impl Drop for Guard::<'_, _>}::drop::<'_, i32>(self_1: &'_ mut Guard::<'
         storage_live(index);
         storage_live(self_5);
         storage_live(_8);
-        _0 = ();
         storage_live(self_3);
         self_5 = noretag copy (*self_1).array_mut;
         index = copy (*self_1).initialized;
@@ -2598,6 +2607,7 @@ pub fn {impl Drop for Guard::<'_, _>}::drop::<'_, i32>(self_1: &'_ mut Guard::<'
     bb7: {
         storage_dead(to_drop);
         storage_dead(self_3);
+        _0 = const ();
         return;
     }
 
@@ -2617,11 +2627,11 @@ pub fn {fallback}(b: bool)
     bb0: {
         storage_live(_0);
         storage_live(_2);
-        _0 = ();
         _2 = assume(copy b) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -2632,7 +2642,7 @@ pub fn {fallback}(b: bool)
 
 // Full name: core::intrinsics::add_with_overflow::<u64>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<u64>(x_1: u64, y_2: u64) -> (u64, bool)
+pub fn add_with_overflow::<u64>(_1: u64, _2: u64) -> (u64, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::fmt::{Arguments::<'_>}::from_str::<'_>
@@ -2707,7 +2717,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -2785,6 +2795,11 @@ fn compiletime(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 }
 
+// Full name: core::panicking::panic_cannot_unwind
+#[lang_item(PanicCannotUnwind)]
+fn panic_cannot_unwind() -> !
+= <missing>
+
 fn test_crate::map::{closure}::<i16, extern "rust-call" fn((i32,)) -> i32, ()>(_1: &'_ mut test_crate::map::{closure}::{closure}, spread_args: (i32,)) -> i32
 {
     let mut _0: i32; // return
@@ -2803,11 +2818,11 @@ fn test_crate::map::{closure}::<i16, extern "rust-call" fn((i32,)) -> i32, ()>(_
 
 // Full name: core::intrinsics::sub_with_overflow::<u64>
 #[rustc_intrinsic]
-pub fn sub_with_overflow::<u64>(x_1: u64, y_2: u64) -> (u64, bool)
+pub fn sub_with_overflow::<u64>(_1: u64, _2: u64) -> (u64, bool)
 = <intrinsic:sub_with_overflow>
 
 // Full name: core::fmt::{impl Display for &'_ T}::fmt::<'_, str>
-pub fn {impl Display for &'_ T}::fmt::<'_, str>(self: &'_ &'_ str, f: &'_ mut Formatter::<'_>) -> Result::<(), Error>
+pub fn impl_Display_for_ref::fmt::<'_, str>(self: &'_ &'_ str, f: &'_ mut Formatter::<'_>) -> Result::<(), Error>
 {
     let mut _0: Result::<(), Error>; // return
     let self: &'_ &'_ str; // arg #1
@@ -2856,9 +2871,8 @@ fn {impl SliceIndex<[T]> for Range::<usize>}::get_unchecked_mut::precondition_ch
         storage_live(_0);
         storage_live(msg);
         storage_live(_7);
-        _0 = ();
         storage_live(_4);
-        _4 = copy end >= copy start;
+        _4 = copy start <= copy end;
         if move _4 -> bb1 else -> bb3;
     }
 
@@ -2869,6 +2883,7 @@ fn {impl SliceIndex<[T]> for Range::<usize>}::get_unchecked_mut::precondition_ch
     }
 
     bb2: {
+        _0 = const ();
         storage_dead(_5);
         storage_dead(_4);
         return;
@@ -2914,10 +2929,10 @@ fn {impl SliceIndex<[T]> for Range::<usize>}::get_unchecked_mut::precondition_ch
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -2958,7 +2973,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::fmt::{impl Display for str}::fmt
 pub fn impl_Display_for_str::fmt(_1: &'_ str, _2: &'_ mut Formatter::<'_>) -> Result::<(), Error>
@@ -2983,7 +2998,7 @@ fn drop_glue::<&'_ usize>(_1: &'_ mut &'_ usize)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }

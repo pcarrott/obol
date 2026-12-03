@@ -8,7 +8,7 @@ use rustc_driver::{Callbacks, Compilation};
 use rustc_interface::Config;
 use rustc_interface::interface::Compiler;
 use rustc_middle::ty::TyCtxt;
-use rustc_session::config::{OutputType, OutputTypes};
+use rustc_session::output::{OutputType, OutputTypes};
 use rustc_span::Symbol;
 use std::ops::Deref;
 use std::{env, fmt};
@@ -18,7 +18,7 @@ fn run_compiler_with_callbacks(
     args: Vec<String>,
     callbacks: &mut (dyn Callbacks + Send),
 ) -> Result<(), ObolError> {
-    rustc_driver::catch_fatal_errors(|| rustc_driver::run_compiler(&args, callbacks))
+    rustc_driver::catch_fatal_errors(|| rustc_driver::compiler_entrypoint(&args, callbacks))
         .map_err(|_| ObolError::RustcError)
 }
 

@@ -27,7 +27,6 @@ pub fn flibidi()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         _1 = call::<'_, flabada>(const flabada) -> bb1 (unwind: bb2);
     }
@@ -51,7 +50,6 @@ pub fn call::<'_, flabada>(_1: flabada)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

@@ -61,7 +61,7 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
             config: uneval::Config {
                 anon_allocs_as_globals: true,
             },
-            alloc_types: self.t_ctx.alloc_types.clone(),
+            state: self.t_ctx.const_reader_state.clone(),
         }
     }
 
@@ -208,7 +208,7 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
             uneval::ConstKind::PtrCast { ptr, unsize } => {
                 let ptr = self.translate_read_const(span, ptr)?;
                 let kind = match self.translate_unsize(span, unsize)? {
-                    Some(metadata) => CastKind::Unsize(ty.clone(), metadata, vec![]),
+                    Some(metadata) => CastKind::Unsize(ty.clone(), metadata, MetadataPath::new()),
                     None => CastKind::RawPtr(ty.clone()),
                 };
                 ConstantExprKind::Cast(ptr, kind)
@@ -227,11 +227,11 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
                                 last_prov = Some((target, prov));
                             }
                             let prov = last_prov.as_ref().unwrap().1.clone();
-                            Byte::Provenance(
-                                prov,
-                                IntegerValue::mk_usize(offset.bytes() as u128),
-                                i,
-                            )
+                            Byte::Provenance(Box::new(PointerFragment {
+                                provenance: prov,
+                                offset: IntegerValue::mk_usize(offset.bytes() as u128),
+                                index: i,
+                            }))
                         }
                     });
                 }

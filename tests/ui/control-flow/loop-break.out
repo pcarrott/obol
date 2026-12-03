@@ -37,7 +37,6 @@ fn do_something()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -50,7 +49,6 @@ fn do_something_at_the_end()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -70,7 +68,6 @@ fn main()
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         _2 = foo() -> bb1 (unwind: bb16);

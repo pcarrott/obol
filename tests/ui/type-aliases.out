@@ -42,7 +42,6 @@ pub fn {impl Sink<u8> for Holder::<u32>}::sink(self: Holder::<u32>)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -63,7 +62,6 @@ pub fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_len);
         _len = const 3usize;
         storage_live(_bytes);
@@ -122,7 +120,6 @@ pub fn {impl Sink<type_error("unsupported alias type")> for PolyWrap::<_>}::sink
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -136,7 +133,6 @@ pub fn feed::<u32>(_x: u8)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

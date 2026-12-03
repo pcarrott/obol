@@ -45,12 +45,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -113,6 +115,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -137,6 +140,7 @@ pub enum Result::<(), Error> {
 pub struct PhantomData::<&'_ ()> {}
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -237,12 +241,11 @@ pub fn incr(x: &'_ mut u32)
     bb0: {
         storage_live(_0);
         storage_live(_2);
-        _0 = ();
         _2 = add_with_overflow::<u32>(copy (*x), const 1u32) -> bb1 (unwind: bb4);
     }
 
     bb1: {
-        assert assert(move _2._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb2 (unwind: bb3);
+        assert assert(move _2._1 == false) (overflow) -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -275,7 +278,7 @@ pub fn index_array_u32(s: [u32; 32usize], i: usize) -> u32
         storage_live(_3);
         _3 = copy i;
         _4 = copy _3 < const 32usize;
-        assert assert(move _4 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _4 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -303,7 +306,7 @@ pub fn index_array_copy(x: &'_ [u32; 32usize]) -> u32
         storage_live(_2);
         _2 = const 0usize;
         _3 = copy _2 < const 32usize;
-        assert assert(move _3 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _3 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -566,14 +569,14 @@ pub fn index_index_array(s: [[u32; 32usize]; 32usize], i: usize, j: usize) -> u3
         storage_live(_4);
         _4 = copy i;
         _5 = copy _4 < const 32usize;
-        assert assert(move _5 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb4);
+        assert assert(move _5 == true) (bounds_check) -> bb1 (unwind: bb4);
     }
 
     bb1: {
         storage_live(_6);
         _6 = copy j;
         _7 = copy _6 < const 32usize;
-        assert assert(move _7 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb2 (unwind: bb3);
+        assert assert(move _7 == true) (bounds_check) -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -608,18 +611,17 @@ pub fn update_update_array(s: [[u32; 32usize]; 32usize], i: usize, j: usize)
         storage_live(_0);
         storage_live(_5);
         storage_live(_7);
-        _0 = ();
         storage_live(_4);
         _4 = copy i;
         _5 = copy _4 < const 32usize;
-        assert assert(move _5 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb4);
+        assert assert(move _5 == true) (bounds_check) -> bb1 (unwind: bb4);
     }
 
     bb1: {
         storage_live(_6);
         _6 = copy j;
         _7 = copy _6 < const 32usize;
-        assert assert(move _7 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb2 (unwind: bb3);
+        assert assert(move _7 == true) (bounds_check) -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -652,11 +654,10 @@ pub fn incr_array_self(s: &'_ mut [u32; 2usize])
         storage_live(_0);
         storage_live(_3);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         _2 = const 0usize;
         _3 = copy _2 < const 2usize;
-        assert assert(move _3 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb6);
+        assert assert(move _3 == true) (bounds_check) -> bb1 (unwind: bb6);
     }
 
     bb1: {
@@ -664,7 +665,7 @@ pub fn incr_array_self(s: &'_ mut [u32; 2usize])
     }
 
     bb2: {
-        assert assert(move _4._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb3 (unwind: bb4);
+        assert assert(move _4._1 == false) (overflow) -> bb3 (unwind: bb4);
     }
 
     bb3: {
@@ -704,13 +705,12 @@ pub fn incr_slice_self(s: &'_ mut [u32])
         storage_live(_4);
         storage_live(_5);
         storage_live(_6);
-        _0 = ();
         storage_live(_2);
         _2 = const 0usize;
         _3 = &raw const (*s) with_metadata(read s.metadata);
         _4 = noretag copy _3.metadata;
         _5 = copy _2 < copy _4;
-        assert assert(move _5 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb6);
+        assert assert(move _5 == true) (bounds_check) -> bb1 (unwind: bb6);
     }
 
     bb1: {
@@ -718,7 +718,7 @@ pub fn incr_slice_self(s: &'_ mut [u32])
     }
 
     bb2: {
-        assert assert(move _6._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb3 (unwind: bb4);
+        assert assert(move _6._1 == false) (overflow) -> bb3 (unwind: bb4);
     }
 
     bb3: {
@@ -750,7 +750,6 @@ pub fn array_local_deep_copy(x: &'_ [u32; 32usize])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_y);
         _y = copy (*x);
         _0 = const ();
@@ -767,7 +766,6 @@ pub fn take_array(_1: [u32; 2usize])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -781,7 +779,6 @@ pub fn take_array_borrow(_1: &'_ [u32; 2usize])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -795,7 +792,6 @@ pub fn take_slice(_1: &'_ [u32])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -809,7 +805,6 @@ pub fn take_mut_slice(_1: &'_ mut [u32])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -839,7 +834,6 @@ pub fn const_slice()
     bb0: {
         storage_live(_0);
         storage_live(_4);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         storage_live(_3);
@@ -878,7 +872,6 @@ pub fn take_all()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(x);
         x = [const 0u32, const 0u32];
         storage_live(_2);
@@ -981,7 +974,7 @@ pub fn index_array(x: [u32; 2usize]) -> u32
         storage_live(_2);
         _2 = const 0usize;
         _3 = copy _2 < const 2usize;
-        assert assert(move _3 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _3 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -1009,7 +1002,7 @@ pub fn index_array_borrow(x: &'_ [u32; 2usize]) -> u32
         storage_live(_2);
         _2 = const 0usize;
         _3 = copy _2 < const 2usize;
-        assert assert(move _3 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _3 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -1040,7 +1033,7 @@ pub fn index_slice_u32_0(x: &'_ [u32]) -> u32
         _2 = const 0usize;
         _3 = noretag copy x.metadata;
         _4 = copy _2 < copy _3;
-        assert assert(move _4 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _4 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -1074,7 +1067,7 @@ pub fn index_mut_slice_u32_0(x: &'_ mut [u32]) -> u32
         _3 = &raw const (*x) with_metadata(read x.metadata);
         _4 = noretag copy _3.metadata;
         _5 = copy _2 < copy _4;
-        assert assert(move _5 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _5 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -1176,7 +1169,7 @@ pub fn index_all() -> u32
     }
 
     bb6: {
-        assert assert(move _13._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb7 (unwind: bb26);
+        assert assert(move _13._1 == false) (overflow) -> bb7 (unwind: bb26);
     }
 
     bb7: {
@@ -1197,7 +1190,7 @@ pub fn index_all() -> u32
     }
 
     bb9: {
-        assert assert(move _17._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb10 (unwind: bb23);
+        assert assert(move _17._1 == false) (overflow) -> bb10 (unwind: bb23);
     }
 
     bb10: {
@@ -1221,7 +1214,7 @@ pub fn index_all() -> u32
     }
 
     bb12: {
-        assert assert(move _22._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb13 (unwind: bb20);
+        assert assert(move _22._1 == false) (overflow) -> bb13 (unwind: bb20);
     }
 
     bb13: {
@@ -1245,7 +1238,7 @@ pub fn index_all() -> u32
     }
 
     bb15: {
-        assert assert(move _27._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb16 (unwind: bb17);
+        assert assert(move _27._1 == false) (overflow) -> bb16 (unwind: bb17);
     }
 
     bb16: {
@@ -1323,11 +1316,10 @@ pub fn update_array(x: [u32; 2usize])
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         storage_live(_2);
         _2 = const 0usize;
         _3 = copy _2 < const 2usize;
-        assert assert(move _3 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _3 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -1353,11 +1345,10 @@ pub fn update_array_mut_borrow(x: &'_ mut [u32; 2usize])
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         storage_live(_2);
         _2 = const 0usize;
         _3 = copy _2 < const 2usize;
-        assert assert(move _3 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _3 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -1387,13 +1378,12 @@ pub fn update_mut_slice(x: &'_ mut [u32])
         storage_live(_3);
         storage_live(_4);
         storage_live(_5);
-        _0 = ();
         storage_live(_2);
         _2 = const 0usize;
         _3 = &raw const (*x) with_metadata(read x.metadata);
         _4 = noretag copy _3.metadata;
         _5 = copy _2 < copy _4;
-        assert assert(move _5 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _5 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -1427,7 +1417,6 @@ pub fn update_all()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(x);
         x = [const 0u32, const 0u32];
         storage_live(_2);
@@ -1511,7 +1500,6 @@ pub fn range_all()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(x);
         x = [const 0u32, const 0u32, const 0u32, const 0u32];
         storage_live(_2);
@@ -1569,7 +1557,7 @@ pub fn deref_array_borrow(x_1: &'_ [u32; 2usize]) -> u32
         storage_live(_3);
         _3 = const 0usize;
         _4 = copy _3 < const 2usize;
-        assert assert(move _4 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _4 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -1601,7 +1589,7 @@ pub fn deref_array_mut_borrow(x_1: &'_ mut [u32; 2usize]) -> u32
         storage_live(_3);
         _3 = const 0usize;
         _4 = copy _3 < const 2usize;
-        assert assert(move _4 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _4 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -1624,7 +1612,6 @@ pub fn take_array_t(_1: [AB; 2usize])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -1642,7 +1629,6 @@ pub fn non_copyable_array()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(x);
         storage_live(_2);
         _2 = AB::A {  };
@@ -1729,7 +1715,7 @@ pub fn sum(s: &'_ [u32]) -> u32
         _11 = copy i;
         _12 = noretag copy s.metadata;
         _13 = copy _11 < copy _12;
-        assert assert(move _13 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb4 (unwind: bb13);
+        assert assert(move _13 == true) (bounds_check) -> bb4 (unwind: bb13);
     }
 
     bb4: {
@@ -1738,7 +1724,7 @@ pub fn sum(s: &'_ [u32]) -> u32
     }
 
     bb5: {
-        assert assert(move _14._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb11);
+        assert assert(move _14._1 == false) (overflow) -> bb6 (unwind: bb11);
     }
 
     bb6: {
@@ -1749,7 +1735,7 @@ pub fn sum(s: &'_ [u32]) -> u32
     }
 
     bb7: {
-        assert assert(move _15._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb8 (unwind: bb9);
+        assert assert(move _15._1 == false) (overflow) -> bb8 (unwind: bb9);
     }
 
     bb8: {
@@ -1901,7 +1887,7 @@ pub fn sum2(s: &'_ [u32], s2: &'_ [u32]) -> u32
         _20 = copy i;
         _21 = noretag copy s.metadata;
         _22 = copy _20 < copy _21;
-        assert assert(move _22 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb7 (unwind: bb22);
+        assert assert(move _22 == true) (bounds_check) -> bb7 (unwind: bb22);
     }
 
     bb7: {
@@ -1911,7 +1897,7 @@ pub fn sum2(s: &'_ [u32], s2: &'_ [u32]) -> u32
         _24 = copy i;
         _25 = noretag copy s2.metadata;
         _26 = copy _24 < copy _25;
-        assert assert(move _26 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb8 (unwind: bb21);
+        assert assert(move _26 == true) (bounds_check) -> bb8 (unwind: bb21);
     }
 
     bb8: {
@@ -1920,7 +1906,7 @@ pub fn sum2(s: &'_ [u32], s2: &'_ [u32]) -> u32
     }
 
     bb9: {
-        assert assert(move _27._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb10 (unwind: bb19);
+        assert assert(move _27._1 == false) (overflow) -> bb10 (unwind: bb19);
     }
 
     bb10: {
@@ -1931,7 +1917,7 @@ pub fn sum2(s: &'_ [u32], s2: &'_ [u32]) -> u32
     }
 
     bb11: {
-        assert assert(move _28._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb12 (unwind: bb17);
+        assert assert(move _28._1 == false) (overflow) -> bb12 (unwind: bb17);
     }
 
     bb12: {
@@ -1943,7 +1929,7 @@ pub fn sum2(s: &'_ [u32], s2: &'_ [u32]) -> u32
     }
 
     bb13: {
-        assert assert(move _29._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb14 (unwind: bb15);
+        assert assert(move _29._1 == false) (overflow) -> bb14 (unwind: bb15);
     }
 
     bb14: {
@@ -2043,7 +2029,6 @@ pub fn f0()
         storage_live(_6);
         storage_live(_7);
         storage_live(_8);
-        _0 = ();
         storage_live(s);
         storage_live(_2);
         storage_live(_3);
@@ -2059,7 +2044,7 @@ pub fn f0()
         _6 = &raw const (*s) with_metadata(read s.metadata);
         _7 = noretag copy _6.metadata;
         _8 = copy _5 < copy _7;
-        assert assert(move _8 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _8 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -2087,13 +2072,12 @@ pub fn f1()
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         storage_live(s);
         s = [const 1u32, const 2u32];
         storage_live(_2);
         _2 = const 0usize;
         _3 = copy _2 < const 2usize;
-        assert assert(move _3 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _3 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -2117,7 +2101,6 @@ pub fn f2(_1: u32)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -2151,7 +2134,7 @@ pub fn f3() -> u32
         storage_live(_4);
         _4 = const 0usize;
         _5 = copy _4 < const 2usize;
-        assert assert(move _5 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb8);
+        assert assert(move _5 == true) (bounds_check) -> bb1 (unwind: bb8);
     }
 
     bb1: {
@@ -2275,7 +2258,7 @@ pub fn f5(x: &'_ [u32; 32usize]) -> u32
         storage_live(_2);
         _2 = const 0usize;
         _3 = copy _2 < const 32usize;
-        assert assert(move _3 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _3 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -2307,7 +2290,6 @@ pub fn ite()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(x);
         x = [const 0u32, const 0u32];
         storage_live(_2);
@@ -2398,7 +2380,6 @@ pub fn zero_slice(a: &'_ mut [u8])
         storage_live(_11);
         storage_live(_12);
         storage_live(_13);
-        _0 = ();
         storage_live(i);
         i = const 0usize;
         storage_live(len);
@@ -2430,7 +2411,7 @@ pub fn zero_slice(a: &'_ mut [u8])
         _10 = &raw const (*a) with_metadata(read a.metadata);
         _11 = noretag copy _10.metadata;
         _12 = copy _9 < copy _11;
-        assert assert(move _12 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb4 (unwind: bb9);
+        assert assert(move _12 == true) (bounds_check) -> bb4 (unwind: bb9);
     }
 
     bb4: {
@@ -2440,7 +2421,7 @@ pub fn zero_slice(a: &'_ mut [u8])
     }
 
     bb5: {
-        assert assert(move _13._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb7);
+        assert assert(move _13._1 == false) (overflow) -> bb6 (unwind: bb7);
     }
 
     bb6: {
@@ -2495,7 +2476,6 @@ pub fn iter_mut_slice(a: &'_ mut [u8])
         storage_live(_0);
         storage_live(_5);
         storage_live(_9);
-        _0 = ();
         storage_live(len);
         storage_live(_3);
         _3 = &(*a) with_metadata(read a.metadata);
@@ -2526,7 +2506,7 @@ pub fn iter_mut_slice(a: &'_ mut [u8])
     }
 
     bb4: {
-        assert assert(move _9._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb5 (unwind: bb6);
+        assert assert(move _9._1 == false) (overflow) -> bb5 (unwind: bb6);
     }
 
     bb5: {
@@ -2621,7 +2601,7 @@ pub fn sum_mut_slice(a: &'_ mut [u32]) -> u32
         _12 = &raw const (*a) with_metadata(read a.metadata);
         _13 = noretag copy _12.metadata;
         _14 = copy _11 < copy _13;
-        assert assert(move _14 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb4 (unwind: bb13);
+        assert assert(move _14 == true) (bounds_check) -> bb4 (unwind: bb13);
     }
 
     bb4: {
@@ -2630,7 +2610,7 @@ pub fn sum_mut_slice(a: &'_ mut [u32]) -> u32
     }
 
     bb5: {
-        assert assert(move _15._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb11);
+        assert assert(move _15._1 == false) (overflow) -> bb6 (unwind: bb11);
     }
 
     bb6: {
@@ -2641,7 +2621,7 @@ pub fn sum_mut_slice(a: &'_ mut [u32]) -> u32
     }
 
     bb7: {
-        assert assert(move _16._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb8 (unwind: bb9);
+        assert assert(move _16._1 == false) (overflow) -> bb8 (unwind: bb9);
     }
 
     bb8: {
@@ -2697,7 +2677,6 @@ fn slice_pattern_1(x: [(); 1usize])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_named);
         _named = copy x[const 0usize];
         _0 = const ();
@@ -2715,7 +2694,6 @@ fn slice_pattern_3(x: &'_ [(); 1usize])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_named);
         _named = &(*x)[const 0usize];
         _0 = const ();
@@ -2741,7 +2719,6 @@ fn slice_pattern_4(x: &'_ [()])
         storage_live(_3);
         storage_live(_4);
         storage_live(_5);
-        _0 = ();
         _3 = noretag copy x.metadata;
         _2 = move _3;
         _4 = const 1usize;
@@ -2769,7 +2746,7 @@ fn slice_pattern_4(x: &'_ [()])
 
 // Full name: core::intrinsics::add_with_overflow::<u32>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<u32>(x_1: u32, y_2: u32) -> (u32, bool)
+pub fn add_with_overflow::<u32>(_1: u32, _2: u32) -> (u32, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_add_overflow
@@ -2833,6 +2810,7 @@ pub fn impl_Index_for_slice::index::<u32, Range::<usize>>(self: &'_ [u32], index
 }
 
 // Full name: core::slice::index::{impl IndexMut<I> for [T]}::index_mut::<u32, Range::<usize>>
+#[rustc_no_writable]
 pub fn impl_IndexMut_for_slice::index_mut::<u32, Range::<usize>>(self: &'_ mut [u32], index: Range::<usize>) -> &'_ mut [u32]
 {
     let mut _0: &'_ mut [u32]; // return
@@ -2944,7 +2922,7 @@ pub fn len::<u32>(self: &'_ [u32]) -> usize
 
 // Full name: core::intrinsics::add_with_overflow::<usize>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<usize>(x_1: usize, y_2: usize) -> (usize, bool)
+pub fn add_with_overflow::<usize>(_1: usize, _2: usize) -> (usize, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic
@@ -3071,7 +3049,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -3228,6 +3206,7 @@ pub fn {impl SliceIndex<[T]> for Range::<usize>}::index::<u32>(self_1: Range::<u
 }
 
 // Full name: core::slice::index::{impl SliceIndex<[T]> for Range::<usize>}::index_mut::<u32>
+#[rustc_no_writable]
 pub fn {impl SliceIndex<[T]> for Range::<usize>}::index_mut::<u32>(self_1: Range::<usize>, slice: &'_ mut [u32]) -> &'_ mut [u32]
 {
     let mut _0: &'_ mut [u32]; // return
@@ -3327,10 +3306,10 @@ pub fn {impl SliceIndex<[T]> for Range::<usize>}::index_mut::<u32>(self_1: Range
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -3371,7 +3350,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::slice::index::slice_index_fail
 #[track_caller]

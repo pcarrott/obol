@@ -428,13 +428,11 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
         })
     }
 
-    pub fn translate_abi(&self, abi: &ty::Abi) -> Abi {
+    pub fn translate_abi(&mut self, abi: &ty::Abi) -> from_rustc::ExternAbi {
         let abi = rustc_public::rustc_internal::internal(self.t_ctx.tcx, abi);
-        match abi {
-            rustc_abi::ExternAbi::Rust => Abi::Rust,
-            rustc_abi::ExternAbi::C { unwind: false } => Abi::C,
-            _ => Abi::Other(abi.as_str().into()),
-        }
+        self.t_ctx
+            .translate_rustc_extern_abi(&abi)
+            .expect("all rustc ExternAbi variants should be translated")
     }
 
     /// Translate generic args. Don't call directly; use `translate_xxx_ref` as much as possible.
@@ -670,7 +668,7 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
 
         let (size, align) = (
             Size::new(layout.size().bytes()),
-            Size::new(layout.align().abi.bytes()),
+            Size::new(layout.align().bytes()),
         );
         let ptr_size = self
             .t_ctx
@@ -701,6 +699,7 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
                     .expect("No tag field offset for enum?");
 
                 let tag_ty = match tag.primitive() {
+                    r_abi::Primitive::Bool => IntegerTy::Unsigned(UIntTy::U8),
                     r_abi::Primitive::Int(int_ty, signed) => {
                         translate_primitive_int(int_ty, signed)
                     }

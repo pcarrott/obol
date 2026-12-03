@@ -22,7 +22,6 @@ fn use_union()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(one);
         one = Foo { one: const 42u64 };
         storage_live(_2);

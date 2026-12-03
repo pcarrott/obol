@@ -31,7 +31,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(foo);
         storage_live(_2);
         _2 = const &raw mut FOO;

@@ -22,7 +22,6 @@ fn next_u64(self: &'_ mut Rng)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -38,7 +37,6 @@ fn new(rng: &'_ mut Rng)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = &uniq (*rng);

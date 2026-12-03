@@ -20,6 +20,7 @@ use std::{env, fmt, panic, path::PathBuf};
 
 use charon_lib::{
     export::CrateData, logger, options::SerializationFormat, transform::TransformCtx,
+    utils::DedupSerializer,
 };
 use obol_lib::args::{self, OutputFormat};
 
@@ -62,12 +63,6 @@ fn run_passes(ctx: &mut TransformCtx) {
     let pass = Pass::FusedUnstructuredBody(Box::new([
         // Compute the metadata & insert for Rvalue
         CowBox::Borrowed(&finish_translation::insert_ptr_metadata::Transform),
-        // Add the missing assignments to the return value.
-        // When the function return type is unit, the generated MIR doesn't set the return value to
-        // `()`. This can be a concern: in the case of Aeneas, it means the return variable
-        // contains ⊥ upon returning. For this reason, when the function has return type unit, we
-        // insert an extra assignment just before returning.
-        CowBox::Borrowed(&finish_translation::insert_assign_return_unit::Transform),
         // Insert `StorageLive` for locals that don't have one (that's allowed in MIR).
         CowBox::Borrowed(&finish_translation::insert_storage_statements::Transform),
         // Merge single-origin gotos into their parent. This drastically reduces the graph size
@@ -75,7 +70,7 @@ fn run_passes(ctx: &mut TransformCtx) {
         // This must be done early as some resugaring passes depend on it.
         CowBox::Borrowed(&control_flow::merge_goto_chains::Transform),
         // Reconstruct the asserts
-        CowBox::Borrowed(&resugar::reconstruct_asserts::Transform),
+        resugar::reconstruct_asserts::Transform::new(ctx),
         // Reconstruct pointer null-checks to avoid reasoning about pointer-to-integer transmutations.
         CowBox::Borrowed(&transform::reconstruct_ptr_null_checks::Transform),
         // Remove locals of type `()` which show up a lot.
@@ -133,7 +128,7 @@ fn run_obol(options: args::CliOpts) -> Result<usize, ObolError> {
         });
 
         crate_data
-            .serialize_to_file(&path, serial_fmt)
+            .serialize_to_file(&path, serial_fmt, &DedupSerializer::default())
             .expect("Failed to write output");
     }
 

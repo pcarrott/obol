@@ -57,7 +57,6 @@ fn use_debug(_d: &'_ (dyn test_crate::x::Trait))
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -76,12 +75,11 @@ fn main()
     bb0: {
         storage_live(_0);
         storage_live(_5);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         storage_live(_3);
         storage_live(_4);
-        _5 = const cast<&'_ ()>(&raw const anon_const_0);
+        _5 = const &anon_const_0.uninit;
         _4 = &(*_5);
         _3 = &(*_4);
         _2 = unsize_cast<&'_ (dyn test_crate::x::Trait), cast<*const ()>(&raw const {vtable}::test_crate::x::Trait::<()>)>(move _3);
@@ -111,7 +109,7 @@ fn drop_glue::<()>(_1: &'_ mut ())
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }

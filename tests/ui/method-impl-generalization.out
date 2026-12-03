@@ -22,12 +22,6 @@ const anon_const_0: u32 = 1u32
 // Full name: anon_const_1
 const anon_const_1: MaybeUninit::<[u8; 0usize]> = RawMemory()
 
-// Full name: anon_const_2
-const anon_const_2: MaybeUninit::<[u8; 0usize]> = RawMemory()
-
-// Full name: anon_const_3
-const anon_const_3: MaybeUninit::<[u8; 0usize]> = RawMemory()
-
 // Full name: FakeTrait
 trait FakeTrait
 
@@ -46,7 +40,7 @@ impl "impl_Trait_for_unit" Trait for () {
 }
 
 // Full name: test_crate::{impl MyCompare<&'_ ()> for &'_ ()}
-impl<'a> MyCompare<&'_ ()> for &'_ () {
+impl<'a> "impl_MyCompare_ref_for_ref" MyCompare<&'_ ()> for &'_ () {
     vtable: unknown // obol doesn't translate trait impl vtables
 }
 
@@ -104,7 +98,6 @@ fn main()
         storage_live(_9);
         storage_live(_10);
         storage_live(_11);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         _2 = ();
@@ -123,11 +116,11 @@ fn main()
         storage_dead(_1);
         storage_live(_5);
         storage_live(_6);
-        _10 = const cast<&'_ ()>(&raw const anon_const_1);
+        _10 = const &anon_const_1.uninit;
         _6 = &(*_10);
         storage_live(_7);
         storage_live(_8);
-        _9 = const cast<&'_ ()>(&raw const anon_const_2);
+        _9 = const &anon_const_1.uninit;
         _8 = &(*_9);
         _7 = &(*_8);
         _5 = compare::<'_>(move _6, move _7) -> bb2 (unwind: bb3);
@@ -184,7 +177,7 @@ fn call_foo(x: &'_ ()) -> &'_ ()
         _3 = &(*x);
         storage_live(_4);
         storage_live(_5);
-        _6 = const cast<&'_ ()>(&raw const anon_const_3);
+        _6 = const &anon_const_1.uninit;
         _5 = &(*_6);
         _4 = &(*_5);
         _2 = foo(move _3, move _4) -> bb1 (unwind: bb2);

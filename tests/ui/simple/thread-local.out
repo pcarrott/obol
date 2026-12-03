@@ -3,6 +3,10 @@
 
 struct () {}
 
+// Full name: core::marker::PhantomData::<&'_ ()>
+#[lang_item(PhantomData)]
+pub struct PhantomData::<&'_ ()> {}
+
 // Full name: std::thread::local::LocalKey::<u32>
 #[diagnostic_item("LocalKey")]
 pub struct LocalKey::<u32> {
@@ -59,13 +63,6 @@ pub enum Option::<&'_ u32> {
   Some { _0: &'_ u32 },
 }
 
-// Full name: core::result::Result::<!, AccessError>
-#[diagnostic_item("Result")]
-pub enum Result::<!, AccessError> {
-  Ok { _0: ! },
-  Err { _0: AccessError },
-}
-
 struct (_,)::<&'_ u32> {
   _0: &'_ u32,
 }
@@ -84,6 +81,13 @@ pub enum Option::<u32> {
   Some { _0: u32 },
 }
 
+// Full name: core::result::Result::<!, AccessError>
+#[diagnostic_item("Result")]
+pub enum Result::<!, AccessError> {
+  Ok { _0: ! },
+  Err { _0: AccessError },
+}
+
 struct test_crate::FOO::{const}::{closure#1}::{closure} {}
 
 struct (_,)::<Option::<&'_ mut Option::<u32>>> {
@@ -95,6 +99,8 @@ pub struct Storage::<u32, !> {
   value: UnsafeCell::<MaybeUninit::<u32>>,
   state: Cell::<State::<!>>,
 }
+
+struct test_crate::FOO::{const}::{closure#1}::{closure}::{closure} {}
 
 // Full name: std::sys::thread_local::native::lazy::State::<!>
 enum State::<!> {
@@ -156,12 +162,14 @@ struct str {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -308,6 +316,7 @@ pub struct SimpleMessage {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -349,6 +358,7 @@ pub enum Option::<ErrorKind> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<SimpleMessage>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<SimpleMessage> {
   pointer: *const SimpleMessage is !null,
@@ -388,16 +398,13 @@ pub struct Formatter::<'_> {
   buf: &'_ mut (dyn core::fmt::Write),
 }
 
-// Full name: core::marker::PhantomData::<&'_ ()>
-#[lang_item(PhantomData)]
-pub struct PhantomData::<&'_ ()> {}
-
 // Full name: core::io::error::CustomOwner
 pub struct CustomOwner {
   _0: NonNull::<Custom>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Custom>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Custom> {
   pointer: *const Custom is !null,
@@ -410,6 +417,7 @@ pub struct core::fmt::Error {}
 pub struct PhantomData::<ErrorData::<CustomOwner>> {}
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -420,6 +428,7 @@ pub struct NonNull::<str> {
 pub struct PhantomData::<&'_ str> {}
 
 // Full name: core::ptr::non_null::NonNull::<(dyn core::error::Error)>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<(dyn core::error::Error)> {
   pointer: *const (dyn core::error::Error) is !null,
@@ -437,19 +446,6 @@ pub struct FormattingOptions {
 pub union MaybeUninit::<[u8; 24usize]> {
   uninit: (),
   value: ManuallyDrop::<[u8; 24usize]>,
-}
-
-// Full name: core::mem::maybe_uninit::MaybeUninit::<[u8; 28usize]>
-#[lang_item(MaybeUninit)]
-pub union MaybeUninit::<[u8; 28usize]> {
-  uninit: (),
-  value: ManuallyDrop::<[u8; 28usize]>,
-}
-
-// Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 28usize]>
-#[lang_item(ManuallyDrop)]
-pub struct ManuallyDrop::<[u8; 28usize]> {
-  value: [u8; 28usize],
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 24usize]>
@@ -481,7 +477,7 @@ const anon_const_4: [u8; 221usize] = [117u8, 110u8, 115u8, 97u8, 102u8, 101u8, 3
 const anon_const_5: [u8; 42usize] = [105u8, 115u8, 95u8, 97u8, 108u8, 105u8, 103u8, 110u8, 101u8, 100u8, 95u8, 116u8, 111u8, 58u8, 32u8, 97u8, 108u8, 105u8, 103u8, 110u8, 32u8, 105u8, 115u8, 32u8, 110u8, 111u8, 116u8, 32u8, 97u8, 32u8, 112u8, 111u8, 119u8, 101u8, 114u8, 45u8, 111u8, 102u8, 45u8, 116u8, 119u8, 111u8]
 
 // Full name: core::io::error::{core::io::error::Error}::WRITE_ALL_EOF
-pub const WRITE_ALL_EOF: core::io::error::Error = core::io::error::Error { repr: Repr { _0: NonNull::<()> { pointer: cast<*const () is !null>(&raw const anon_const_6) }, _1: PhantomData::<ErrorData::<CustomOwner>> {  } } }
+pub const WRITE_ALL_EOF: core::io::error::Error = core::io::error::Error { repr: Repr { _0: NonNull::<()> { pointer: &anon_const_6.uninit }, _1: PhantomData::<ErrorData::<CustomOwner>> {  } } }
 
 #[diagnostic_item("FmtWrite")]
 vtable {vtable}::core::fmt::Write::<Adapter::<'_, Stderr>>: [*const (); 6usize] = [cast<*const ()>(fnptr(drop_glue::<Adapter::<'_, Stderr>>)), no-provenance 16, no-provenance 8, cast<*const ()>(fnptr(write_str::<'_, Stderr>)), cast<*const ()>(fnptr(write_char::<Adapter::<'_, Stderr>>)), cast<*const ()>(fnptr(core::fmt::Write::write_fmt::<Adapter::<'_, Stderr>>))]
@@ -523,7 +519,7 @@ vtable unknown_trait::<Adapter::<'_, Stderr>>: [*const (); 3usize] = [cast<*cons
 const anon_const_6: MaybeUninit::<[u8; 24usize]> = RawMemory(&anon_const_20[0], &anon_const_20[1], &anon_const_20[2], &anon_const_20[3], &anon_const_20[4], &anon_const_20[5], &anon_const_20[6], &anon_const_20[7], 0x1c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x17, --, --, --, --, --, --, --)
 
 // Full name: anon_const_20
-const anon_const_20: MaybeUninit::<[u8; 28usize]> = RawMemory(0x66, 0x61, 0x69, 0x6c, 0x65, 0x64, 0x20, 0x74, 0x6f, 0x20, 0x77, 0x72, 0x69, 0x74, 0x65, 0x20, 0x77, 0x68, 0x6f, 0x6c, 0x65, 0x20, 0x62, 0x75, 0x66, 0x66, 0x65, 0x72)
+const anon_const_20: [u8; 28usize] = [102u8, 97u8, 105u8, 108u8, 101u8, 100u8, 32u8, 116u8, 111u8, 32u8, 119u8, 114u8, 105u8, 116u8, 101u8, 32u8, 119u8, 104u8, 111u8, 108u8, 101u8, 32u8, 98u8, 117u8, 102u8, 102u8, 101u8, 114u8]
 
 // Full name: FakeTrait
 trait FakeTrait
@@ -591,7 +587,7 @@ impl<'_, _, T> core::fmt::Write for Adapter::<'_, _> {
 }
 
 // Full name: core::fmt::Write::write_fmt::{impl SpecWriteFmt for &'_ mut W}
-impl<'_, _, W> SpecWriteFmt for &'_ mut W {
+impl<'_, _, W> "impl_SpecWriteFmt_for_ref_mut" SpecWriteFmt for &'_ mut W {
     vtable: unknown // obol doesn't translate trait impl vtables
 }
 
@@ -607,9 +603,10 @@ impl FakeTrait for Adapter::<'_, Stderr> {
 
 // Full name: test_crate::FOO::__rust_std_internal_init_fn
 #[inline(hint)]
-fn __rust_std_internal_init_fn() -> u32
+fn __rust_std_internal_init_fn(_lifetime_elision: PhantomData::<&'_ ()>) -> u32
 {
     let mut _0: u32; // return
+    let _lifetime_elision: PhantomData::<&'_ ()>; // arg #1
 
     bb0: {
         storage_live(_0);
@@ -630,7 +627,6 @@ fn main()
     bb0: {
         storage_live(_0);
         storage_live(_4);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         _4 = const cast<&'_ LocalKey::<u32>>(&raw const anon_const_0);
@@ -740,122 +736,102 @@ pub fn try_with::<u32, test_crate::main::{closure}::{closure}, u32>(self_1: &'_ 
     let mut self_5: Option::<&'_ u32>; // local
     let mut self_6: *const u32; // local
     let mut _7: fn(Option::<&'_ mut Option::<u32>>) -> *const u32; // anonymous local
-    let mut _8: Result::<!, AccessError>; // anonymous local
     let thread_local: &'_ u32; // local
-    let mut _10: u32; // anonymous local
-    let mut _11: test_crate::main::{closure}::{closure}; // anonymous local
-    let mut _12: (&'_ u32,); // anonymous local
+    let mut _9: u32; // anonymous local
+    let mut _10: test_crate::main::{closure}::{closure}; // anonymous local
+    let mut _11: (&'_ u32,); // anonymous local
+    let mut _12: bool; // anonymous local
     let mut _13: bool; // anonymous local
-    let mut _14: bool; // anonymous local
-    let _15: &'_ u32; // anonymous local
-    let mut _16: usize; // anonymous local
+    let _14: &'_ u32; // anonymous local
+    let mut _15: usize; // anonymous local
+    let v_16: &'_ u32; // local
     let v_17: &'_ u32; // local
-    let v_18: &'_ u32; // local
-    let mut _19: isize; // anonymous local
-    let mut _20: bool; // anonymous local
-    let mut _21: (); // anonymous local
-    let mut _22: bool; // anonymous local
+    let mut _18: bool; // anonymous local
 
     bb0: {
         storage_live(_0);
-        storage_live(_8);
         storage_live(thread_local);
-        storage_live(_13);
-        storage_live(_21);
-        _13 = const true;
+        storage_live(_12);
+        _12 = const true;
         storage_live(_3);
         storage_live(self_4);
         storage_live(self_5);
         storage_live(self_6);
         storage_live(_7);
         _7 = copy (*self_1).inner;
-        self_6 = (copy _7)(const Option::<&'_ mut Option::<u32>>::None {  }) -> bb1 (unwind: bb8);
+        self_6 = (copy _7)(const Option::<&'_ mut Option::<u32>>::None {  }) -> bb1 (unwind: bb6);
     }
 
     bb1: {
         storage_dead(_7);
-        storage_live(_14);
-        storage_live(_16);
-        storage_live(_22);
-        _22 = copy self_6 != const no-provenance 0;
-        _16 = cast<usize>(move _22);
-        storage_dead(_22);
-        _14 = move _16 == const 0usize;
-        storage_dead(_16);
-        if move _14 -> bb2 else -> bb5;
+        storage_live(_13);
+        storage_live(_15);
+        storage_live(_18);
+        _18 = copy self_6 != const no-provenance 0;
+        _15 = cast<usize>(move _18);
+        storage_dead(_18);
+        _13 = move _15 == const 0usize;
+        storage_dead(_15);
+        if move _13 -> bb2 else -> bb3;
     }
 
     bb2: {
         self_5 = const Option::<&'_ u32>::None {  };
-        storage_dead(_14);
+        storage_dead(_13);
         storage_dead(self_6);
         self_4 = const Result::<&'_ u32, AccessError>::Err { _0: AccessError {  } };
         storage_dead(self_5);
         storage_dead(self_4);
-        storage_live(_19);
-        storage_live(_20);
-        _19 = @discriminant(_8);
-        _20 = copy _19 == const 1isize;
-        _21 = assume(move _20) -> bb3 (unwind: bb4);
+        _0 = Result::<u32, AccessError>::Err { _0: const AccessError {  } };
+        storage_dead(_3);
+        goto bb5;
     }
 
     bb3: {
-        _0 = Result::<u32, AccessError>::Err { _0: const AccessError {  } };
-        storage_dead(_20);
-        storage_dead(_19);
-        storage_dead(_3);
-        goto bb7;
-    }
-
-    bb4: {
-        undefined_behavior;
-    }
-
-    bb5: {
-        storage_live(_15);
-        _15 = &(*self_6);
-        self_5 = Option::<&'_ u32>::Some { _0: copy _15 };
-        storage_dead(_15);
+        storage_live(_14);
+        _14 = &(*self_6);
+        self_5 = Option::<&'_ u32>::Some { _0: copy _14 };
         storage_dead(_14);
+        storage_dead(_13);
         storage_dead(self_6);
-        storage_live(v_17);
-        v_17 = copy (self_5 as variant Option::<&'_ u32>::Some)._0;
-        self_4 = Result::<&'_ u32, AccessError>::Ok { _0: copy v_17 };
-        storage_dead(v_17);
+        storage_live(v_16);
+        v_16 = copy (self_5 as variant Option::<&'_ u32>::Some)._0;
+        self_4 = Result::<&'_ u32, AccessError>::Ok { _0: copy v_16 };
+        storage_dead(v_16);
         storage_dead(self_5);
-        storage_live(v_18);
-        v_18 = copy (self_4 as variant Result::<&'_ u32, AccessError>::Ok)._0;
-        _3 = ControlFlow::<Result::<!, AccessError>, &'_ u32>::Continue { _0: copy v_18 };
-        storage_dead(v_18);
+        storage_live(v_17);
+        v_17 = copy (self_4 as variant Result::<&'_ u32, AccessError>::Ok)._0;
+        _3 = ControlFlow::<Result::<!, AccessError>, &'_ u32>::Continue { _0: copy v_17 };
+        storage_dead(v_17);
         storage_dead(self_4);
         thread_local = copy (_3 as variant ControlFlow::<Result::<!, AccessError>, &'_ u32>::Continue)._0;
         storage_dead(_3);
+        storage_live(_9);
         storage_live(_10);
+        _12 = const false;
+        _10 = move f;
         storage_live(_11);
-        _13 = const false;
-        _11 = move f;
-        storage_live(_12);
-        _12 = (copy thread_local,);
-        _10 = test_crate::main::{closure}::<i32, extern "rust-call" fn((&'_ u32,)) -> u32, ()>(move _11, move _12) -> bb6 (unwind: bb8);
+        _11 = (copy thread_local,);
+        _9 = test_crate::main::{closure}::<i32, extern "rust-call" fn((&'_ u32,)) -> u32, ()>(move _10, move _11) -> bb4 (unwind: bb6);
     }
 
-    bb6: {
-        storage_dead(_12);
+    bb4: {
         storage_dead(_11);
-        _0 = Result::<u32, AccessError>::Ok { _0: move _10 };
         storage_dead(_10);
-        goto bb7;
+        _0 = Result::<u32, AccessError>::Ok { _0: move _9 };
+        storage_dead(_9);
+        goto bb5;
     }
 
-    bb7: {
+    bb5: {
         return;
     }
 
-    bb8: {
-        if copy _13 -> bb9 else -> bb9;
+    bb6: {
+        if copy _12 -> bb7 else -> bb7;
     }
 
-    bb9: {
+    bb7: {
         unwind_continue;
     }
 }
@@ -864,11 +840,6 @@ pub fn try_with::<u32, test_crate::main::{closure}::{closure}, u32>(self_1: &'_ 
 #[track_caller]
 fn panic_access_error(_1: AccessError) -> !
 = <missing>
-
-// Full name: core::intrinsics::assume
-#[rustc_intrinsic]
-pub fn assume(b_1: bool)
-= <intrinsic:assume> with fallback core::intrinsics::assume::{fallback}
 
 fn test_crate::main::{closure}::<i32, extern "rust-call" fn((&'_ u32,)) -> u32, ()>(_1: test_crate::main::{closure}::{closure}, spread_args: (&'_ u32,)) -> u32
 {
@@ -883,29 +854,6 @@ fn test_crate::main::{closure}::<i32, extern "rust-call" fn((&'_ u32,)) -> u32, 
         x = noretag move spread_args._0;
         _0 = copy (*x);
         return;
-    }
-}
-
-#[rustc_intrinsic]
-pub fn core::intrinsics::assume::{fallback}(b: bool)
-{
-    let mut _0: (); // return
-    let b: bool; // arg #1
-    let mut _2: (); // anonymous local
-
-    bb0: {
-        storage_live(_0);
-        storage_live(_2);
-        _0 = ();
-        _2 = assume(copy b) -> bb1 (unwind: bb2);
-    }
-
-    bb1: {
-        return;
-    }
-
-    bb2: {
-        undefined_behavior;
     }
 }
 
@@ -942,6 +890,7 @@ fn test_crate::FOO::{const}::{closure#1}::<i8, extern "rust-call" fn((Option::<&
     let mut _4: &'_ Storage::<u32, !>; // anonymous local
     let _5: &'_ Storage::<u32, !>; // anonymous local
     let mut _6: Option::<&'_ mut Option::<u32>>; // anonymous local
+    let mut _7: test_crate::FOO::{const}::{closure#1}::{closure}::{closure}; // anonymous local
 
     bb0: {
         storage_live(_0);
@@ -953,10 +902,13 @@ fn test_crate::FOO::{const}::{closure#1}::<i8, extern "rust-call" fn((Option::<&
         _4 = &(*_5);
         storage_live(_6);
         _6 = move __rust_std_internal_init;
-        _0 = get_or_init::<u32, !, __rust_std_internal_init_fn>(move _4, move _6, const __rust_std_internal_init_fn) -> bb1 (unwind: bb2);
+        storage_live(_7);
+        _7 = test_crate::FOO::{const}::{closure#1}::{closure}::{closure} {  };
+        _0 = get_or_init::<u32, !, test_crate::FOO::{const}::{closure#1}::{closure}::{closure}>(move _4, move _6, move _7) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        storage_dead(_7);
         storage_dead(_6);
         storage_dead(_5);
         storage_dead(_4);
@@ -968,17 +920,17 @@ fn test_crate::FOO::{const}::{closure#1}::<i8, extern "rust-call" fn((Option::<&
     }
 }
 
-// Full name: std::sys::thread_local::native::lazy::{Storage::<_, _>}::get_or_init::<u32, !, __rust_std_internal_init_fn>
-pub fn get_or_init::<u32, !, __rust_std_internal_init_fn>(self_1: &'_ Storage::<u32, !>, i: Option::<&'_ mut Option::<u32>>, f: __rust_std_internal_init_fn) -> *const u32
+// Full name: std::sys::thread_local::native::lazy::{Storage::<_, _>}::get_or_init::<u32, !, test_crate::FOO::{const}::{closure#1}::{closure}::{closure}>
+pub fn get_or_init::<u32, !, test_crate::FOO::{const}::{closure#1}::{closure}::{closure}>(self_1: &'_ Storage::<u32, !>, i: Option::<&'_ mut Option::<u32>>, f: test_crate::FOO::{const}::{closure#1}::{closure}::{closure}) -> *const u32
 {
     let mut _0: *const u32; // return
     let self_1: &'_ Storage::<u32, !>; // arg #1
     let i: Option::<&'_ mut Option::<u32>>; // arg #2
-    let f: __rust_std_internal_init_fn; // arg #3
+    let f: test_crate::FOO::{const}::{closure#1}::{closure}::{closure}; // arg #3
     let mut _4: State::<!>; // anonymous local
     let mut _5: isize; // anonymous local
     let mut self_6: *mut MaybeUninit::<u32>; // local
-    let mut _7: __rust_std_internal_init_fn; // anonymous local
+    let mut _7: test_crate::FOO::{const}::{closure#1}::{closure}::{closure}; // anonymous local
     let mut _8: bool; // anonymous local
     let mut _9: *mut State::<!>; // anonymous local
     let mut _10: *const UnsafeCell::<State::<!>>; // anonymous local
@@ -1016,7 +968,7 @@ pub fn get_or_init::<u32, !, __rust_std_internal_init_fn>(self_1: &'_ Storage::<
         storage_live(_7);
         _8 = const false;
         _7 = move f;
-        _0 = get_or_init_slow::<u32, !, __rust_std_internal_init_fn>(move self_1, move i, move _7) -> bb3 (unwind: bb5);
+        _0 = get_or_init_slow::<u32, !, test_crate::FOO::{const}::{closure#1}::{closure}::{closure}>(move self_1, move i, move _7) -> bb3 (unwind: bb5);
     }
 
     bb3: {
@@ -1087,19 +1039,19 @@ pub fn std::sys::thread_local::native::lazy::{Storage::<_, _>}::new::<u32, !>() 
     }
 }
 
-// Full name: std::sys::thread_local::native::lazy::{Storage::<_, _>}::get_or_init_slow::<u32, !, __rust_std_internal_init_fn>
-fn get_or_init_slow::<u32, !, __rust_std_internal_init_fn>(self_1: &'_ Storage::<u32, !>, i: Option::<&'_ mut Option::<u32>>, f_3: __rust_std_internal_init_fn) -> *const u32
+// Full name: std::sys::thread_local::native::lazy::{Storage::<_, _>}::get_or_init_slow::<u32, !, test_crate::FOO::{const}::{closure#1}::{closure}::{closure}>
+fn get_or_init_slow::<u32, !, test_crate::FOO::{const}::{closure#1}::{closure}::{closure}>(self_1: &'_ Storage::<u32, !>, i: Option::<&'_ mut Option::<u32>>, f_3: test_crate::FOO::{const}::{closure#1}::{closure}::{closure}) -> *const u32
 {
     let mut _0: *const u32; // return
     let self_1: &'_ Storage::<u32, !>; // arg #1
     let i: Option::<&'_ mut Option::<u32>>; // arg #2
-    let f_3: __rust_std_internal_init_fn; // arg #3
+    let f_3: test_crate::FOO::{const}::{closure#1}::{closure}::{closure}; // arg #3
     let mut _4: State::<!>; // anonymous local
     let mut _5: isize; // anonymous local
     let mut self_6: *mut MaybeUninit::<u32>; // local
     let v: u32; // local
     let mut self_8: Option::<u32>; // local
-    let mut f_9: __rust_std_internal_init_fn; // local
+    let mut f_9: test_crate::FOO::{const}::{closure#1}::{closure}::{closure}; // local
     let mut old_value: MaybeUninit::<u32>; // local
     let mut self_11: *mut MaybeUninit::<u32>; // local
     let mut src: MaybeUninit::<u32>; // local
@@ -1120,7 +1072,7 @@ fn get_or_init_slow::<u32, !, __rust_std_internal_init_fn>(self_1: &'_ Storage::
     let x: &'_ mut Option::<u32>; // local
     let mut _28: Option::<u32>; // anonymous local
     let mut _29: isize; // anonymous local
-    let mut _30: __rust_std_internal_init_fn; // anonymous local
+    let mut _30: test_crate::FOO::{const}::{closure#1}::{closure}::{closure}; // anonymous local
     let mut _31: *const UnsafeCell::<MaybeUninit::<u32>>; // anonymous local
     let mut _32: ManuallyDrop::<u32>; // anonymous local
     let _33: (); // anonymous local
@@ -1207,7 +1159,7 @@ fn get_or_init_slow::<u32, !, __rust_std_internal_init_fn>(self_1: &'_ Storage::
     bb4: {
         storage_live(_30);
         _30 = move f_9;
-        v = call_once::<__rust_std_internal_init_fn, ()>(move _30, const ()) -> bb5 (unwind: bb6);
+        v = test_crate::FOO::{const}::{closure#1}::{closure}::<i32, extern "rust-call" fn(()) -> u32, ()>(move _30, const ()) -> bb5 (unwind: bb6);
     }
 
     bb5: {
@@ -1332,6 +1284,7 @@ fn get_or_init_slow::<u32, !, __rust_std_internal_init_fn>(self_1: &'_ Storage::
     }
 
     bb22: {
+        _17 = const Stderr {  };
         storage_live(_18);
         storage_live(_19);
         _19 = &mut _17;
@@ -1376,7 +1329,7 @@ fn get_or_init_slow::<u32, !, __rust_std_internal_init_fn>(self_1: &'_ Storage::
     bb24: {
         storage_dead(_19);
         storage_dead(_18);
-        _21 = std::process::abort() -> bb25 (unwind: bb26);
+        _21 = abort() -> bb25 (unwind: bb26);
     }
 
     bb25: {
@@ -1423,19 +1376,22 @@ fn get_or_init_slow::<u32, !, __rust_std_internal_init_fn>(self_1: &'_ Storage::
     }
 }
 
-// Full name: core::ops::function::FnOnce::call_once::<__rust_std_internal_init_fn, ()>
-pub fn call_once::<__rust_std_internal_init_fn, ()>(_1: __rust_std_internal_init_fn, _2: ()) -> u32
+fn test_crate::FOO::{const}::{closure#1}::{closure}::<i32, extern "rust-call" fn(()) -> u32, ()>(_1: test_crate::FOO::{const}::{closure#1}::{closure}::{closure}, spread_args: ()) -> u32
 {
     let mut _0: u32; // return
-    let _1: __rust_std_internal_init_fn; // arg #1
-    let _2: (); // arg #2
+    let mut _1: test_crate::FOO::{const}::{closure#1}::{closure}::{closure}; // arg #1
+    let mut spread_args: (); // arg #2
+    let mut _3: PhantomData::<&'_ ()>; // anonymous local
 
     bb0: {
         storage_live(_0);
-        _0 = __rust_std_internal_init_fn() -> bb1 (unwind: bb2);
+        storage_live(_3);
+        _3 = PhantomData::<&'_ ()> {  };
+        _0 = __rust_std_internal_init_fn(move _3) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        storage_dead(_3);
         return;
     }
 
@@ -1472,7 +1428,6 @@ fn core::ptr::replace::precondition_check(addr: *const (), align: usize, is_zst:
         storage_live(_0);
         storage_live(msg);
         storage_live(_6);
-        _0 = ();
         storage_live(_4);
         storage_live(_8);
         _8 = is_aligned_to::<()>(copy addr, move align) -> bb1 (unwind: bb10);
@@ -1507,6 +1462,7 @@ fn core::ptr::replace::precondition_check(addr: *const (), align: usize, is_zst:
     }
 
     bb5: {
+        _0 = const ();
         storage_dead(_4);
         return;
     }
@@ -1556,7 +1512,7 @@ fn core::ptr::replace::precondition_check(addr: *const (), align: usize, is_zst:
     }
 
     bb10: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -1568,7 +1524,7 @@ pub fn register_dtor::<u32>(_1: &'_ Storage::<u32, !>)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }
@@ -1582,7 +1538,7 @@ fn drop_glue::<u32>(_1: &'_ mut u32)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }
@@ -1669,7 +1625,6 @@ fn drop_glue::<Result::<(), core::io::error::Error>>(_1: &'_ mut Result::<(), co
         storage_live(_2);
         storage_live(_3);
         storage_live(_4);
-        _0 = ();
         _2 = @discriminant((*_1));
         switch move _2 -> 0isize: bb2, otherwise: bb1;
     }
@@ -1680,6 +1635,7 @@ fn drop_glue::<Result::<(), core::io::error::Error>>(_1: &'_ mut Result::<(), co
     }
 
     bb2: {
+        _0 = const ();
         return;
     }
 
@@ -1688,9 +1644,25 @@ fn drop_glue::<Result::<(), core::io::error::Error>>(_1: &'_ mut Result::<(), co
     }
 }
 
+// Full name: std::process::abort
 #[diagnostic_item("process_abort")]
-pub fn std::process::abort() -> !
-= <missing>
+pub fn abort() -> !
+{
+    let mut _0: !; // return
+
+    bb0: {
+        storage_live(_0);
+        _0 = crash() -> bb1 (unwind: bb2);
+    }
+
+    bb1: {
+        undefined_behavior;
+    }
+
+    bb2: {
+        unwind_continue;
+    }
+}
 
 // Full name: core::ptr::const_ptr::{*const T}::is_aligned_to::<()>
 pub fn is_aligned_to::<()>(self: *const (), align: usize) -> bool
@@ -1794,6 +1766,11 @@ pub fn is_aligned_to::<()>(self: *const (), align: usize) -> bool
     }
 }
 
+// Full name: core::panicking::panic_cannot_unwind
+#[lang_item(PanicCannotUnwind)]
+fn panic_cannot_unwind() -> !
+= <missing>
+
 // Full name: core::panicking::panic_nounwind_fmt
 #[track_caller]
 pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
@@ -1823,7 +1800,7 @@ pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -2145,7 +2122,7 @@ pub fn write_all::<Stderr>(self_1: &'_ mut Stderr, buf: &'_ [u8]) -> Result::<()
     }
 
     bb23: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 
     bb24: {
@@ -2303,7 +2280,7 @@ fn default_write_fmt::<Stderr>(this: &'_ mut Stderr, args: Arguments::<'_>) -> R
     }
 
     bb12: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 }
 
@@ -2320,12 +2297,12 @@ fn drop_glue::<core::io::error::Error>(_1: &'_ mut core::io::error::Error)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &raw mut (*_1).repr;
         _3 = drop_glue::<Repr>(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -2334,9 +2311,28 @@ fn drop_glue::<core::io::error::Error>(_1: &'_ mut core::io::error::Error)
     }
 }
 
+// Full name: core::process::crash
+pub fn crash() -> !
+{
+    let mut _0: !; // return
+
+    bb0: {
+        storage_live(_0);
+        _0 = abort_immediate() -> bb1 (unwind: bb2);
+    }
+
+    bb1: {
+        undefined_behavior;
+    }
+
+    bb2: {
+        undefined_behavior;
+    }
+}
+
 // Full name: core::intrinsics::ctpop::<usize>
 #[rustc_intrinsic]
-pub fn ctpop::<usize>(x_1: usize) -> u32
+pub fn ctpop::<usize>(_1: usize) -> u32
 = <intrinsic:ctpop>
 
 // Full name: core::panicking::panic_fmt
@@ -2366,7 +2362,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = core::intrinsics::abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -2476,7 +2472,6 @@ fn core::slice::raw::from_raw_parts::precondition_check(data: *mut (), size: usi
         storage_live(_0);
         storage_live(msg);
         storage_live(_9);
-        _0 = ();
         storage_live(_5);
         storage_live(ptr);
         ptr = cast<*const ()>(copy data);
@@ -2527,6 +2522,7 @@ fn core::slice::raw::from_raw_parts::precondition_check(data: *mut (), size: usi
     }
 
     bb7: {
+        _0 = const ();
         storage_dead(_7);
         storage_dead(_5);
         return;
@@ -2582,7 +2578,7 @@ fn core::slice::raw::from_raw_parts::precondition_check(data: *mut (), size: usi
     }
 
     bb13: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -2607,9 +2603,9 @@ pub fn is_interrupted(self: &'_ core::io::error::Error) -> bool
     let kind: ErrorKind; // local
     let m: &'_ SimpleMessage; // local
     let mut _8: NonNull::<()>; // anonymous local
-    let _9: isize; // anonymous local
-    let _10: isize; // anonymous local
-    let _11: isize; // anonymous local
+    let mut _9: isize; // anonymous local
+    let mut _10: isize; // anonymous local
+    let mut _11: isize; // anonymous local
     let f: &'_ OsFunctions; // local
     let mut _13: fn(i32) -> bool; // anonymous local
 
@@ -2663,7 +2659,7 @@ pub fn is_interrupted(self: &'_ core::io::error::Error) -> bool
         kind = copy (_2 as variant ErrorData::<&'_ Custom>::Simple)._0;
         storage_live(_10);
         _10 = @discriminant(kind);
-        _0 = copy _10 == const 35isize;
+        _0 = move _10 == const 35isize;
         storage_dead(_10);
         storage_dead(kind);
         goto bb10;
@@ -2673,7 +2669,7 @@ pub fn is_interrupted(self: &'_ core::io::error::Error) -> bool
         m = copy (_2 as variant ErrorData::<&'_ Custom>::SimpleMessage)._0;
         storage_live(_9);
         _9 = @discriminant((*m).kind);
-        _0 = copy _9 == const 35isize;
+        _0 = move _9 == const 35isize;
         storage_dead(_9);
         goto bb10;
     }
@@ -2682,7 +2678,7 @@ pub fn is_interrupted(self: &'_ core::io::error::Error) -> bool
         c = copy (_2 as variant ErrorData::<&'_ Custom>::Custom)._0;
         storage_live(_11);
         _11 = @discriminant((*c).kind);
-        _0 = copy _11 == const 35isize;
+        _0 = move _11 == const 35isize;
         storage_dead(_11);
         goto bb10;
     }
@@ -2856,6 +2852,11 @@ fn slice_index_fail(start: usize, end: usize, len: usize) -> !
     }
 }
 
+// Full name: core::panicking::panic_in_cleanup
+#[lang_item(PanicInCleanup)]
+fn panic_in_cleanup() -> !
+= <missing>
+
 pub fn core::fmt::write(_1: &'_ mut (dyn core::fmt::Write), _2: Arguments::<'_>) -> Result::<(), core::fmt::Error>
 = <missing>
 
@@ -2872,12 +2873,12 @@ fn drop_glue::<Adapter::<'_, Stderr>>(_1: &'_ mut Adapter::<'_, Stderr>)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &raw mut (*_1).error;
         _3 = drop_glue::<Result::<(), core::io::error::Error>>(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -2899,12 +2900,12 @@ fn drop_glue::<Repr>(_1: &'_ mut Repr)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &mut (*_1);
         _3 = impl_Drop_for_Repr::drop(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -2913,9 +2914,10 @@ fn drop_glue::<Repr>(_1: &'_ mut Repr)
     }
 }
 
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn core::intrinsics::abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -2955,7 +2957,7 @@ fn core::panic::panic_info::{PanicInfo::<'_>}::new::<'_>(message: &'_ Arguments:
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 #[rustc_intrinsic]
 pub fn core::intrinsics::is_val_statically_known::{fallback}::<bool>(_arg: bool) -> bool
@@ -3156,7 +3158,7 @@ fn decode_repr::<&'_ Custom, core::io::error::repr::{Repr}::data::{closure}::{cl
     }
 
     bb17: {
-        _19 = panic(const unsize_cast<&'_ str, 40usize>(&raw const anon_const_12)) -> bb18 (unwind: bb19);
+        _19 = unreachable_default_msg() -> bb18 (unwind: bb19);
     }
 
     bb18: {
@@ -3274,7 +3276,6 @@ pub fn impl_Drop_for_Repr::drop(self: &'_ mut Repr)
         storage_live(_0);
         storage_live(_4);
         storage_live(_5);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = copy (*self)._0;
@@ -3289,6 +3290,7 @@ pub fn impl_Drop_for_Repr::drop(self: &'_ mut Repr)
 
     bb2: {
         storage_dead(_2);
+        _0 = const ();
         return;
     }
 
@@ -3726,43 +3728,25 @@ fn from_prim(ek: u32) -> Option::<ErrorKind>
 
 // Full name: core::intrinsics::arith_offset::<u8>
 #[rustc_intrinsic]
-pub fn arith_offset::<u8>(dst_1: *const u8, offset_2: isize) -> *const u8
+pub fn arith_offset::<u8>(_1: *const u8, _2: isize) -> *const u8
 = <intrinsic:arith_offset>
 
-// Full name: core::panicking::panic
+// Full name: core::panicking::unreachable_default_msg
 #[track_caller]
-#[lang_item(Panic)]
-pub fn panic(expr: &'_ str) -> !
+pub fn unreachable_default_msg() -> !
 {
     let mut _0: !; // return
-    let expr: &'_ str; // arg #1
-    let _2: !; // anonymous local
-    let mut _3: Arguments::<'_>; // anonymous local
-    let mut _4: &'_ str; // anonymous local
 
     bb0: {
         storage_live(_0);
-        storage_live(_2);
-        storage_live(_3);
-        storage_live(_4);
-        _4 = copy expr;
-        _3 = from_str::<'_>(move _4) -> bb1 (unwind: bb4);
+        _0 = panic(const unsize_cast<&'_ str, 40usize>(&raw const anon_const_12)) -> bb1 (unwind: bb2);
     }
 
     bb1: {
-        storage_dead(_4);
-        _2 = panic_fmt(move _3) -> bb2 (unwind: bb3);
-    }
-
-    bb2: {
         undefined_behavior;
     }
 
-    bb3: {
-        unwind_continue;
-    }
-
-    bb4: {
+    bb2: {
         unwind_continue;
     }
 }
@@ -3782,6 +3766,11 @@ fn core::io::error::repr::{Repr}::data::{closure}::<i32, extern "rust-call" fn((
         return;
     }
 }
+
+// Full name: core::intrinsics::assume
+#[rustc_intrinsic]
+pub fn assume(b_1: bool)
+= <intrinsic:assume> with fallback core::intrinsics::assume::{fallback}
 
 #[track_caller]
 fn core::hint::unreachable_unchecked::precondition_check()
@@ -3803,7 +3792,6 @@ fn core::hint::unreachable_unchecked::precondition_check()
         storage_live(_0);
         storage_live(msg);
         storage_live(_2);
-        _0 = ();
         msg = const unsize_cast<&'_ str, 199usize>(&raw const anon_const_13);
         storage_live(_3);
         storage_live(_4);
@@ -4409,7 +4397,7 @@ fn decode_repr::<CustomOwner, impl_Drop_for_Repr::drop::{closure}::{closure}>(pt
     }
 
     bb17: {
-        _19 = panic(const unsize_cast<&'_ str, 40usize>(&raw const anon_const_12)) -> bb18 (unwind: bb19);
+        _19 = unreachable_default_msg() -> bb18 (unwind: bb19);
     }
 
     bb18: {
@@ -4440,7 +4428,6 @@ fn drop_glue::<ErrorData::<CustomOwner>>(_1: &'_ mut ErrorData::<CustomOwner>)
         storage_live(_2);
         storage_live(_3);
         storage_live(_4);
-        _0 = ();
         _2 = @discriminant((*_1));
         switch move _2 -> 0isize: bb2, 1isize: bb2, 2isize: bb2, otherwise: bb1;
     }
@@ -4451,6 +4438,7 @@ fn drop_glue::<ErrorData::<CustomOwner>>(_1: &'_ mut ErrorData::<CustomOwner>)
     }
 
     bb2: {
+        _0 = const ();
         return;
     }
 
@@ -4459,48 +4447,64 @@ fn drop_glue::<ErrorData::<CustomOwner>>(_1: &'_ mut ErrorData::<CustomOwner>)
     }
 }
 
-// Full name: core::fmt::{Arguments::<'_>}::from_str::<'_>
-pub fn from_str::<'_>(s: &'_ str) -> Arguments::<'_>
+// Full name: core::panicking::panic
+#[track_caller]
+#[lang_item(Panic)]
+pub fn panic(expr: &'_ str) -> !
 {
-    let mut _0: Arguments::<'_>; // return
-    let s: &'_ str; // arg #1
-    let mut _2: NonNull::<u8>; // anonymous local
-    let mut _3: *const u8; // anonymous local
-    let mut _4: NonNull::<Argument::<'_>>; // anonymous local
-    let mut _5: usize; // anonymous local
-    let mut _6: usize; // anonymous local
-    let mut _7: usize; // anonymous local
-    let mut _8: *const str; // anonymous local
-    let _9: &'_ [u8]; // anonymous local
+    let mut _0: !; // return
+    let expr: &'_ str; // arg #1
+    let _2: !; // anonymous local
+    let mut _3: Arguments::<'_>; // anonymous local
+    let mut _4: &'_ str; // anonymous local
 
     bb0: {
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        storage_live(_8);
-        _8 = &raw const (*s) with_metadata(read s.metadata);
-        _3 = cast<*const u8>(copy _8);
-        storage_dead(_8);
-        _2 = transmute<NonNull::<u8>>(copy _3);
-        storage_dead(_3);
         storage_live(_4);
-        storage_live(_5);
-        storage_live(_6);
-        storage_live(_7);
-        storage_live(_9);
-        _9 = transmute<&'_ [u8]>(copy s);
-        _7 = noretag copy _9.metadata;
-        storage_dead(_9);
-        _6 = move _7 wrap.<< const 1i32;
-        storage_dead(_7);
-        _5 = move _6 | const 1usize;
-        storage_dead(_6);
-        _4 = transmute<NonNull::<Argument::<'_>>>(move _5);
-        storage_dead(_5);
-        _0 = Arguments::<'_> { template: move _2, args: move _4 };
+        _4 = copy expr;
+        _3 = from_str::<'_>(move _4) -> bb1 (unwind: bb4);
+    }
+
+    bb1: {
         storage_dead(_4);
-        storage_dead(_2);
+        _2 = panic_fmt(move _3) -> bb2 (unwind: bb3);
+    }
+
+    bb2: {
+        undefined_behavior;
+    }
+
+    bb3: {
+        unwind_continue;
+    }
+
+    bb4: {
+        unwind_continue;
+    }
+}
+
+#[rustc_intrinsic]
+pub fn core::intrinsics::assume::{fallback}(b: bool)
+{
+    let mut _0: (); // return
+    let b: bool; // arg #1
+    let mut _2: (); // anonymous local
+
+    bb0: {
+        storage_live(_0);
+        storage_live(_2);
+        _2 = assume(copy b) -> bb1 (unwind: bb2);
+    }
+
+    bb1: {
+        _0 = const ();
         return;
+    }
+
+    bb2: {
+        undefined_behavior;
     }
 }
 
@@ -4567,17 +4571,62 @@ fn drop_glue::<CustomOwner>(_1: &'_ mut CustomOwner)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &mut (*_1);
         _3 = impl_Drop_for_CustomOwner::drop(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
     bb2: {
         unwind_continue;
+    }
+}
+
+// Full name: core::fmt::{Arguments::<'_>}::from_str::<'_>
+pub fn from_str::<'_>(s: &'_ str) -> Arguments::<'_>
+{
+    let mut _0: Arguments::<'_>; // return
+    let s: &'_ str; // arg #1
+    let mut _2: NonNull::<u8>; // anonymous local
+    let mut _3: *const u8; // anonymous local
+    let mut _4: NonNull::<Argument::<'_>>; // anonymous local
+    let mut _5: usize; // anonymous local
+    let mut _6: usize; // anonymous local
+    let mut _7: usize; // anonymous local
+    let mut _8: *const str; // anonymous local
+    let _9: &'_ [u8]; // anonymous local
+
+    bb0: {
+        storage_live(_0);
+        storage_live(_2);
+        storage_live(_3);
+        storage_live(_8);
+        _8 = &raw const (*s) with_metadata(read s.metadata);
+        _3 = cast<*const u8>(copy _8);
+        storage_dead(_8);
+        _2 = transmute<NonNull::<u8>>(copy _3);
+        storage_dead(_3);
+        storage_live(_4);
+        storage_live(_5);
+        storage_live(_6);
+        storage_live(_7);
+        storage_live(_9);
+        _9 = transmute<&'_ [u8]>(copy s);
+        _7 = noretag copy _9.metadata;
+        storage_dead(_9);
+        _6 = move _7 wrap.<< const 1i32;
+        storage_dead(_7);
+        _5 = move _6 | const 1usize;
+        storage_dead(_6);
+        _4 = transmute<NonNull::<Argument::<'_>>>(move _5);
+        storage_dead(_5);
+        _0 = Arguments::<'_> { template: move _2, args: move _4 };
+        storage_dead(_4);
+        storage_dead(_2);
+        return;
     }
 }
 
@@ -4605,7 +4654,6 @@ fn core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(ptr: *
         storage_live(_0);
         storage_live(msg);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         storage_live(_6);
         storage_live(_15);
@@ -4657,6 +4705,7 @@ fn core::ptr::non_null::{NonNull::<_>}::new_unchecked::precondition_check(ptr: *
     }
 
     bb4: {
+        _0 = const ();
         storage_dead(_2);
         return;
     }
@@ -5197,7 +5246,6 @@ pub fn encode_utf8_raw_unchecked(code: u32, dst: *mut u8)
     bb0: {
         storage_live(_0);
         storage_live(len);
-        _0 = ();
         storage_live(_26);
         storage_live(_27);
         storage_live(_28);
@@ -5211,6 +5259,7 @@ pub fn encode_utf8_raw_unchecked(code: u32, dst: *mut u8)
         storage_dead(_27);
         storage_dead(_26);
         (*dst) = cast<u8>(copy code);
+        _0 = const ();
         goto bb13;
     }
 
@@ -5298,6 +5347,7 @@ pub fn encode_utf8_raw_unchecked(code: u32, dst: *mut u8)
         _20 = &raw mut (*dst).offset!(copy _29);
         (*_20) = copy last1;
         storage_dead(_20);
+        _0 = const ();
         goto bb11;
     }
 
@@ -5320,6 +5370,7 @@ pub fn encode_utf8_raw_unchecked(code: u32, dst: *mut u8)
         _22 = &raw mut (*dst).offset!(copy _31);
         (*_22) = copy last1;
         storage_dead(_22);
+        _0 = const ();
         goto bb11;
     }
 
@@ -5351,6 +5402,7 @@ pub fn encode_utf8_raw_unchecked(code: u32, dst: *mut u8)
         _25 = &raw mut (*dst).offset!(copy _34);
         (*_25) = copy last1;
         storage_dead(_25);
+        _0 = const ();
         storage_dead(last4);
         storage_dead(last3);
         storage_dead(last2);
@@ -5395,7 +5447,6 @@ fn core::slice::raw::from_raw_parts_mut::precondition_check(data: *mut (), size:
         storage_live(_0);
         storage_live(msg);
         storage_live(_9);
-        _0 = ();
         storage_live(_5);
         storage_live(ptr);
         ptr = cast<*const ()>(copy data);
@@ -5446,6 +5497,7 @@ fn core::slice::raw::from_raw_parts_mut::precondition_check(data: *mut (), size:
     }
 
     bb7: {
+        _0 = const ();
         storage_dead(_7);
         storage_dead(_5);
         return;
@@ -5501,7 +5553,7 @@ fn core::slice::raw::from_raw_parts_mut::precondition_check(data: *mut (), size:
     }
 
     bb13: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 

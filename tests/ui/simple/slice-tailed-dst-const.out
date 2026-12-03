@@ -48,7 +48,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(a);
         a = const A;
         storage_live(_2);

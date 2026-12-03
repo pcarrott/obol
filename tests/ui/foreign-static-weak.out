@@ -39,7 +39,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(f);
         storage_live(_2);
         _2 = const &raw const weak_fn;

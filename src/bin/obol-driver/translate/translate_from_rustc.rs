@@ -3,19 +3,21 @@
 
 #![allow(clippy::just_underscores_and_digits)]
 
+extern crate rustc_abi;
 extern crate rustc_ast;
 extern crate rustc_attr_ir;
 extern crate rustc_span;
 extern crate rustc_target;
 
 use charon_lib::ast::from_rustc::{self, FromRustcError};
+use rustc_abi::ExternAbi;
 use rustc_ast::attr::version::RustcVersion;
 use rustc_attr_ir::lang_items::LangItem;
-use rustc_hir::attrs::{
+use rustc_attr_ir::{
     AttributeKind, DeprecatedSince, Deprecation, InlineAttr, Linkage, OptimizeAttr,
 };
 use rustc_span::symbol::Ident;
-use rustc_target::spec::{Arch, BinaryFormat, CfgAbi, Env, Os};
+use rustc_target::spec::{Arch, BinaryFormat, CfgAbi, Env, Os, PanicStrategy};
 
 use crate::translate::translate_ctx::TranslateCtx;
 
@@ -42,13 +44,18 @@ translate_lang_items!(
     AlignOf,
     SizeOf,
     OffsetOf,
+    RawEq,
+    CompareBytes,
     StructuralPeq,
+    Debug,
     Copy,
     Clone,
     CloneFn,
+    CloneFromFn,
     UseCloned,
     TrivialClone,
     Sync,
+    Send,
     DiscriminantKind,
     Discriminant,
     PointeeTrait,
@@ -58,10 +65,13 @@ translate_lang_items!(
     Freeze,
     UnsafeUnpin,
     FnPtrTrait,
-    FnPtrAsPtr,
+    FnAddrTrait,
+    FnAddrAsPtr,
+    FnAddrAddrFn,
     FnPtrFromPtr,
     Code,
     Drop,
+    Forget,
     Destruct,
     AsyncDrop,
     AsyncDropInPlace,
@@ -100,6 +110,9 @@ translate_lang_items!(
     VaArgSafe,
     VaList,
     Complex,
+    PpcF128,
+    X87F80,
+    X87F80Raw,
     Deref,
     DerefMut,
     DerefPure,
@@ -132,11 +145,14 @@ translate_lang_items!(
     CoroutineResume,
     Unpin,
     Pin,
+    Move,
     OrderingEnum,
     PartialEq,
+    Eq,
     PartialOrd,
     CVoid,
-    Type,
+    F16B,
+    TypeKind,
     TypeGeneric,
     TypeId,
     Panic,
@@ -259,6 +275,7 @@ translate_lang_items!(
     From,
     FromFn,
     FnPtr,
+    DynTrait,
 );
 
 /// Charon models only a subset of rustc's *parsed* attributes as `from_rustc::AttributeKind`;
@@ -311,6 +328,20 @@ impl TranslateCtx<'_> {
         self.translate_binary_format_from_rustc(value)
     }
 
+    pub(crate) fn translate_rustc_panic_strategy(
+        &mut self,
+        value: &PanicStrategy,
+    ) -> Result<from_rustc::PanicStrategy, FromRustcError> {
+        self.translate_panic_strategy_from_rustc(value)
+    }
+
+    pub(crate) fn translate_rustc_extern_abi(
+        &mut self,
+        value: &ExternAbi,
+    ) -> Result<from_rustc::ExternAbi, FromRustcError> {
+        self.translate_extern_abi_from_rustc(value)
+    }
+
     fn translate_attribute_kind_from_rustc(
         &mut self,
         value: &AttributeKind,
@@ -320,12 +351,15 @@ impl TranslateCtx<'_> {
                 Ok(from_rustc::AttributeKind::AutomaticallyDerived)
             }
             AttributeKind::Cold => Ok(from_rustc::AttributeKind::Cold),
-            AttributeKind::Deprecated { deprecation, span } => {
-                Ok(from_rustc::AttributeKind::Deprecated {
-                    deprecation: self.translate_deprecation_from_rustc(deprecation)?,
-                    span: self.translate_span_from_rustc(span),
-                })
-            }
+            AttributeKind::Deprecated {
+                deprecation,
+                span,
+                is_inner,
+            } => Ok(from_rustc::AttributeKind::Deprecated {
+                deprecation: self.translate_deprecation_from_rustc(deprecation)?,
+                span: self.translate_span_from_rustc(span),
+                is_inner: *(is_inner),
+            }),
             AttributeKind::ExportName { name, span } => Ok(from_rustc::AttributeKind::ExportName {
                 name: (name).to_string().into(),
                 span: self.translate_span_from_rustc(span),
@@ -382,8 +416,22 @@ impl TranslateCtx<'_> {
                 })
             }
             AttributeKind::RustcDeallocator => Ok(from_rustc::AttributeKind::RustcDeallocator),
-            AttributeKind::RustcIntrinsic => Ok(from_rustc::AttributeKind::RustcIntrinsic),
+            AttributeKind::RustcIntrinsic { llvm } => {
+                Ok(from_rustc::AttributeKind::RustcIntrinsic {
+                    llvm: (llvm)
+                        .as_ref()
+                        .map(|value| Ok((value).to_string().into()))
+                        .transpose()?,
+                })
+            }
+            AttributeKind::RustcNoWritable => Ok(from_rustc::AttributeKind::RustcNoWritable),
+            AttributeKind::RustcNonnullOptimizationGuaranteed => {
+                Ok(from_rustc::AttributeKind::RustcNonnullOptimizationGuaranteed)
+            }
             AttributeKind::RustcReallocator => Ok(from_rustc::AttributeKind::RustcReallocator),
+            AttributeKind::RustcTestEntrypointMarker => {
+                Ok(from_rustc::AttributeKind::RustcTestEntrypointMarker)
+            }
             AttributeKind::ShouldPanic { reason } => Ok(from_rustc::AttributeKind::ShouldPanic {
                 reason: (reason)
                     .as_ref()
@@ -470,6 +518,7 @@ impl TranslateCtx<'_> {
             Os::Hermit => Ok(from_rustc::Os::Hermit),
             Os::Horizon => Ok(from_rustc::Os::Horizon),
             Os::Hurd => Ok(from_rustc::Os::Hurd),
+            Os::Hyperlight => Ok(from_rustc::Os::Hyperlight),
             Os::Illumos => Ok(from_rustc::Os::Illumos),
             Os::IOs => Ok(from_rustc::Os::IOs),
             Os::L4Re => Ok(from_rustc::Os::L4Re),
@@ -487,9 +536,11 @@ impl TranslateCtx<'_> {
             Os::Psp => Ok(from_rustc::Os::Psp),
             Os::Psx => Ok(from_rustc::Os::Psx),
             Os::Qnx => Ok(from_rustc::Os::Qnx),
+            Os::Qtee => Ok(from_rustc::Os::Qtee),
             Os::Qurt => Ok(from_rustc::Os::Qurt),
             Os::Redox => Ok(from_rustc::Os::Redox),
             Os::Rtems => Ok(from_rustc::Os::Rtems),
+            Os::Serenity => Ok(from_rustc::Os::Serenity),
             Os::Solaris => Ok(from_rustc::Os::Solaris),
             Os::SolidAsp3 => Ok(from_rustc::Os::SolidAsp3),
             Os::TeeOs => Ok(from_rustc::Os::TeeOs),
@@ -558,7 +609,6 @@ impl TranslateCtx<'_> {
             CfgAbi::Spe => Ok(from_rustc::CfgAbi::Spe),
             CfgAbi::Uwp => Ok(from_rustc::CfgAbi::Uwp),
             CfgAbi::VecDefault => Ok(from_rustc::CfgAbi::VecDefault),
-            CfgAbi::VecExtAbi => Ok(from_rustc::CfgAbi::VecExtAbi),
             CfgAbi::X32 => Ok(from_rustc::CfgAbi::X32),
             CfgAbi::V8Plus => Ok(from_rustc::CfgAbi::V8Plus),
             CfgAbi::Unspecified => Ok(from_rustc::CfgAbi::Unspecified),
@@ -576,6 +626,65 @@ impl TranslateCtx<'_> {
             BinaryFormat::MachO => Ok(from_rustc::BinaryFormat::MachO),
             BinaryFormat::Wasm => Ok(from_rustc::BinaryFormat::Wasm),
             BinaryFormat::Xcoff => Ok(from_rustc::BinaryFormat::Xcoff),
+        }
+    }
+
+    fn translate_panic_strategy_from_rustc(
+        &mut self,
+        value: &PanicStrategy,
+    ) -> Result<from_rustc::PanicStrategy, FromRustcError> {
+        match value {
+            PanicStrategy::Unwind => Ok(from_rustc::PanicStrategy::Unwind),
+            PanicStrategy::Abort => Ok(from_rustc::PanicStrategy::Abort),
+            PanicStrategy::ImmediateAbort => Ok(from_rustc::PanicStrategy::ImmediateAbort),
+        }
+    }
+
+    fn translate_extern_abi_from_rustc(
+        &mut self,
+        value: &ExternAbi,
+    ) -> Result<from_rustc::ExternAbi, FromRustcError> {
+        match value {
+            ExternAbi::C { unwind } => Ok(from_rustc::ExternAbi::C { unwind: *(unwind) }),
+            ExternAbi::System { unwind } => Ok(from_rustc::ExternAbi::System { unwind: *(unwind) }),
+            ExternAbi::Rust => Ok(from_rustc::ExternAbi::Rust),
+            ExternAbi::RustCall => Ok(from_rustc::ExternAbi::RustCall),
+            ExternAbi::RustCold => Ok(from_rustc::ExternAbi::RustCold),
+            ExternAbi::RustInvalid => Ok(from_rustc::ExternAbi::RustInvalid),
+            ExternAbi::RustPreserveNone => Ok(from_rustc::ExternAbi::RustPreserveNone),
+            ExternAbi::RustTail => Ok(from_rustc::ExternAbi::RustTail),
+            ExternAbi::LlvmIntrinsic => Ok(from_rustc::ExternAbi::LlvmIntrinsic),
+            ExternAbi::Custom => Ok(from_rustc::ExternAbi::Custom),
+            ExternAbi::EfiApi => Ok(from_rustc::ExternAbi::EfiApi),
+            ExternAbi::Swift => Ok(from_rustc::ExternAbi::Swift),
+            ExternAbi::Aapcs { unwind } => Ok(from_rustc::ExternAbi::Aapcs { unwind: *(unwind) }),
+            ExternAbi::CmseNonSecureCall => Ok(from_rustc::ExternAbi::CmseNonSecureCall),
+            ExternAbi::CmseNonSecureEntry => Ok(from_rustc::ExternAbi::CmseNonSecureEntry),
+            ExternAbi::GpuKernel => Ok(from_rustc::ExternAbi::GpuKernel),
+            ExternAbi::PtxKernel => Ok(from_rustc::ExternAbi::PtxKernel),
+            ExternAbi::AvrInterrupt => Ok(from_rustc::ExternAbi::AvrInterrupt),
+            ExternAbi::AvrNonBlockingInterrupt => {
+                Ok(from_rustc::ExternAbi::AvrNonBlockingInterrupt)
+            }
+            ExternAbi::Msp430Interrupt => Ok(from_rustc::ExternAbi::Msp430Interrupt),
+            ExternAbi::RiscvInterruptM => Ok(from_rustc::ExternAbi::RiscvInterruptM),
+            ExternAbi::RiscvInterruptS => Ok(from_rustc::ExternAbi::RiscvInterruptS),
+            ExternAbi::X86Interrupt => Ok(from_rustc::ExternAbi::X86Interrupt),
+            ExternAbi::Cdecl { unwind } => Ok(from_rustc::ExternAbi::Cdecl { unwind: *(unwind) }),
+            ExternAbi::Stdcall { unwind } => {
+                Ok(from_rustc::ExternAbi::Stdcall { unwind: *(unwind) })
+            }
+            ExternAbi::Fastcall { unwind } => {
+                Ok(from_rustc::ExternAbi::Fastcall { unwind: *(unwind) })
+            }
+            ExternAbi::Thiscall { unwind } => {
+                Ok(from_rustc::ExternAbi::Thiscall { unwind: *(unwind) })
+            }
+            ExternAbi::Vectorcall { unwind } => {
+                Ok(from_rustc::ExternAbi::Vectorcall { unwind: *(unwind) })
+            }
+            ExternAbi::SysV64 { unwind } => Ok(from_rustc::ExternAbi::SysV64 { unwind: *(unwind) }),
+            ExternAbi::Win64 { unwind } => Ok(from_rustc::ExternAbi::Win64 { unwind: *(unwind) }),
         }
     }
 
@@ -621,7 +730,6 @@ impl TranslateCtx<'_> {
     ) -> Result<from_rustc::Linkage, FromRustcError> {
         match value {
             Linkage::AvailableExternally => Ok(from_rustc::Linkage::AvailableExternally),
-            Linkage::Common => Ok(from_rustc::Linkage::Common),
             Linkage::ExternalWeak => Ok(from_rustc::Linkage::ExternalWeak),
             Linkage::External => Ok(from_rustc::Linkage::External),
             Linkage::Internal => Ok(from_rustc::Linkage::Internal),

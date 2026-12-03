@@ -15,7 +15,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         _1 = foo::<10usize>() -> bb1 (unwind: bb4);
     }
@@ -48,7 +47,6 @@ fn foo::<10usize>()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -61,7 +59,6 @@ fn bar::<u32>()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

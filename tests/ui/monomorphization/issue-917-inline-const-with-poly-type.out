@@ -21,7 +21,6 @@ pub fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         _2 = ();
@@ -51,7 +50,6 @@ fn foo::<()>(x: ())
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(f);
         f = const fnptr({as_fn});
         storage_live(_3);
@@ -85,7 +83,6 @@ fn {as_fn}(arg1: ())
         storage_live(_0);
         storage_live(args);
         storage_live(state);
-        _0 = ();
         args = (move arg1,);
         state = test_crate::foo::{const}::{closure}::{closure} {  };
         _0 = call_once::<test_crate::foo::{const}::{closure}::{closure}, ((),)>(move state, move args) -> bb1 (unwind: bb2);
@@ -111,7 +108,6 @@ pub fn call_once::<test_crate::foo::{const}::{closure}::{closure}, ((),)>(_1: te
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         _3 = &mut _1;
         _0 = test_crate::foo::{const}::{closure}::<(), i8, extern "rust-call" fn(((),)), ()>(move _3, move _2) -> bb1 (unwind: bb2);
     }
@@ -135,7 +131,6 @@ fn test_crate::foo::{const}::{closure}::<(), i8, extern "rust-call" fn(((),)), (
     bb0: {
         storage_live(_0);
         storage_live(x);
-        _0 = ();
         x = noretag move spread_args._0;
         _0 = ();
         return;

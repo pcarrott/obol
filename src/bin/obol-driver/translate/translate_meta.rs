@@ -236,10 +236,10 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
         let extra = match last.data {
             DefPathData::CrateRoot => {
                 let krate = self.tcx.crate_name(internal.krate);
-                Some(PathElem::Ident(krate.to_string(), disambiguator))
+                Some(PathElem::Ident(krate.to_string().into(), disambiguator))
             }
             DefPathData::ValueNs(sym) | DefPathData::TypeNs(sym) | DefPathData::MacroNs(sym) => {
-                Some(PathElem::Ident(sym.to_string(), disambiguator))
+                Some(PathElem::Ident(sym.to_string().into(), disambiguator))
             }
             DefPathData::Closure => {
                 Some(PathElem::Builtin(BuiltinPathElem::Closure, disambiguator))
@@ -309,7 +309,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                 },
                 TransItemSource::Global(id, ..) => Name {
                     name: vec![PathElem::Ident(
-                        format!("anon_const_{}", id.to_index()),
+                        format!("anon_const_{}", id.to_index()).into(),
                         Disambiguator::ZERO,
                     )],
                 },
@@ -454,31 +454,32 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
     //     }
     // }
 
-    fn translate_attribute(&mut self, attrib: &rustc_hir::Attribute) -> Option<Attribute> {
+    fn translate_attribute(&mut self, attrib: &rustc_attr_ir::Attribute) -> Option<Attribute> {
         match attrib {
-            rustc_hir::Attribute::Unparsed(attr) => {
+            rustc_attr_ir::Attribute::Tool { item: attr, .. }
+            | rustc_attr_ir::Attribute::DeriveHelper(attr) => {
                 let path = attr.path.segments.iter().map(|i| i.to_string()).join("::");
                 let args = match &attr.args {
-                    rustc_hir::AttrArgs::Empty => None,
-                    rustc_hir::AttrArgs::Eq { expr, .. } => Some(expr.symbol.to_string()),
-                    rustc_hir::AttrArgs::Delimited(args) => {
+                    rustc_attr_ir::AttrArgs::Empty => None,
+                    rustc_attr_ir::AttrArgs::Eq { expr, .. } => Some(expr.symbol.to_string()),
+                    rustc_attr_ir::AttrArgs::Delimited(args) => {
                         Some(rustc_ast_pretty::pprust::tts_to_string(&args.tokens))
                     }
                 };
                 Some(Attribute::Unknown(RawAttribute { path, args }))
             }
-            rustc_hir::Attribute::Parsed(rustc_hir::attrs::AttributeKind::DocComment {
+            rustc_attr_ir::Attribute::Parsed(rustc_attr_ir::AttributeKind::DocComment {
                 comment,
                 ..
             }) => Some(Attribute::DocComment(comment.to_string())),
-            rustc_hir::Attribute::Parsed(kind) => self
+            rustc_attr_ir::Attribute::Parsed(kind) => self
                 .translate_rustc_attribute_kind(kind)
                 .ok()
                 .map(Attribute::Builtin),
         }
     }
 
-    pub fn attributes_for(&self, def: rustc_hir::def_id::DefId) -> Vec<rustc_hir::Attribute> {
+    pub fn attributes_for(&self, def: rustc_hir::def_id::DefId) -> Vec<rustc_attr_ir::Attribute> {
         if let Some(ldid) = def.as_local() {
             return self
                 .tcx
@@ -492,7 +493,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
             self.tcx.def_kind(def),
             rustc_hir::def::DefKind::Fn | rustc_hir::def::DefKind::AssocFn
         ) {
-            use rustc_hir::attrs::AttributeKind::*;
+            use rustc_attr_ir::AttributeKind::*;
             use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
             let flags = self.tcx.codegen_fn_attrs(def).flags;
             attrs.extend(
@@ -504,7 +505,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                 ]
                 .into_iter()
                 .filter(|(flag, _)| flags.contains(*flag))
-                .map(|(_, attr)| rustc_hir::Attribute::Parsed(attr)),
+                .map(|(_, attr)| rustc_attr_ir::Attribute::Parsed(attr)),
             );
         }
         attrs
@@ -646,7 +647,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                     // For weak lang items (e.g. `panic_impl`), rustc only maps the lang item to its
                     // definition, so we look at the `#[lang]` attribute of their `extern` declaration.
                     let attrs = is_extern.then(|| self.attributes_for(internal_id))?;
-                    rustc_attr_ir::find_attr!(&attrs, Lang(item) => *item)
+                    rustc_attr_ir::find_attr!(&attrs, Lang(item, _) => *item)
                 })
                 .map(translate_from_rustc::translate_lang_item);
             let diagnostic_item = self

@@ -35,7 +35,6 @@ fn impl_Trait_for_Foo::required(self: &'_ Foo)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = &(*self);
@@ -64,7 +63,6 @@ fn impl_Trait_for_Bar::required(self: &'_ Bar)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = &(*self);
@@ -93,7 +91,6 @@ fn impl_Trait_for_Bar::provided1(self: &'_ Bar)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = &(*self);
@@ -123,7 +120,6 @@ fn test_crate::Trait::provided1::<Foo>(self: &'_ Foo)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = &(*self);
@@ -167,7 +163,6 @@ fn provided2::<Bar>(self: &'_ Bar)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = &(*self);
@@ -211,7 +206,6 @@ fn provided2::<Foo>(self: &'_ Foo)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         storage_live(_3);
         _3 = &(*self);

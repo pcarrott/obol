@@ -27,12 +27,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -81,6 +83,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -97,6 +100,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -130,30 +134,17 @@ pub struct FormattingOptions {
 // Full name: core::fmt::Error
 pub struct Error {}
 
-// Full name: core::mem::maybe_uninit::MaybeUninit::<[u8; 8usize]>
-#[lang_item(MaybeUninit)]
-pub union MaybeUninit::<[u8; 8usize]> {
-  uninit: (),
-  value: ManuallyDrop::<[u8; 8usize]>,
-}
-
-// Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 8usize]>
-#[lang_item(ManuallyDrop)]
-pub struct ManuallyDrop::<[u8; 8usize]> {
-  value: [u8; 8usize],
-}
-
 // Full name: test_crate::ALIGNED
 pub const ALIGNED: &'_ Aligned = cast<&'_ Aligned>(&raw const anon_const_0)
 
 // Full name: test_crate::PTR
-pub const PTR: *const u8 = cast<*const u8>(&raw const anon_const_0)
+pub const PTR: *const u8 = &raw const anon_const_0[0usize]
 
 // Full name: anon_const_1
 const anon_const_1: [u8; 63usize] = [97u8, 115u8, 115u8, 101u8, 114u8, 116u8, 105u8, 111u8, 110u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8, 58u8, 32u8, 65u8, 76u8, 73u8, 71u8, 78u8, 69u8, 68u8, 32u8, 97u8, 115u8, 32u8, 42u8, 99u8, 111u8, 110u8, 115u8, 116u8, 32u8, 65u8, 108u8, 105u8, 103u8, 110u8, 101u8, 100u8, 32u8, 97u8, 115u8, 32u8, 42u8, 99u8, 111u8, 110u8, 115u8, 116u8, 32u8, 117u8, 56u8, 32u8, 61u8, 61u8, 32u8, 80u8, 84u8, 82u8]
 
 // Full name: anon_const_0
-const anon_const_0: MaybeUninit::<[u8; 8usize]> = RawMemory(0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00)
+const anon_const_0: [u8; 8usize] = [0u8; 8usize]
 
 // Full name: FakeTrait
 trait FakeTrait
@@ -175,7 +166,6 @@ pub fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         storage_live(_3);
@@ -325,7 +315,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -381,10 +371,10 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -425,7 +415,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]

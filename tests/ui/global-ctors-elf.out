@@ -21,7 +21,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -68,7 +67,6 @@ fn elf_ctor()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -81,7 +79,6 @@ fn elf_ctor_a()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -94,7 +91,6 @@ fn elf_ctor_b()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

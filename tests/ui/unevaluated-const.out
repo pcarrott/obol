@@ -38,12 +38,14 @@ struct str {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -106,6 +108,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -122,6 +125,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -188,7 +192,6 @@ fn main()
     bb0: {
         storage_live(_0);
         storage_live(_5);
-        _0 = ();
         storage_live(_x);
         storage_live(_2);
         storage_live(_3);
@@ -196,7 +199,7 @@ fn main()
         storage_live(_4);
         _4 = const 0usize;
         _5 = copy _4 < const 2usize;
-        assert assert(move _5 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb4);
+        assert assert(move _5 == true) (bounds_check) -> bb1 (unwind: bb4);
     }
 
     bb1: {
@@ -425,7 +428,7 @@ fn core::sync::atomic::atomic_load::<u64, false>(dst: *const u64, order: Orderin
 }
 
 #[rustc_intrinsic]
-pub fn core::intrinsics::atomic_load::<u64, AtomicOrdering::Relaxed {  }, false>(src_1: *const u64) -> u64
+pub fn core::intrinsics::atomic_load::<u64, AtomicOrdering::Relaxed {  }, false>(_1: *const u64) -> u64
 = <intrinsic:atomic_load>
 
 // Full name: core::panicking::panic_fmt
@@ -455,7 +458,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -512,17 +515,17 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 }
 
 #[rustc_intrinsic]
-pub fn core::intrinsics::atomic_load::<u64, AtomicOrdering::Acquire {  }, false>(src_1: *const u64) -> u64
+pub fn core::intrinsics::atomic_load::<u64, AtomicOrdering::Acquire {  }, false>(_1: *const u64) -> u64
 = <intrinsic:atomic_load>
 
 #[rustc_intrinsic]
-pub fn core::intrinsics::atomic_load::<u64, AtomicOrdering::SeqCst {  }, false>(src_1: *const u64) -> u64
+pub fn core::intrinsics::atomic_load::<u64, AtomicOrdering::SeqCst {  }, false>(_1: *const u64) -> u64
 = <intrinsic:atomic_load>
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -563,7 +566,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]

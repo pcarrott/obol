@@ -56,7 +56,6 @@ pub fn {impl test_crate::MyTrait for MyStruct}::foo(self: &'_ MyStruct)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -79,7 +78,6 @@ fn main()
         storage_live(_0);
         storage_live(_6);
         storage_live(_8);
-        _0 = ();
         storage_live(x);
         storage_live(_2);
         storage_live(_3);
@@ -123,7 +121,7 @@ fn drop_glue::<MyStruct>(_1: &'_ mut MyStruct)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }

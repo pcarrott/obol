@@ -57,6 +57,7 @@ struct BorrowRef::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<bool>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<bool> {
   pointer: *const bool is !null,
@@ -85,12 +86,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -144,6 +147,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -160,6 +164,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -265,7 +270,6 @@ fn foo()
         storage_live(_0);
         storage_live(_4);
         storage_live(_5);
-        _0 = ();
         storage_live(ref_b);
         ref_b = core::cell::{RefCell::<_>}::new::<bool>(const false) -> bb1 (unwind: bb6);
     }
@@ -447,7 +451,6 @@ fn drop_glue::<Result::<Ref::<'_, bool>, BorrowError>>(_1: &'_ mut Result::<Ref:
         storage_live(_2);
         storage_live(_3);
         storage_live(_4);
-        _0 = ();
         _2 = @discriminant((*_1));
         switch move _2 -> 0isize: bb1, otherwise: bb3;
     }
@@ -462,6 +465,7 @@ fn drop_glue::<Result::<Ref::<'_, bool>, BorrowError>>(_1: &'_ mut Result::<Ref:
     }
 
     bb3: {
+        _0 = const ();
         return;
     }
 }
@@ -491,7 +495,6 @@ fn precondition_check(ptr: *mut ())
         storage_live(_0);
         storage_live(msg);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         storage_live(_6);
         storage_live(_15);
@@ -543,6 +546,7 @@ fn precondition_check(ptr: *mut ())
     }
 
     bb4: {
+        _0 = const ();
         storage_dead(_2);
         return;
     }
@@ -561,12 +565,12 @@ fn drop_glue::<Ref::<'_, bool>>(_1: &'_ mut Ref::<'_, bool>)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &raw mut (*_1).borrow;
         _3 = drop_glue::<BorrowRef::<'_>>(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -604,7 +608,7 @@ pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
@@ -621,12 +625,12 @@ fn drop_glue::<BorrowRef::<'_>>(_1: &'_ mut BorrowRef::<'_>)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &mut (*_1);
         _3 = drop::<'_>(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -657,6 +661,11 @@ fn compiletime(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 }
 
+// Full name: core::panicking::panic_cannot_unwind
+#[lang_item(PanicCannotUnwind)]
+fn panic_cannot_unwind() -> !
+= <missing>
+
 // Full name: core::cell::{impl Drop for BorrowRef::<'_>}::drop::<'_>
 pub fn drop::<'_>(self: &'_ mut BorrowRef::<'_>)
 {
@@ -675,7 +684,6 @@ pub fn drop::<'_>(self: &'_ mut BorrowRef::<'_>)
         storage_live(_0);
         storage_live(_4);
         storage_live(_5);
-        _0 = ();
         storage_live(_2);
         _4 = noretag copy (*self).borrow;
         storage_live(_6);
@@ -696,6 +704,7 @@ pub fn drop::<'_>(self: &'_ mut BorrowRef::<'_>)
         (*_8) = copy _3;
         storage_dead(_8);
         storage_dead(_3);
+        _0 = const ();
         storage_dead(_2);
         return;
     }
@@ -728,7 +737,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -784,10 +793,10 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -827,7 +836,7 @@ fn core::panic::panic_info::{PanicInfo::<'_>}::new::<'_>(message: &'_ Arguments:
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]

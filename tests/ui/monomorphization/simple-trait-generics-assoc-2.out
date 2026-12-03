@@ -64,7 +64,6 @@ fn {impl test_crate::Trait<usize> for i32}::comsume(self: &'_ i32)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -78,7 +77,6 @@ fn {impl test_crate::Trait<bool> for bool}::comsume(self: &'_ bool)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -111,7 +109,6 @@ fn main()
         storage_live(_12);
         storage_live(_14);
         storage_live(_16);
-        _0 = ();
         storage_live(a);
         storage_live(_2);
         storage_live(_3);
@@ -184,7 +181,7 @@ fn drop_glue::<i32>(_1: &'_ mut i32)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }
@@ -198,7 +195,7 @@ fn drop_glue::<bool>(_1: &'_ mut bool)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }

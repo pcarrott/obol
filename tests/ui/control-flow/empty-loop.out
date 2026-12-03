@@ -15,7 +15,6 @@ fn main()
     bb0: {
         storage_live(_0);
         storage_live(_1);
-        _0 = ();
         goto bb1;
     }
 

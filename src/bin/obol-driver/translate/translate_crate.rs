@@ -1,5 +1,6 @@
 extern crate rustc_abi;
 extern crate rustc_ast;
+extern crate rustc_attr_ir;
 extern crate rustc_hir;
 extern crate rustc_middle;
 extern crate rustc_public;
@@ -624,7 +625,8 @@ impl<'tcx> TranslateCtx<'tcx> {
             )
         };
         let def_id = child(child(core.as_def_id(), sym::intrinsics)?, name)?;
-        self.tcx.is_intrinsic(def_id, name).then_some(def_id)
+        (self.tcx.intrinsic(def_id)?.name == rustc_middle::ty::Intrinsic::Rustc(name))
+            .then_some(def_id)
     }
 
     /// The `#[test]` functions of the crate, when it is compiled as a test harness (`rustc --test`).
@@ -669,7 +671,7 @@ impl<'tcx> TranslateCtx<'tcx> {
             .map(|item| item.owner_id.def_id)
             .filter(|&marker| {
                 let attrs = tcx.hir_attrs(tcx.local_def_id_to_hir_id(marker));
-                rustc_hir::find_attr!(attrs, RustcTestMarker(..))
+                rustc_attr_ir::find_attr!(attrs, RustcTestMarker(..))
             })
             .flat_map(|marker| {
                 let mut visitor = LocalFns {
@@ -753,8 +755,9 @@ impl<'tcx> TranslateCtx<'tcx> {
     /// Whether the item has one of the attributes of `--start-from-attribute`.
     fn has_start_attribute(&self, options: &CliOpts, def_id: rustc_hir::def_id::DefId) -> bool {
         self.attributes_for(def_id).iter().any(|a| match a {
-            rustc_hir::Attribute::Parsed(..) => false,
-            rustc_hir::Attribute::Unparsed(attr) => {
+            rustc_attr_ir::Attribute::Parsed(..) => false,
+            rustc_attr_ir::Attribute::Tool { item: attr, .. }
+            | rustc_attr_ir::Attribute::DeriveHelper(attr) => {
                 let path = attr.path.segments.iter().map(|i| i.to_string()).join("::");
                 options.start_from_attribute.contains(&path)
             }
@@ -873,7 +876,7 @@ impl TranslateCtx<'_> {
 /// (`#[no_mangle]`, `#[export_name]`, ...), by symbol.
 fn exported_fns(tcx: TyCtxt<'_>) -> std::collections::HashMap<String, ExportedFns> {
     use rustc_ast::expand::allocator::*;
-    use rustc_hir::attrs::Linkage;
+    use rustc_attr_ir::Linkage;
     use rustc_hir::def::DefKind;
     use rustc_symbol_mangling::mangle_internal_symbol;
 
@@ -939,10 +942,10 @@ fn target_info(ctx: &mut TranslateCtx<'_>) -> TargetInfo {
     let tcx = ctx.tcx;
     let target_data = &tcx.data_layout;
 
-    let mut primitive_alignments = SeqHashMap::new();
-    primitive_alignments.insert(ScalarTy::Bool, target_data.i8_align.bytes());
+    let mut primitive_alignments = SeqHashMap::default();
+    primitive_alignments.insert(ScalarTy::Bool, rustc_abi::Align::ONE.bytes());
     for (ty, alignment) in [
-        (IntegerTy::Signed(IntTy::I8), target_data.i8_align.bytes()),
+        (IntegerTy::Signed(IntTy::I8), rustc_abi::Align::ONE.bytes()),
         (IntegerTy::Signed(IntTy::I16), target_data.i16_align.bytes()),
         (IntegerTy::Signed(IntTy::I32), target_data.i32_align.bytes()),
         (IntegerTy::Signed(IntTy::I64), target_data.i64_align.bytes()),
@@ -956,7 +959,7 @@ fn target_info(ctx: &mut TranslateCtx<'_>) -> TargetInfo {
         ),
         (
             IntegerTy::Unsigned(UIntTy::U8),
-            target_data.i8_align.bytes(),
+            rustc_abi::Align::ONE.bytes(),
         ),
         (
             IntegerTy::Unsigned(UIntTy::U16),
@@ -1019,6 +1022,9 @@ fn target_info(ctx: &mut TranslateCtx<'_>) -> TargetInfo {
         binary_format: ctx
             .translate_rustc_binary_format(&target.binary_format)
             .expect("all rustc BinaryFormat variants should be translated"),
+        panic_strategy: ctx
+            .translate_rustc_panic_strategy(&tcx.sess.panic_strategy())
+            .expect("all rustc PanicStrategy variants should be translated"),
         target_pointer_size: target_data.pointer_size().bytes(),
         is_little_endian: matches!(target_data.endian, rustc_abi::Endian::Little),
         c_enum_smallest_repr_ty,
@@ -1055,7 +1061,7 @@ pub fn translate<'tcx, 'ctx>(
         errors: RefCell::new(error_ctx),
         translated: TranslatedCrate {
             crate_name: krate.name,
-            options: charon_opts.clone(),
+            preset: charon_opts.preset,
             runtime_checks: RuntimeChecks {
                 ub_checks: tcx.sess.ub_checks(),
                 overflow_checks: tcx.sess.overflow_checks(),
@@ -1073,7 +1079,7 @@ pub fn translate<'tcx, 'ctx>(
         cached_item_metas: Default::default(),
         cached_names: Default::default(),
         type_trans_cache: Default::default(),
-        alloc_types: Default::default(),
+        const_reader_state: Default::default(),
         test_functions: Default::default(),
         exported_fns: None,
     };

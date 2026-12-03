@@ -20,7 +20,6 @@ fn f0()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         _1 = const 0i32 < const 1i32;
         if move _1 -> bb1 else -> bb5;
@@ -85,7 +84,6 @@ fn f1(serialized: &'_ [u8; 1usize])
     bb0: {
         storage_live(_0);
         storage_live(_4);
-        _0 = ();
         storage_live(previous_true_hints_seen);
         previous_true_hints_seen = const 0usize;
         storage_live(i);

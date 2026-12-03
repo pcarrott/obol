@@ -43,7 +43,6 @@ fn copy_foo(x: Foo)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(y);
         y = copy x;
         storage_live(z);

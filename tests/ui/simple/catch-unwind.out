@@ -29,7 +29,7 @@ pub struct ManuallyDrop::<test_crate::main::{closure}::{closure}> {
 #[fundamental]
 #[lang_item(OwnedBox)]
 pub struct Box::<(dyn Any), Global> {
-  _0: Unique::<(dyn Any)>,
+  _0: BoxRaw::<(dyn Any)>,
   _1: Global,
 }
 
@@ -45,13 +45,14 @@ pub struct ManuallyDrop::<()> {
   value: (),
 }
 
-// Full name: core::ptr::unique::Unique::<(dyn Any)>
-pub struct Unique::<(dyn Any)> {
+// Full name: alloc::boxed::BoxRaw::<(dyn Any)>
+struct BoxRaw::<(dyn Any)> {
   pointer: NonNull::<(dyn Any)>,
   _marker: PhantomData::<(dyn Any)>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<(dyn Any)>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<(dyn Any)> {
   pointer: *const (dyn Any) is !null,
@@ -74,6 +75,7 @@ pub struct Alignment {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
@@ -95,6 +97,7 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -216,6 +219,7 @@ enum AlignmentEnum {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -232,6 +236,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -312,7 +317,6 @@ fn main()
         storage_live(_0);
         storage_live(_3);
         storage_live(_4);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         _2 = test_crate::main::{closure}::{closure} {  };
@@ -350,13 +354,14 @@ pub fn std::panic::catch_unwind::<test_crate::main::{closure}::{closure}, ()>(f:
     let mut _5: unsafe fn(*mut Data::<test_crate::main::{closure}::{closure}, ()>); // anonymous local
     let mut _6: *mut Data::<test_crate::main::{closure}::{closure}, ()>; // anonymous local
     let mut _7: unsafe fn(*mut Data::<test_crate::main::{closure}::{closure}, ()>, *mut u8); // anonymous local
-    let mut slot_8: Box::<(dyn Any), Global>; // local
-    let mut slot_9: (); // local
+    let mut _8: Box::<(dyn Any), Global>; // anonymous local
+    let mut slot_9: ManuallyDrop::<Box::<(dyn Any), Global>>; // local
+    let mut _10: (); // anonymous local
+    let mut slot_11: ManuallyDrop::<()>; // local
 
     bb0: {
         storage_live(_0);
-        storage_live(slot_8);
-        storage_live(slot_9);
+        storage_live(_8);
         storage_live(data);
         storage_live(_3);
         _3 = ManuallyDrop::<test_crate::main::{closure}::{closure}> { value: copy f };
@@ -380,8 +385,11 @@ pub fn std::panic::catch_unwind::<test_crate::main::{closure}::{closure}, ()>(f:
         storage_dead(_7);
         storage_dead(_6);
         storage_dead(_5);
-        slot_8 = move data.p.value;
-        _0 = Result::<(), Box::<(dyn Any), Global>>::Err { _0: copy slot_8 };
+        storage_live(slot_9);
+        slot_9 = move data.p;
+        _8 = move slot_9.value;
+        storage_dead(slot_9);
+        _0 = Result::<(), Box::<(dyn Any), Global>>::Err { _0: copy _8 };
         goto bb4;
     }
 
@@ -389,16 +397,20 @@ pub fn std::panic::catch_unwind::<test_crate::main::{closure}::{closure}, ()>(f:
         storage_dead(_7);
         storage_dead(_6);
         storage_dead(_5);
-        slot_9 = move data.r.value;
-        _0 = Result::<(), Box::<(dyn Any), Global>>::Ok { _0: copy slot_9 };
+        storage_live(_10);
+        storage_live(slot_11);
+        slot_11 = move data.r;
+        _10 = move slot_11.value;
+        storage_dead(slot_11);
+        _0 = Result::<(), Box::<(dyn Any), Global>>::Ok { _0: move _10 };
+        storage_dead(_10);
         goto bb4;
     }
 
     bb4: {
         storage_dead(_4);
         storage_dead(data);
-        storage_dead(slot_9);
-        storage_dead(slot_8);
+        storage_dead(_8);
         return;
     }
 
@@ -422,7 +434,6 @@ fn drop_glue::<Result::<(), Box::<(dyn Any), Global>>>(_1: &'_ mut Result::<(), 
         storage_live(_2);
         storage_live(_3);
         storage_live(_4);
-        _0 = ();
         _2 = @discriminant((*_1));
         switch move _2 -> 0isize: bb2, otherwise: bb1;
     }
@@ -433,6 +444,7 @@ fn drop_glue::<Result::<(), Box::<(dyn Any), Global>>>(_1: &'_ mut Result::<(), 
     }
 
     bb2: {
+        _0 = const ();
         return;
     }
 
@@ -452,7 +464,6 @@ fn do_call::<test_crate::main::{closure}::{closure}, ()>(data: *mut Data::<test_
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(f);
         f = copy (*data).f.value;
         storage_live(_3);
@@ -465,6 +476,7 @@ fn do_call::<test_crate::main::{closure}::{closure}, ()>(data: *mut Data::<test_
         storage_dead(value);
         (*data).r = move _3;
         storage_dead(_3);
+        _0 = const ();
         storage_dead(f);
         return;
     }
@@ -485,7 +497,6 @@ fn do_catch::<test_crate::main::{closure}::{closure}, ()>(data: *mut Data::<test
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(obj);
         obj = cleanup(move payload) -> bb1 (unwind: bb2);
     }
@@ -495,17 +506,18 @@ fn do_catch::<test_crate::main::{closure}::{closure}, ()>(data: *mut Data::<test
         _4 = ManuallyDrop::<Box::<(dyn Any), Global>> { value: copy obj };
         (*data).p = move _4;
         storage_dead(_4);
+        _0 = const ();
         storage_dead(obj);
         return;
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
 #[rustc_intrinsic]
-pub fn core::intrinsics::catch_unwind::<Data::<test_crate::main::{closure}::{closure}, ()>>(_try_fn_1: unsafe fn(*mut Data::<test_crate::main::{closure}::{closure}, ()>), _data_2: *mut Data::<test_crate::main::{closure}::{closure}, ()>, _catch_fn_3: unsafe fn(*mut Data::<test_crate::main::{closure}::{closure}, ()>, *mut u8)) -> bool
+pub fn core::intrinsics::catch_unwind::<Data::<test_crate::main::{closure}::{closure}, ()>>(_1: unsafe fn(*mut Data::<test_crate::main::{closure}::{closure}, ()>), _2: *mut Data::<test_crate::main::{closure}::{closure}, ()>, _3: unsafe fn(*mut Data::<test_crate::main::{closure}::{closure}, ()>, *mut u8)) -> bool
 = <intrinsic:catch_unwind>
 
 // Full name: core::ptr::drop_glue::<Box::<(dyn Any), Global>>
@@ -531,7 +543,6 @@ fn drop_glue::<Box::<(dyn Any), Global>>(_1: &'_ mut Box::<(dyn Any), Global>)
         storage_live(_6);
         storage_live(_7);
         storage_live(_8);
-        _0 = ();
         _6 = transmute<*const (dyn Any)>(copy (*_1)._0.pointer);
         _7 = &raw mut (*_6) with_metadata(read _6.metadata);
         _8 = (copy (*_7.metadata))(move _7) -> bb1 (unwind: bb4);
@@ -543,6 +554,7 @@ fn drop_glue::<Box::<(dyn Any), Global>>(_1: &'_ mut Box::<(dyn Any), Global>)
     }
 
     bb2: {
+        _0 = const ();
         return;
     }
 
@@ -560,7 +572,7 @@ fn drop_glue::<Box::<(dyn Any), Global>>(_1: &'_ mut Box::<(dyn Any), Global>)
     }
 
     bb6: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 }
 
@@ -572,7 +584,6 @@ fn test_crate::main::{closure}::<i32, extern "rust-call" fn(()), ()>(_1: test_cr
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -580,6 +591,11 @@ fn test_crate::main::{closure}::<i32, extern "rust-call" fn(()), ()>(_1: test_cr
 
 // Full name: std::panicking::catch_unwind::cleanup
 fn cleanup(_1: *mut u8) -> Box::<(dyn Any), Global>
+= <missing>
+
+// Full name: core::panicking::panic_cannot_unwind
+#[lang_item(PanicCannotUnwind)]
+fn panic_cannot_unwind() -> !
 = <missing>
 
 // Full name: core::ptr::drop_glue::<(dyn Any)>
@@ -595,12 +611,12 @@ fn drop_glue::<(dyn Any)>(_1: &'_ mut (dyn Any))
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &raw mut (*_1) with_metadata(read _1.metadata);
         _3 = (copy (*_2.metadata))(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -624,7 +640,7 @@ pub fn drop::<(dyn Any), Global>(self: &'_ mut Box::<(dyn Any), Global>)
     let align: usize; // local
     let _10: (); // anonymous local
     let _11: (); // anonymous local
-    let mut unique: NonNull::<u8>; // local
+    let mut value: NonNull::<u8>; // local
     let mut _13: *mut u8; // anonymous local
     let ptr_14: NonNull::<(dyn Any)>; // local
     let ptr_15: PhantomData::<(dyn Any)>; // local
@@ -638,8 +654,7 @@ pub fn drop::<(dyn Any), Global>(self: &'_ mut Box::<(dyn Any), Global>)
         storage_live(size);
         storage_live(_10);
         storage_live(_11);
-        storage_live(unique);
-        _0 = ();
+        storage_live(value);
         storage_live(ptr_14);
         storage_live(ptr_15);
         ptr_14 = copy (*self)._0.pointer;
@@ -649,12 +664,12 @@ pub fn drop::<(dyn Any), Global>(self: &'_ mut Box::<(dyn Any), Global>)
         _4 = transmute<*mut (dyn Any)>(copy ptr_14);
         val = transmute<*const (dyn Any)>(copy ptr_14);
         storage_live(alignment);
-        size = size_of_val::<(dyn Any)>(copy val) -> bb1 (unwind: bb14);
+        size = size_of_val::<(dyn Any)>(copy val) -> bb1 (unwind: bb15);
     }
 
     bb1: {
         storage_live(align);
-        align = align_of_val::<(dyn Any)>(move val) -> bb2 (unwind: bb13);
+        align = align_of_val::<(dyn Any)>(move val) -> bb2 (unwind: bb14);
     }
 
     bb2: {
@@ -691,52 +706,63 @@ pub fn drop::<(dyn Any), Global>(self: &'_ mut Box::<(dyn Any), Global>)
         layout = Layout { size: copy size, align: copy alignment };
         storage_dead(alignment);
         storage_dead(val);
-        switch copy size -> 0usize: bb11, otherwise: bb9;
+        switch copy size -> 0usize: bb9, otherwise: bb10;
     }
 
     bb9: {
+        _0 = const ();
+        goto bb12;
+    }
+
+    bb10: {
         storage_live(_6);
         _6 = &(*self)._1;
         storage_live(_13);
         _13 = cast<*mut u8>(copy _4);
-        unique = transmute<NonNull::<u8>>(copy _13);
+        value = transmute<NonNull::<u8>>(copy _13);
         storage_dead(_13);
-        _5 = deallocate(move _6, move unique, move layout) -> bb10 (unwind: bb12);
-    }
-
-    bb10: {
-        storage_dead(_6);
-        goto bb11;
+        _5 = deallocate(move _6, move value, move layout) -> bb11 (unwind: bb13);
     }
 
     bb11: {
+        storage_dead(_6);
+        _0 = const ();
+        goto bb12;
+    }
+
+    bb12: {
         storage_dead(layout);
         storage_dead(ptr_14);
         storage_dead(ptr_15);
         return;
     }
 
-    bb12: {
-        unwind_continue;
-    }
-
     bb13: {
-        undefined_behavior;
+        unwind_continue;
     }
 
     bb14: {
         undefined_behavior;
     }
+
+    bb15: {
+        undefined_behavior;
+    }
 }
+
+// Full name: core::panicking::panic_in_cleanup
+#[lang_item(PanicInCleanup)]
+fn panic_in_cleanup() -> !
+= <missing>
 
 // Full name: core::intrinsics::size_of_val::<(dyn Any)>
 #[rustc_intrinsic]
-pub fn size_of_val::<(dyn Any)>(ptr_1: *const (dyn Any)) -> usize
+pub fn size_of_val::<(dyn Any)>(_1: *const (dyn Any)) -> usize
 = <intrinsic:size_of_val>
 
 // Full name: core::intrinsics::align_of_val::<(dyn Any)>
 #[rustc_intrinsic]
-pub fn align_of_val::<(dyn Any)>(ptr_1: *const (dyn Any)) -> usize
+pub fn align_of_val::<(dyn Any)>(_1: *const (dyn Any)) -> usize
 = <intrinsic:align_of_val>
 
 #[track_caller]
@@ -762,7 +788,6 @@ fn core::mem::alignment::{Alignment}::new_unchecked::precondition_check(align: u
         storage_live(_0);
         storage_live(msg);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         storage_live(_6);
         _6 = ctpop::<usize>(move align) -> bb1 (unwind: bb6);
@@ -775,6 +800,7 @@ fn core::mem::alignment::{Alignment}::new_unchecked::precondition_check(align: u
     }
 
     bb2: {
+        _0 = const ();
         storage_dead(_2);
         return;
     }
@@ -848,7 +874,6 @@ fn core::alloc::layout::{Layout}::from_size_alignment_unchecked::precondition_ch
         storage_live(_0);
         storage_live(msg);
         storage_live(_5);
-        _0 = ();
         storage_live(_3);
         storage_live(_7);
         storage_live(_8);
@@ -861,6 +886,7 @@ fn core::alloc::layout::{Layout}::from_size_alignment_unchecked::precondition_ch
     }
 
     bb1: {
+        _0 = const ();
         storage_dead(_3);
         return;
     }
@@ -917,36 +943,40 @@ pub fn deallocate(self: &'_ Global, ptr: NonNull::<u8>, layout: Layout)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_4);
         _4 = copy layout.size;
-        switch copy _4 -> 0usize: bb3, otherwise: bb1;
+        switch copy _4 -> 0usize: bb1, otherwise: bb2;
     }
 
     bb1: {
-        storage_live(_5);
-        _5 = copy layout.align;
-        _0 = __rust_dealloc(move ptr, move _4, move _5) -> bb2 (unwind: bb4);
+        _0 = const ();
+        goto bb4;
     }
 
     bb2: {
-        storage_dead(_5);
-        goto bb3;
+        storage_live(_5);
+        _5 = copy layout.align;
+        _0 = __rust_dealloc(move ptr, move _4, move _5) -> bb3 (unwind: bb5);
     }
 
     bb3: {
+        storage_dead(_5);
+        goto bb4;
+    }
+
+    bb4: {
         storage_dead(_4);
         return;
     }
 
-    bb4: {
+    bb5: {
         undefined_behavior;
     }
 }
 
 // Full name: core::intrinsics::ctpop::<usize>
 #[rustc_intrinsic]
-pub fn ctpop::<usize>(x_1: usize) -> u32
+pub fn ctpop::<usize>(_1: usize) -> u32
 = <intrinsic:ctpop>
 
 // Full name: core::panicking::panic_nounwind_fmt
@@ -978,13 +1008,14 @@ pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
 // Full name: alloc::alloc::__rust_dealloc
+#[rustc_deallocator]
 extern fn __rust_dealloc(_1: NonNull::<u8>, _2: usize, _3: Alignment)
-= <extern:_RNvCs<hash>_7___rustc14___rust_dealloc>
+= <extern:_RNvCs<hash>_7___rustc14___rust_dealloc> linked(alloc) to __rdl_dealloc
 
 // Full name: core::panicking::panic_nounwind_fmt::compiletime
 #[track_caller]
@@ -1007,6 +1038,10 @@ fn compiletime(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
         unwind_continue;
     }
 }
+
+// Full name: std::alloc::__default_lib_allocator::__rdl_dealloc
+pub fn __rdl_dealloc(_1: *mut u8, _2: usize, _3: usize)
+= <missing>
 
 // Full name: core::panicking::panic_fmt
 #[track_caller]
@@ -1035,7 +1070,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -1091,10 +1126,10 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -1135,7 +1170,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]

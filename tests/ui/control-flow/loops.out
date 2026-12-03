@@ -79,12 +79,12 @@ pub enum List::<usize> {
 #[fundamental]
 #[lang_item(OwnedBox)]
 pub struct Box::<List::<usize>, Global> {
-  _0: Unique::<List::<usize>>,
+  _0: BoxRaw::<List::<usize>>,
   _1: Global,
 }
 
-// Full name: core::ptr::unique::Unique::<List::<usize>>
-pub struct Unique::<List::<usize>> {
+// Full name: alloc::boxed::BoxRaw::<List::<usize>>
+struct BoxRaw::<List::<usize>> {
   pointer: NonNull::<List::<usize>>,
   _marker: PhantomData::<List::<usize>>,
 }
@@ -101,6 +101,7 @@ pub struct Arguments::<'_> {
 pub struct Global {}
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
@@ -114,15 +115,9 @@ struct RawVec::<u32, Global> {
 
 // Full name: alloc::raw_vec::RawVecInner::<Global>
 struct RawVecInner::<Global> {
-  ptr: Unique::<u8>,
+  ptr: NonNull::<u8>,
   cap: UsizeNoHighBit,
   alloc: Global,
-}
-
-// Full name: core::ptr::unique::Unique::<u8>
-pub struct Unique::<u8> {
-  pointer: NonNull::<u8>,
-  _marker: PhantomData::<u8>,
 }
 
 // Full name: core::fmt::Arguments::<'_>
@@ -133,6 +128,7 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -190,6 +186,7 @@ struct (_, _)::<Arguments::<'_>, bool> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<List::<usize>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<List::<usize>> {
   pointer: *const List::<usize> is !null,
@@ -198,10 +195,6 @@ pub struct NonNull::<List::<usize>> {
 // Full name: core::marker::PhantomData::<List::<usize>>
 #[lang_item(PhantomData)]
 pub struct PhantomData::<List::<usize>> {}
-
-// Full name: core::marker::PhantomData::<u8>
-#[lang_item(PhantomData)]
-pub struct PhantomData::<u8> {}
 
 // Full name: core::fmt::rt::Argument::<'_>
 #[lang_item(FormatArgument)]
@@ -219,6 +212,7 @@ pub struct UsizeNoHighBit {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -235,6 +229,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -278,16 +273,16 @@ const anon_const_1: [u8; 24usize] = [97u8, 115u8, 115u8, 101u8, 114u8, 116u8, 10
 const anon_const_2: [u8; 24usize] = [97u8, 115u8, 115u8, 101u8, 114u8, 116u8, 105u8, 111u8, 110u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8, 58u8, 32u8, 120u8, 32u8, 61u8, 61u8, 32u8, 51u8]
 
 // Full name: anon_const_3
-const anon_const_3: [u8; 14usize] = [101u8, 120u8, 112u8, 108u8, 105u8, 99u8, 105u8, 116u8, 32u8, 112u8, 97u8, 110u8, 105u8, 99u8]
+const anon_const_3: [u8; 28usize] = [97u8, 116u8, 116u8, 101u8, 109u8, 112u8, 116u8, 32u8, 116u8, 111u8, 32u8, 97u8, 100u8, 100u8, 32u8, 119u8, 105u8, 116u8, 104u8, 32u8, 111u8, 118u8, 101u8, 114u8, 102u8, 108u8, 111u8, 119u8]
 
 // Full name: anon_const_4
-const anon_const_4: [u8; 28usize] = [97u8, 116u8, 116u8, 101u8, 109u8, 112u8, 116u8, 32u8, 116u8, 111u8, 32u8, 97u8, 100u8, 100u8, 32u8, 119u8, 105u8, 116u8, 104u8, 32u8, 111u8, 118u8, 101u8, 114u8, 102u8, 108u8, 111u8, 119u8]
-
-// Full name: anon_const_5
-const anon_const_5: [u8; 33usize] = [97u8, 116u8, 116u8, 101u8, 109u8, 112u8, 116u8, 32u8, 116u8, 111u8, 32u8, 109u8, 117u8, 108u8, 116u8, 105u8, 112u8, 108u8, 121u8, 32u8, 119u8, 105u8, 116u8, 104u8, 32u8, 111u8, 118u8, 101u8, 114u8, 102u8, 108u8, 111u8, 119u8]
+const anon_const_4: [u8; 33usize] = [97u8, 116u8, 116u8, 101u8, 109u8, 112u8, 116u8, 32u8, 116u8, 111u8, 32u8, 109u8, 117u8, 108u8, 116u8, 105u8, 112u8, 108u8, 121u8, 32u8, 119u8, 105u8, 116u8, 104u8, 32u8, 111u8, 118u8, 101u8, 114u8, 102u8, 108u8, 111u8, 119u8]
 
 // Full name: core::mem::SizedTypeProperties::MAX_SLICE_LEN::<u32>
 pub const MAX_SLICE_LEN::<u32>: usize = 2305843009213693951usize
+
+// Full name: anon_const_5
+const anon_const_5: [u8; 14usize] = [101u8, 120u8, 112u8, 108u8, 105u8, 99u8, 105u8, 116u8, 32u8, 112u8, 97u8, 110u8, 105u8, 99u8]
 
 // Full name: anon_const_6
 const anon_const_6: [u8; 199usize] = [117u8, 110u8, 115u8, 97u8, 102u8, 101u8, 32u8, 112u8, 114u8, 101u8, 99u8, 111u8, 110u8, 100u8, 105u8, 116u8, 105u8, 111u8, 110u8, 40u8, 115u8, 41u8, 32u8, 118u8, 105u8, 111u8, 108u8, 97u8, 116u8, 101u8, 100u8, 58u8, 32u8, 104u8, 105u8, 110u8, 116u8, 58u8, 58u8, 117u8, 110u8, 114u8, 101u8, 97u8, 99u8, 104u8, 97u8, 98u8, 108u8, 101u8, 95u8, 117u8, 110u8, 99u8, 104u8, 101u8, 99u8, 107u8, 101u8, 100u8, 32u8, 109u8, 117u8, 115u8, 116u8, 32u8, 110u8, 101u8, 118u8, 101u8, 114u8, 32u8, 98u8, 101u8, 32u8, 114u8, 101u8, 97u8, 99u8, 104u8, 101u8, 100u8, 10u8, 10u8, 84u8, 104u8, 105u8, 115u8, 32u8, 105u8, 110u8, 100u8, 105u8, 99u8, 97u8, 116u8, 101u8, 115u8, 32u8, 97u8, 32u8, 98u8, 117u8, 103u8, 32u8, 105u8, 110u8, 32u8, 116u8, 104u8, 101u8, 32u8, 112u8, 114u8, 111u8, 103u8, 114u8, 97u8, 109u8, 46u8, 32u8, 84u8, 104u8, 105u8, 115u8, 32u8, 85u8, 110u8, 100u8, 101u8, 102u8, 105u8, 110u8, 101u8, 100u8, 32u8, 66u8, 101u8, 104u8, 97u8, 118u8, 105u8, 111u8, 114u8, 32u8, 99u8, 104u8, 101u8, 99u8, 107u8, 32u8, 105u8, 115u8, 32u8, 111u8, 112u8, 116u8, 105u8, 111u8, 110u8, 97u8, 108u8, 44u8, 32u8, 97u8, 110u8, 100u8, 32u8, 99u8, 97u8, 110u8, 110u8, 111u8, 116u8, 32u8, 98u8, 101u8, 32u8, 114u8, 101u8, 108u8, 105u8, 101u8, 100u8, 32u8, 111u8, 110u8, 32u8, 102u8, 111u8, 114u8, 32u8, 115u8, 97u8, 102u8, 101u8, 116u8, 121u8, 46u8]
@@ -439,7 +434,7 @@ pub fn test_loop1(max: u32) -> u32
     }
 
     bb3: {
-        assert assert(move _10._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb4 (unwind: bb9);
+        assert assert(move _10._1 == false) (overflow) -> bb4 (unwind: bb9);
     }
 
     bb4: {
@@ -449,7 +444,7 @@ pub fn test_loop1(max: u32) -> u32
     }
 
     bb5: {
-        assert assert(move _11._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb7);
+        assert assert(move _11._1 == false) (overflow) -> bb6 (unwind: bb7);
     }
 
     bb6: {
@@ -485,7 +480,7 @@ pub fn test_loop1(max: u32) -> u32
     }
 
     bb12: {
-        assert assert(move _12._1 == false) (overflow) (panic_fn: panic_const_mul_overflow) -> bb13 (unwind: bb14);
+        assert assert(move _12._1 == false) (overflow) -> bb13 (unwind: bb14);
     }
 
     bb13: {
@@ -577,7 +572,7 @@ pub fn test_loop2(max: u32) -> u32
     }
 
     bb5: {
-        assert assert(move _13._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb11);
+        assert assert(move _13._1 == false) (overflow) -> bb6 (unwind: bb11);
     }
 
     bb6: {
@@ -587,7 +582,7 @@ pub fn test_loop2(max: u32) -> u32
     }
 
     bb7: {
-        assert assert(move _14._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb8 (unwind: bb9);
+        assert assert(move _14._1 == false) (overflow) -> bb8 (unwind: bb9);
     }
 
     bb8: {
@@ -719,7 +714,7 @@ pub fn test_loop3(max: u32) -> u32
     }
 
     bb5: {
-        assert assert(move _19._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb17);
+        assert assert(move _19._1 == false) (overflow) -> bb6 (unwind: bb17);
     }
 
     bb6: {
@@ -749,7 +744,7 @@ pub fn test_loop3(max: u32) -> u32
     }
 
     bb9: {
-        assert assert(move _21._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb10 (unwind: bb15);
+        assert assert(move _21._1 == false) (overflow) -> bb10 (unwind: bb15);
     }
 
     bb10: {
@@ -759,7 +754,7 @@ pub fn test_loop3(max: u32) -> u32
     }
 
     bb11: {
-        assert assert(move _22._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb12 (unwind: bb13);
+        assert assert(move _22._1 == false) (overflow) -> bb12 (unwind: bb13);
     }
 
     bb12: {
@@ -807,7 +802,7 @@ pub fn test_loop3(max: u32) -> u32
     }
 
     bb20: {
-        assert assert(move _24._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb21 (unwind: bb26);
+        assert assert(move _24._1 == false) (overflow) -> bb21 (unwind: bb26);
     }
 
     bb21: {
@@ -817,7 +812,7 @@ pub fn test_loop3(max: u32) -> u32
     }
 
     bb22: {
-        assert assert(move _25._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb23 (unwind: bb24);
+        assert assert(move _25._1 == false) (overflow) -> bb23 (unwind: bb24);
     }
 
     bb23: {
@@ -858,7 +853,6 @@ pub fn test_loop3(max: u32) -> u32
 }
 
 // Full name: test_crate::test_loop4
-#[allow(unused_assignments)]
 pub fn test_loop4(max: u32) -> u32
 {
     let mut _0: u32; // return
@@ -947,7 +941,7 @@ pub fn test_loop4(max: u32) -> u32
     }
 
     bb5: {
-        assert assert(move _19._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb17);
+        assert assert(move _19._1 == false) (overflow) -> bb6 (unwind: bb17);
     }
 
     bb6: {
@@ -977,7 +971,7 @@ pub fn test_loop4(max: u32) -> u32
     }
 
     bb9: {
-        assert assert(move _21._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb10 (unwind: bb15);
+        assert assert(move _21._1 == false) (overflow) -> bb10 (unwind: bb15);
     }
 
     bb10: {
@@ -987,7 +981,7 @@ pub fn test_loop4(max: u32) -> u32
     }
 
     bb11: {
-        assert assert(move _22._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb12 (unwind: bb13);
+        assert assert(move _22._1 == false) (overflow) -> bb12 (unwind: bb13);
     }
 
     bb12: {
@@ -1035,7 +1029,7 @@ pub fn test_loop4(max: u32) -> u32
     }
 
     bb20: {
-        assert assert(move _24._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb21 (unwind: bb26);
+        assert assert(move _24._1 == false) (overflow) -> bb21 (unwind: bb26);
     }
 
     bb21: {
@@ -1045,7 +1039,7 @@ pub fn test_loop4(max: u32) -> u32
     }
 
     bb22: {
-        assert assert(move _25._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb23 (unwind: bb24);
+        assert assert(move _25._1 == false) (overflow) -> bb23 (unwind: bb24);
     }
 
     bb23: {
@@ -1166,7 +1160,7 @@ pub fn test_loop5(max: u32) -> u32
     }
 
     bb5: {
-        assert assert(move _15._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb11);
+        assert assert(move _15._1 == false) (overflow) -> bb6 (unwind: bb11);
     }
 
     bb6: {
@@ -1176,7 +1170,7 @@ pub fn test_loop5(max: u32) -> u32
     }
 
     bb7: {
-        assert assert(move _16._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb8 (unwind: bb9);
+        assert assert(move _16._1 == false) (overflow) -> bb8 (unwind: bb9);
     }
 
     bb8: {
@@ -1214,7 +1208,7 @@ pub fn test_loop5(max: u32) -> u32
     }
 
     bb14: {
-        assert assert(move _18._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb15 (unwind: bb20);
+        assert assert(move _18._1 == false) (overflow) -> bb15 (unwind: bb20);
     }
 
     bb15: {
@@ -1224,7 +1218,7 @@ pub fn test_loop5(max: u32) -> u32
     }
 
     bb16: {
-        assert assert(move _19._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb17 (unwind: bb18);
+        assert assert(move _19._1 == false) (overflow) -> bb17 (unwind: bb18);
     }
 
     bb17: {
@@ -1338,7 +1332,7 @@ pub fn test_loop6(max: u32) -> u32
     }
 
     bb5: {
-        assert assert(move _13._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb11);
+        assert assert(move _13._1 == false) (overflow) -> bb6 (unwind: bb11);
     }
 
     bb6: {
@@ -1348,7 +1342,7 @@ pub fn test_loop6(max: u32) -> u32
     }
 
     bb7: {
-        assert assert(move _14._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb8 (unwind: bb9);
+        assert assert(move _14._1 == false) (overflow) -> bb8 (unwind: bb9);
     }
 
     bb8: {
@@ -1388,7 +1382,7 @@ pub fn test_loop6(max: u32) -> u32
     }
 
     bb15: {
-        assert assert(move _15._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb16 (unwind: bb17);
+        assert assert(move _15._1 == false) (overflow) -> bb16 (unwind: bb17);
     }
 
     bb16: {
@@ -1497,7 +1491,7 @@ pub fn test_loop7(max: u32) -> u32
     }
 
     bb6: {
-        assert assert(move _16._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb7 (unwind: bb12);
+        assert assert(move _16._1 == false) (overflow) -> bb7 (unwind: bb12);
     }
 
     bb7: {
@@ -1507,7 +1501,7 @@ pub fn test_loop7(max: u32) -> u32
     }
 
     bb8: {
-        assert assert(move _17._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb9 (unwind: bb10);
+        assert assert(move _17._1 == false) (overflow) -> bb9 (unwind: bb10);
     }
 
     bb9: {
@@ -1560,7 +1554,7 @@ pub fn test_loop7(max: u32) -> u32
     }
 
     bb18: {
-        assert assert(move _18._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb19 (unwind: bb20);
+        assert assert(move _18._1 == false) (overflow) -> bb19 (unwind: bb20);
     }
 
     bb19: {
@@ -1617,7 +1611,6 @@ pub fn test_loops()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(x_1);
         x_1 = test_loop1(const 2u32) -> bb1 (unwind: bb36);
     }
@@ -2030,7 +2023,7 @@ pub fn nested_loops_enum(step_out: usize, step_in: usize) -> usize
     }
 
     bb15: {
-        assert assert(move _34._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb16 (unwind: bb17);
+        assert assert(move _34._1 == false) (overflow) -> bb16 (unwind: bb17);
     }
 
     bb16: {
@@ -2072,7 +2065,7 @@ pub fn nested_loops_enum(step_out: usize, step_in: usize) -> usize
     }
 
     bb24: {
-        assert assert(move _14._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb25 (unwind: bb26);
+        assert assert(move _14._1 == false) (overflow) -> bb25 (unwind: bb26);
     }
 
     bb25: {
@@ -2197,7 +2190,7 @@ pub fn loop_inside_if(b: bool, n: u32) -> u32
     }
 
     bb7: {
-        assert assert(move _18._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb8 (unwind: bb9);
+        assert assert(move _18._1 == false) (overflow) -> bb8 (unwind: bb9);
     }
 
     bb8: {
@@ -2293,7 +2286,7 @@ pub fn sum(max: u32) -> u32
     }
 
     bb3: {
-        assert assert(move _10._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb4 (unwind: bb9);
+        assert assert(move _10._1 == false) (overflow) -> bb4 (unwind: bb9);
     }
 
     bb4: {
@@ -2303,7 +2296,7 @@ pub fn sum(max: u32) -> u32
     }
 
     bb5: {
-        assert assert(move _11._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb7);
+        assert assert(move _11._1 == false) (overflow) -> bb6 (unwind: bb7);
     }
 
     bb6: {
@@ -2339,7 +2332,7 @@ pub fn sum(max: u32) -> u32
     }
 
     bb12: {
-        assert assert(move _12._1 == false) (overflow) (panic_fn: panic_const_mul_overflow) -> bb13 (unwind: bb14);
+        assert assert(move _12._1 == false) (overflow) -> bb13 (unwind: bb14);
     }
 
     bb13: {
@@ -2379,7 +2372,6 @@ pub fn clear(v: &'_ mut Vec::<u32, Global>)
         storage_live(_0);
         storage_live(_3);
         storage_live(_11);
-        _0 = ();
         storage_live(i);
         i = const 0usize;
         goto bb1;
@@ -2421,7 +2413,7 @@ pub fn clear(v: &'_ mut Vec::<u32, Global>)
     }
 
     bb5: {
-        assert assert(move _11._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb6 (unwind: bb7);
+        assert assert(move _11._1 == false) (overflow) -> bb6 (unwind: bb7);
     }
 
     bb6: {
@@ -2531,7 +2523,7 @@ pub fn get_elem_mut(ls: &'_ mut List::<usize>, x: usize) -> &'_ mut usize
 
     bb5: {
         storage_live(_5);
-        _5 = panic(const unsize_cast<&'_ str, 14usize>(&raw const anon_const_3)) -> bb6 (unwind: bb7);
+        _5 = panic_default_msg() -> bb6 (unwind: bb7);
     }
 
     bb6: {
@@ -2560,7 +2552,6 @@ pub fn loop_break_1()
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         storage_live(x);
         x = const 0i32;
         storage_live(_2);
@@ -2610,7 +2601,6 @@ pub fn loop_break_2()
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         storage_live(x);
         x = const 0i32;
         storage_live(_2);
@@ -2660,7 +2650,6 @@ pub fn interleaved_loops()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(x);
         x = const 0i32;
         storage_live(_2);
@@ -2733,7 +2722,6 @@ pub fn interleaved_loops2()
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         storage_live(x);
         x = const 0i32;
         storage_live(_2);
@@ -2806,7 +2794,6 @@ pub fn loop_after_loop()
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         storage_live(x);
         x = const 0i32;
         storage_live(_2);
@@ -2880,7 +2867,6 @@ pub fn trick_exit_computation()
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         storage_live(x);
         x = const 0i32;
         storage_live(_2);
@@ -2970,7 +2956,7 @@ pub fn trick_exit_computation()
 
 // Full name: core::intrinsics::add_with_overflow::<u32>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<u32>(x_1: u32, y_2: u32) -> (u32, bool)
+pub fn add_with_overflow::<u32>(_1: u32, _2: u32) -> (u32, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_add_overflow
@@ -2986,7 +2972,7 @@ pub fn panic_const_add_overflow() -> !
         storage_live(_0);
         storage_live(_1);
         storage_live(_2);
-        _2 = from_str::<'_>(const unsize_cast<&'_ str, 28usize>(&raw const anon_const_4)) -> bb1 (unwind: bb4);
+        _2 = from_str::<'_>(const unsize_cast<&'_ str, 28usize>(&raw const anon_const_3)) -> bb1 (unwind: bb4);
     }
 
     bb1: {
@@ -3008,7 +2994,7 @@ pub fn panic_const_add_overflow() -> !
 
 // Full name: core::intrinsics::mul_with_overflow::<u32>
 #[rustc_intrinsic]
-pub fn mul_with_overflow::<u32>(x_1: u32, y_2: u32) -> (u32, bool)
+pub fn mul_with_overflow::<u32>(_1: u32, _2: u32) -> (u32, bool)
 = <intrinsic:mul_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_mul_overflow
@@ -3024,7 +3010,7 @@ pub fn panic_const_mul_overflow() -> !
         storage_live(_0);
         storage_live(_1);
         storage_live(_2);
-        _2 = from_str::<'_>(const unsize_cast<&'_ str, 33usize>(&raw const anon_const_5)) -> bb1 (unwind: bb4);
+        _2 = from_str::<'_>(const unsize_cast<&'_ str, 33usize>(&raw const anon_const_4)) -> bb1 (unwind: bb4);
     }
 
     bb1: {
@@ -3130,7 +3116,7 @@ pub fn into_iter::<Range::<usize>>(self: Range::<usize>) -> Range::<usize>
 
 // Full name: core::intrinsics::add_with_overflow::<usize>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<usize>(x_1: usize, y_2: usize) -> (usize, bool)
+pub fn add_with_overflow::<usize>(_1: usize, _2: usize) -> (usize, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::iter::range::{impl Iterator for Range::<_>}::next::<usize>
@@ -3231,7 +3217,7 @@ pub fn {impl IndexMut<I> for Vec::<_, missing(@TypeFree(2))>}::index_mut::<u32, 
         storage_live(_4);
         storage_live(_5);
         storage_live(_7);
-        _7 = copy (*self_1).buf.inner.ptr.pointer;
+        _7 = copy (*self_1).buf.inner.ptr;
         _5 = transmute<*mut u32>(copy _7);
         storage_dead(_7);
         storage_live(_6);
@@ -3247,6 +3233,26 @@ pub fn {impl IndexMut<I> for Vec::<_, missing(@TypeFree(2))>}::index_mut::<u32, 
     bb1: {
         storage_dead(self_3);
         return;
+    }
+
+    bb2: {
+        unwind_continue;
+    }
+}
+
+// Full name: core::panicking::panic_default_msg
+#[track_caller]
+pub fn panic_default_msg() -> !
+{
+    let mut _0: !; // return
+
+    bb0: {
+        storage_live(_0);
+        _0 = panic(const unsize_cast<&'_ str, 14usize>(&raw const anon_const_5)) -> bb1 (unwind: bb2);
+    }
+
+    bb1: {
+        undefined_behavior;
     }
 
     bb2: {
@@ -3326,7 +3332,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -3577,6 +3583,7 @@ pub fn assume(b_1: bool)
 = <intrinsic:assume> with fallback core::intrinsics::assume::{fallback}
 
 // Full name: core::slice::index::{impl SliceIndex<[T]> for usize}::index_mut::<u32>
+#[rustc_no_writable]
 pub fn impl_SliceIndex_slice_for_usize::index_mut::<u32>(self: usize, slice: &'_ mut [u32]) -> &'_ mut u32
 {
     let mut _0: &'_ mut u32; // return
@@ -3591,7 +3598,7 @@ pub fn impl_SliceIndex_slice_for_usize::index_mut::<u32>(self: usize, slice: &'_
         storage_live(_4);
         _3 = noretag copy slice.metadata;
         _4 = copy self < copy _3;
-        assert assert(move _4 == true) (bounds_check) (panic_fn: panic_bounds_check) -> bb1 (unwind: bb2);
+        assert assert(move _4 == true) (bounds_check) -> bb1 (unwind: bb2);
     }
 
     bb1: {
@@ -3604,10 +3611,10 @@ pub fn impl_SliceIndex_slice_for_usize::index_mut::<u32>(self: usize, slice: &'_
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -3648,7 +3655,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::cmp::impls::{impl PartialOrd<i32> for i32}::lt
 pub fn impl_PartialOrd_i32_for_i32::lt(self: &'_ i32, other: &'_ i32) -> bool
@@ -3890,11 +3897,11 @@ pub fn core::intrinsics::assume::{fallback}(b: bool)
     bb0: {
         storage_live(_0);
         storage_live(_2);
-        _0 = ();
         _2 = assume(copy b) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -3921,7 +3928,7 @@ fn panic_handler(_1: &'_ PanicInfo::<'_>) -> !
 
 // Full name: core::intrinsics::add_with_overflow::<i32>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<i32>(x_1: i32, y_2: i32) -> (i32, bool)
+pub fn add_with_overflow::<i32>(_1: i32, _2: i32) -> (i32, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::intrinsics::cold_path
@@ -3950,7 +3957,6 @@ fn core::hint::unreachable_unchecked::precondition_check()
         storage_live(_0);
         storage_live(msg);
         storage_live(_2);
-        _0 = ();
         msg = const unsize_cast<&'_ str, 199usize>(&raw const anon_const_6);
         storage_live(_3);
         storage_live(_4);
@@ -4017,7 +4023,6 @@ fn core::num::{usize}::unchecked_add::precondition_check(lhs: usize, rhs: usize)
         storage_live(msg);
         storage_live(_4);
         storage_live(_6);
-        _0 = ();
         storage_live(_7);
         storage_live(_8);
         _8 = cast<u64>(copy lhs);
@@ -4074,6 +4079,7 @@ fn core::num::{usize}::unchecked_add::precondition_check(lhs: usize, rhs: usize)
     }
 
     bb5: {
+        _0 = const ();
         return;
     }
 
@@ -4106,7 +4112,6 @@ fn core::num::{u32}::unchecked_add::precondition_check(lhs: u32, rhs: u32)
         storage_live(_0);
         storage_live(msg);
         storage_live(_6);
-        _0 = ();
         storage_live(_3);
         storage_live(_4);
         _4 = add_with_overflow::<u32>(copy lhs, copy rhs) -> bb1 (unwind: bb6);
@@ -4159,6 +4164,7 @@ fn core::num::{u32}::unchecked_add::precondition_check(lhs: u32, rhs: u32)
 
     bb5: {
         storage_dead(_4);
+        _0 = const ();
         storage_dead(_3);
         return;
     }
@@ -4176,7 +4182,7 @@ pub fn core::intrinsics::cold_path::{fallback}()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }
@@ -4210,13 +4216,13 @@ pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
 // Full name: core::intrinsics::add_with_overflow::<u64>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<u64>(x_1: u64, y_2: u64) -> (u64, bool)
+pub fn add_with_overflow::<u64>(_1: u64, _2: u64) -> (u64, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_nounwind_fmt::compiletime
@@ -4240,6 +4246,11 @@ fn compiletime(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
         unwind_continue;
     }
 }
+
+// Full name: core::panicking::panic_cannot_unwind
+#[lang_item(PanicCannotUnwind)]
+fn panic_cannot_unwind() -> !
+= <missing>
 
 
 

@@ -37,7 +37,6 @@ fn constant()
     bb0: {
         storage_live(_0);
         storage_live(_5);
-        _0 = ();
         storage_live(_val);
         _val = const CONST;
         storage_live(_ref);
@@ -69,7 +68,6 @@ fn shared_static()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_val);
         storage_live(_2);
         _2 = const &SHARED_STATIC;
@@ -110,7 +108,6 @@ fn mut_static()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_val);
         storage_live(_2);
         _2 = const &raw mut MUT_STATIC;
@@ -155,7 +152,6 @@ fn non_copy_static()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         storage_live(_2);
         _2 = const &FOO;
@@ -182,7 +178,6 @@ fn method(self: &'_ Foo)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

@@ -17,7 +17,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         _1 = f::<u8>() -> bb1 (unwind: bb2);
     }
@@ -43,7 +42,6 @@ fn f::<u8>()
     bb0: {
         storage_live(_0);
         storage_live(_2);
-        _0 = ();
         storage_live(_1);
         _2 = const &anon_const_0;
         _1 = &(*_2);

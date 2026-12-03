@@ -40,7 +40,6 @@ fn bar()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -58,7 +57,6 @@ fn use_generic()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_int_generic);
         _int_generic = new::<i32>(const 42i32) -> bb1 (unwind: bb6);
     }

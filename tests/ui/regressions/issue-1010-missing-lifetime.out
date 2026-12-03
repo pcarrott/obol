@@ -25,7 +25,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_1);
         _1 = test_crate::main::{closure}::{closure} {  };
         storage_dead(_1);
@@ -62,7 +61,6 @@ fn {as_fn}(arg1: &'_ u16)
         storage_live(_0);
         storage_live(args);
         storage_live(state);
-        _0 = ();
         args = (move arg1,);
         state = test_crate::main::{closure#1}::{closure} {  };
         _0 = call_once::<test_crate::main::{closure#1}::{closure}, (&'_ u16,)>(move state, move args) -> bb1 (unwind: bb2);
@@ -85,7 +83,6 @@ fn make_early::<u16>(_1: fn(&'_ u16))
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -102,7 +99,6 @@ pub fn call_once::<test_crate::main::{closure#1}::{closure}, (&'_ u16,)>(_1: tes
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         _3 = &mut _1;
         _0 = test_crate::main::{closure#1}::<i8, extern "rust-call" fn((&'_ u16,)), ()>(move _3, move _2) -> bb1 (unwind: bb2);
     }
@@ -126,7 +122,6 @@ fn test_crate::main::{closure#1}::<i8, extern "rust-call" fn((&'_ u16,)), ()>(_1
     bb0: {
         storage_live(_0);
         storage_live(_3);
-        _0 = ();
         _3 = noretag move spread_args._0;
         _0 = ();
         return;

@@ -23,7 +23,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_b);
         storage_live(_2);
         _2 = const &FooBool;

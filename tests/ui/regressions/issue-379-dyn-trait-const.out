@@ -101,7 +101,7 @@ fn drop_glue::<S>(_1: &'_ mut S)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }

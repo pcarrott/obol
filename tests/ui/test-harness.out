@@ -8,19 +8,20 @@ trait FakeTrait
 
 // Full name: test_crate::size_hint#1
 #[test]
+#[test]
 fn size_hint()
 {
     let mut _0: (); // return
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
 }
 
 // Full name: test_crate::len#1
+#[test]
 #[should_panic]
 #[ignore]
 #[test]
@@ -30,7 +31,6 @@ fn len()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -44,7 +44,6 @@ fn harness()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -52,13 +51,13 @@ fn harness()
 
 // Full name: test_crate::tests::next#1
 #[test]
+#[test]
 fn next()
 {
     let mut _0: (); // return
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }

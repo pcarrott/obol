@@ -57,12 +57,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -126,6 +128,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -142,6 +145,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -439,7 +443,7 @@ pub fn nested_loops_enum(step_out: usize, step_in: usize) -> usize
     }
 
     bb15: {
-        assert assert(move _34._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb16 (unwind: bb21);
+        assert assert(move _34._1 == false) (overflow) -> bb16 (unwind: bb21);
     }
 
     bb16: {
@@ -508,7 +512,7 @@ pub fn nested_loops_enum(step_out: usize, step_in: usize) -> usize
     }
 
     bb28: {
-        assert assert(move _14._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb29 (unwind: bb30);
+        assert assert(move _14._1 == false) (overflow) -> bb29 (unwind: bb30);
     }
 
     bb29: {
@@ -590,7 +594,7 @@ pub fn into_iter::<Range::<usize>>(self: Range::<usize>) -> Range::<usize>
 
 // Full name: core::intrinsics::add_with_overflow::<usize>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<usize>(x_1: usize, y_2: usize) -> (usize, bool)
+pub fn add_with_overflow::<usize>(_1: usize, _2: usize) -> (usize, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_add_overflow
@@ -819,7 +823,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -1058,10 +1062,10 @@ pub fn impl_Step_for_i32::forward_unchecked(start: i32, n: usize) -> i32
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -1102,7 +1106,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::cmp::impls::{impl PartialOrd<usize> for usize}::lt
 pub fn impl_PartialOrd_usize_for_usize::lt(self: &'_ usize, other: &'_ usize) -> bool
@@ -1159,7 +1163,7 @@ pub fn impl_Step_for_usize::forward_unchecked(start: usize, n: usize) -> usize
 
 // Full name: core::intrinsics::add_with_overflow::<i32>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<i32>(x_1: i32, y_2: i32) -> (i32, bool)
+pub fn add_with_overflow::<i32>(_1: i32, _2: i32) -> (i32, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::intrinsics::cold_path
@@ -1193,7 +1197,6 @@ fn core::hint::unreachable_unchecked::precondition_check()
         storage_live(_0);
         storage_live(msg);
         storage_live(_2);
-        _0 = ();
         msg = const unsize_cast<&'_ str, 199usize>(&raw const anon_const_2);
         storage_live(_3);
         storage_live(_4);
@@ -1270,7 +1273,6 @@ fn core::num::{usize}::unchecked_add::precondition_check(lhs: usize, rhs: usize)
         storage_live(msg);
         storage_live(_4);
         storage_live(_6);
-        _0 = ();
         storage_live(_7);
         storage_live(_8);
         _8 = cast<u64>(copy lhs);
@@ -1327,6 +1329,7 @@ fn core::num::{usize}::unchecked_add::precondition_check(lhs: usize, rhs: usize)
     }
 
     bb5: {
+        _0 = const ();
         return;
     }
 
@@ -1343,7 +1346,7 @@ pub fn core::intrinsics::cold_path::{fallback}()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }
@@ -1358,11 +1361,11 @@ pub fn core::intrinsics::assume::{fallback}(b: bool)
     bb0: {
         storage_live(_0);
         storage_live(_2);
-        _0 = ();
         _2 = assume(copy b) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -1400,13 +1403,13 @@ pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
 // Full name: core::intrinsics::add_with_overflow::<u64>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<u64>(x_1: u64, y_2: u64) -> (u64, bool)
+pub fn add_with_overflow::<u64>(_1: u64, _2: u64) -> (u64, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_nounwind_fmt::compiletime
@@ -1430,6 +1433,11 @@ fn compiletime(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
         unwind_continue;
     }
 }
+
+// Full name: core::panicking::panic_cannot_unwind
+#[lang_item(PanicCannotUnwind)]
+fn panic_cannot_unwind() -> !
+= <missing>
 
 
 

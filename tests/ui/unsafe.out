@@ -33,12 +33,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -87,6 +89,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -103,6 +106,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -159,7 +163,6 @@ fn call_unsafe_fn()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(x);
         x = null::<u32>() -> bb1 (unwind: bb4);
     }
@@ -197,7 +200,6 @@ fn deref_raw_ptr()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(x);
         x = null::<u32>() -> bb1 (unwind: bb2);
     }
@@ -226,14 +228,13 @@ fn access_mutable_static()
     bb0: {
         storage_live(_0);
         storage_live(_2);
-        _0 = ();
         storage_live(_1);
         _1 = const &raw mut COUNTER;
         _2 = add_with_overflow::<usize>(copy (*_1), const 1usize) -> bb1 (unwind: bb4);
     }
 
     bb1: {
-        assert assert(move _2._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb2 (unwind: bb3);
+        assert assert(move _2._1 == false) (overflow) -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -261,7 +262,6 @@ fn access_union_field()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(one);
         one = Foo { one: const 42u64 };
         storage_live(_two);
@@ -281,11 +281,11 @@ fn test_crate::assume()
     bb0: {
         storage_live(_0);
         storage_live(_1);
-        _0 = ();
         _1 = core::intrinsics::assume(const true) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -323,7 +323,7 @@ pub fn read::<u32>(self: *const u32) -> u32
 
 // Full name: core::intrinsics::add_with_overflow::<usize>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<usize>(x_1: usize, y_2: usize) -> (usize, bool)
+pub fn add_with_overflow::<usize>(_1: usize, _2: usize) -> (usize, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_add_overflow
@@ -447,7 +447,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -514,11 +514,11 @@ pub fn {fallback}(b: bool)
     bb0: {
         storage_live(_0);
         storage_live(_2);
-        _0 = ();
         _2 = core::intrinsics::assume(copy b) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -527,10 +527,10 @@ pub fn {fallback}(b: bool)
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -571,7 +571,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]

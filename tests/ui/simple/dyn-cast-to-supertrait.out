@@ -72,7 +72,6 @@ fn hunt(self: &'_ HouseCat)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -86,7 +85,6 @@ fn pet(self: &'_ HouseCat)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -100,7 +98,6 @@ fn meow(self: &'_ HouseCat)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         _0 = const ();
         return;
     }
@@ -121,7 +118,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(cat);
         cat = HouseCat {  };
         storage_live(dyn_cat);
@@ -160,7 +156,7 @@ fn drop_glue::<HouseCat>(_1: &'_ mut HouseCat)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }

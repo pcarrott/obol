@@ -90,7 +90,7 @@ impl<'tcx> ItemTransCtx<'tcx, '_> {
             let output = self.translate_ty(span, def.ty())?;
             return Ok(FunSig {
                 is_unsafe: false,
-                abi: Abi::rust(),
+                abi: from_rustc::ExternAbi::rust(),
                 is_variadic: false,
                 inputs: vec![],
                 output,
@@ -115,7 +115,7 @@ impl<'tcx> ItemTransCtx<'tcx, '_> {
                 output,
                 is_variadic: sig.c_variadic,
                 is_unsafe: false,
-                abi: Abi::rust(),
+                abi: from_rustc::ExternAbi::rust(),
             });
         }
 
@@ -131,7 +131,7 @@ impl<'tcx> ItemTransCtx<'tcx, '_> {
                     let output = self.translate_ty(span, stt.ty())?;
                     return Ok(FunSig {
                         is_unsafe: false,
-                        abi: Abi::rust(),
+                        abi: from_rustc::ExternAbi::rust(),
                         is_variadic: false,
                         inputs: vec![],
                         output,
@@ -170,7 +170,7 @@ impl<'tcx> ItemTransCtx<'tcx, '_> {
             is_variadic: instance_abi.c_variadic,
             // TODO: not sure how to get those
             is_unsafe: false,
-            abi: Abi::rust(),
+            abi: from_rustc::ExternAbi::rust(),
         })
     }
 
@@ -212,8 +212,10 @@ impl<'tcx> ItemTransCtx<'tcx, '_> {
             let def_id = instance.def_id();
             if tcx.is_mir_available(def_id) && !tcx.is_static(def_id) {
                 Some(tcx.optimized_mir(def_id).clone())
-            } else if (tcx.is_static(def_id) && !tcx.is_trivial_const(def_id))
-                || tcx.is_const_fn(def_id)
+            } else if ((tcx.is_static(def_id) && !tcx.is_trivial_const(def_id))
+                || tcx.is_const_fn(def_id))
+                // These intrinsics have no MIR at all.
+                && !tcx.is_intrinsic_that_must_be_overridden(def_id)
             {
                 Some(tcx.mir_for_ctfe(def_id).clone())
             } else {

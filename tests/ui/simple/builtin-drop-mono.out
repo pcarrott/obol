@@ -13,7 +13,7 @@ pub struct String {
 #[fundamental]
 #[lang_item(OwnedBox)]
 pub struct Box::<[String], Global> {
-  _0: Unique::<[String]>,
+  _0: BoxRaw::<[String]>,
   _1: Global,
 }
 
@@ -22,13 +22,14 @@ struct (_, _)::<String, String> {
   _1: String,
 }
 
-// Full name: core::ptr::unique::Unique::<[String]>
-pub struct Unique::<[String]> {
+// Full name: alloc::boxed::BoxRaw::<[String]>
+struct BoxRaw::<[String]> {
   pointer: NonNull::<[String]>,
   _marker: PhantomData::<[String]>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<[String]>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<[String]> {
   pointer: *const [String] is !null,
@@ -51,6 +52,7 @@ pub struct Alignment {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
@@ -79,6 +81,7 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -97,15 +100,9 @@ struct (_, _)::<Arguments::<'_>, bool> {
 
 // Full name: alloc::raw_vec::RawVecInner::<Global>
 struct RawVecInner::<Global> {
-  ptr: Unique::<u8>,
+  ptr: NonNull::<u8>,
   cap: UsizeNoHighBit,
   alloc: Global,
-}
-
-// Full name: core::ptr::unique::Unique::<u8>
-pub struct Unique::<u8> {
-  pointer: NonNull::<u8>,
-  _marker: PhantomData::<u8>,
 }
 
 // Full name: core::panic::panic_info::PanicInfo::<'_>
@@ -161,10 +158,6 @@ pub struct PanicInfo::<'_> {
 pub struct UsizeNoHighBit {
   _0: usize is 0usize..=9223372036854775807usize,
 }
-
-// Full name: core::marker::PhantomData::<u8>
-#[lang_item(PhantomData)]
-pub struct PhantomData::<u8> {}
 
 struct (_, _)::<u64, bool> {
   _0: u64,
@@ -245,7 +238,12 @@ enum AlignmentEnum {
   _Align1Shl63,
 }
 
+// Full name: core::marker::PhantomData::<u8>
+#[lang_item(PhantomData)]
+pub struct PhantomData::<u8> {}
+
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -262,6 +260,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -356,7 +355,6 @@ fn drop_array(_1: [String; 4usize])
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _0 = const ();
         _2 = &raw mut _1;
         _3 = drop_glue::<[String; 4usize]>(move _2) -> bb1 (unwind: bb2);
@@ -383,7 +381,6 @@ fn drop_slice(_1: Box::<[String], Global>)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _0 = const ();
         _2 = &raw mut _1;
         _3 = drop_glue::<Box::<[String], Global>>(move _2) -> bb1 (unwind: bb2);
@@ -410,7 +407,6 @@ fn drop_tuple(_1: (String, String))
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _0 = const ();
         _2 = &raw mut _1;
         _3 = drop_glue::<(String, String)>(move _2) -> bb1 (unwind: bb2);
@@ -436,12 +432,12 @@ fn drop_glue::<[String; 4usize]>(_1: &'_ mut [String; 4usize])
     bb0: {
         storage_live(_0);
         storage_live(_2);
-        _0 = ();
         _2 = unsize_cast<&'_ mut [String], 4usize>(move _1);
         _0 = drop_glue::<[String]>(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -473,7 +469,6 @@ fn drop_glue::<Box::<[String], Global>>(_1: &'_ mut Box::<[String], Global>)
         storage_live(_6);
         storage_live(_7);
         storage_live(_8);
-        _0 = ();
         _6 = transmute<*const [String]>(copy (*_1)._0.pointer);
         _7 = &raw mut (*_6) with_metadata(read _6.metadata);
         _8 = drop_glue::<[String]>(move _7) -> bb1 (unwind: bb4);
@@ -485,6 +480,7 @@ fn drop_glue::<Box::<[String], Global>>(_1: &'_ mut Box::<[String], Global>)
     }
 
     bb2: {
+        _0 = const ();
         return;
     }
 
@@ -502,7 +498,7 @@ fn drop_glue::<Box::<[String], Global>>(_1: &'_ mut Box::<[String], Global>)
     }
 
     bb6: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 }
 
@@ -527,7 +523,6 @@ fn drop_glue::<(String, String)>(_1: &'_ mut (String, String))
         storage_live(_5);
         storage_live(_6);
         storage_live(_7);
-        _0 = ();
         _2 = &raw mut (*_1)._0;
         _3 = drop_glue::<String>(move _2) -> bb1 (unwind: bb4);
     }
@@ -538,6 +533,7 @@ fn drop_glue::<(String, String)>(_1: &'_ mut (String, String))
     }
 
     bb2: {
+        _0 = const ();
         return;
     }
 
@@ -555,7 +551,7 @@ fn drop_glue::<(String, String)>(_1: &'_ mut (String, String))
     }
 
     bb6: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 }
 
@@ -588,7 +584,6 @@ fn drop_glue::<[String]>(_1: &'_ mut [String])
         storage_live(_9);
         storage_live(_10);
         storage_live(_11);
-        _0 = ();
         _2 = noretag copy _1.metadata;
         _3 = const 0usize;
         goto bb1;
@@ -600,6 +595,7 @@ fn drop_glue::<[String]>(_1: &'_ mut [String])
     }
 
     bb2: {
+        _0 = const ();
         return;
     }
 
@@ -627,7 +623,7 @@ fn drop_glue::<[String]>(_1: &'_ mut [String])
     }
 
     bb7: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 }
 
@@ -646,7 +642,7 @@ pub fn {impl Drop for Box::<_, _>}::drop::<[String], Global>(self: &'_ mut Box::
     let align: usize; // local
     let _10: (); // anonymous local
     let _11: (); // anonymous local
-    let mut unique: NonNull::<u8>; // local
+    let mut value: NonNull::<u8>; // local
     let mut _13: *mut u8; // anonymous local
     let ptr_14: NonNull::<[String]>; // local
     let ptr_15: PhantomData::<[String]>; // local
@@ -660,8 +656,7 @@ pub fn {impl Drop for Box::<_, _>}::drop::<[String], Global>(self: &'_ mut Box::
         storage_live(size);
         storage_live(_10);
         storage_live(_11);
-        storage_live(unique);
-        _0 = ();
+        storage_live(value);
         storage_live(ptr_14);
         storage_live(ptr_15);
         ptr_14 = copy (*self)._0.pointer;
@@ -671,12 +666,12 @@ pub fn {impl Drop for Box::<_, _>}::drop::<[String], Global>(self: &'_ mut Box::
         _4 = transmute<*mut [String]>(copy ptr_14);
         val = transmute<*const [String]>(copy ptr_14);
         storage_live(alignment);
-        size = size_of_val::<[String]>(copy val) -> bb1 (unwind: bb14);
+        size = size_of_val::<[String]>(copy val) -> bb1 (unwind: bb15);
     }
 
     bb1: {
         storage_live(align);
-        align = align_of_val::<[String]>(move val) -> bb2 (unwind: bb13);
+        align = align_of_val::<[String]>(move val) -> bb2 (unwind: bb14);
     }
 
     bb2: {
@@ -713,43 +708,54 @@ pub fn {impl Drop for Box::<_, _>}::drop::<[String], Global>(self: &'_ mut Box::
         layout = Layout { size: copy size, align: copy alignment };
         storage_dead(alignment);
         storage_dead(val);
-        switch copy size -> 0usize: bb11, otherwise: bb9;
+        switch copy size -> 0usize: bb9, otherwise: bb10;
     }
 
     bb9: {
+        _0 = const ();
+        goto bb12;
+    }
+
+    bb10: {
         storage_live(_6);
         _6 = &(*self)._1;
         storage_live(_13);
         _13 = cast<*mut u8>(copy _4);
-        unique = transmute<NonNull::<u8>>(copy _13);
+        value = transmute<NonNull::<u8>>(copy _13);
         storage_dead(_13);
-        _5 = impl_Allocator_for_Global::deallocate(move _6, move unique, move layout) -> bb10 (unwind: bb12);
-    }
-
-    bb10: {
-        storage_dead(_6);
-        goto bb11;
+        _5 = impl_Allocator_for_Global::deallocate(move _6, move value, move layout) -> bb11 (unwind: bb13);
     }
 
     bb11: {
+        storage_dead(_6);
+        _0 = const ();
+        goto bb12;
+    }
+
+    bb12: {
         storage_dead(layout);
         storage_dead(ptr_14);
         storage_dead(ptr_15);
         return;
     }
 
-    bb12: {
-        unwind_continue;
-    }
-
     bb13: {
-        undefined_behavior;
+        unwind_continue;
     }
 
     bb14: {
         undefined_behavior;
     }
+
+    bb15: {
+        undefined_behavior;
+    }
 }
+
+// Full name: core::panicking::panic_in_cleanup
+#[lang_item(PanicInCleanup)]
+fn panic_in_cleanup() -> !
+= <missing>
 
 // Full name: core::ptr::drop_glue::<String>
 #[lang_item(DropGlue)]
@@ -764,12 +770,12 @@ fn drop_glue::<String>(_1: &'_ mut String)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &raw mut (*_1).vec;
         _3 = drop_glue::<Vec::<u8, Global>>(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -780,12 +786,12 @@ fn drop_glue::<String>(_1: &'_ mut String)
 
 // Full name: core::intrinsics::size_of_val::<[String]>
 #[rustc_intrinsic]
-pub fn size_of_val::<[String]>(ptr_1: *const [String]) -> usize
+pub fn size_of_val::<[String]>(_1: *const [String]) -> usize
 = <intrinsic:size_of_val>
 
 // Full name: core::intrinsics::align_of_val::<[String]>
 #[rustc_intrinsic]
-pub fn align_of_val::<[String]>(ptr_1: *const [String]) -> usize
+pub fn align_of_val::<[String]>(_1: *const [String]) -> usize
 = <intrinsic:align_of_val>
 
 #[track_caller]
@@ -811,7 +817,6 @@ fn core::mem::alignment::{Alignment}::new_unchecked::precondition_check(align: u
         storage_live(_0);
         storage_live(msg);
         storage_live(_4);
-        _0 = ();
         storage_live(_2);
         storage_live(_6);
         _6 = ctpop::<usize>(move align) -> bb1 (unwind: bb6);
@@ -824,6 +829,7 @@ fn core::mem::alignment::{Alignment}::new_unchecked::precondition_check(align: u
     }
 
     bb2: {
+        _0 = const ();
         storage_dead(_2);
         return;
     }
@@ -897,7 +903,6 @@ fn core::alloc::layout::{Layout}::from_size_alignment_unchecked::precondition_ch
         storage_live(_0);
         storage_live(msg);
         storage_live(_5);
-        _0 = ();
         storage_live(_3);
         storage_live(_7);
         storage_live(_8);
@@ -910,6 +915,7 @@ fn core::alloc::layout::{Layout}::from_size_alignment_unchecked::precondition_ch
     }
 
     bb1: {
+        _0 = const ();
         storage_dead(_3);
         return;
     }
@@ -966,29 +972,33 @@ pub fn impl_Allocator_for_Global::deallocate(self: &'_ Global, ptr: NonNull::<u8
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_4);
         _4 = copy layout.size;
-        switch copy _4 -> 0usize: bb3, otherwise: bb1;
+        switch copy _4 -> 0usize: bb1, otherwise: bb2;
     }
 
     bb1: {
-        storage_live(_5);
-        _5 = copy layout.align;
-        _0 = __rust_dealloc(move ptr, move _4, move _5) -> bb2 (unwind: bb4);
+        _0 = const ();
+        goto bb4;
     }
 
     bb2: {
-        storage_dead(_5);
-        goto bb3;
+        storage_live(_5);
+        _5 = copy layout.align;
+        _0 = __rust_dealloc(move ptr, move _4, move _5) -> bb3 (unwind: bb5);
     }
 
     bb3: {
+        storage_dead(_5);
+        goto bb4;
+    }
+
+    bb4: {
         storage_dead(_4);
         return;
     }
 
-    bb4: {
+    bb5: {
         undefined_behavior;
     }
 }
@@ -1014,7 +1024,6 @@ fn drop_glue::<Vec::<u8, Global>>(_1: &'_ mut Vec::<u8, Global>)
         storage_live(_5);
         storage_live(_6);
         storage_live(_7);
-        _0 = ();
         _2 = &mut (*_1);
         _3 = {impl Drop for Vec::<_, _>}::drop::<u8, Global>(move _2) -> bb1 (unwind: bb4);
     }
@@ -1025,6 +1034,7 @@ fn drop_glue::<Vec::<u8, Global>>(_1: &'_ mut Vec::<u8, Global>)
     }
 
     bb2: {
+        _0 = const ();
         return;
     }
 
@@ -1042,13 +1052,13 @@ fn drop_glue::<Vec::<u8, Global>>(_1: &'_ mut Vec::<u8, Global>)
     }
 
     bb6: {
-        unwind_terminate;
+        unwind_terminate(in_cleanup);
     }
 }
 
 // Full name: core::intrinsics::ctpop::<usize>
 #[rustc_intrinsic]
-pub fn ctpop::<usize>(x_1: usize) -> u32
+pub fn ctpop::<usize>(_1: usize) -> u32
 = <intrinsic:ctpop>
 
 // Full name: core::panicking::panic_nounwind_fmt
@@ -1080,13 +1090,14 @@ pub fn panic_nounwind_fmt(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 
     bb2: {
-        unwind_terminate;
+        unwind_terminate(abi);
     }
 }
 
 // Full name: alloc::alloc::__rust_dealloc
+#[rustc_deallocator]
 extern fn __rust_dealloc(_1: NonNull::<u8>, _2: usize, _3: Alignment)
-= <extern:_RNvCs<hash>_7___rustc14___rust_dealloc>
+= <extern:_RNvCs<hash>_7___rustc14___rust_dealloc> linked(alloc) to __rdl_dealloc
 
 // Full name: alloc::vec::{impl Drop for Vec::<_, _>}::drop::<u8, Global>
 pub fn {impl Drop for Vec::<_, _>}::drop::<u8, Global>(self_1: &'_ mut Vec::<u8, Global>)
@@ -1101,11 +1112,10 @@ pub fn {impl Drop for Vec::<_, _>}::drop::<u8, Global>(self_1: &'_ mut Vec::<u8,
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(self_2);
         storage_live(self_3);
         storage_live(_5);
-        _5 = copy (*self_1).buf.inner.ptr.pointer;
+        _5 = copy (*self_1).buf.inner.ptr;
         self_3 = transmute<*mut u8>(copy _5);
         storage_dead(_5);
         storage_live(len);
@@ -1142,12 +1152,12 @@ fn drop_glue::<RawVec::<u8, Global>>(_1: &'_ mut RawVec::<u8, Global>)
         storage_live(_0);
         storage_live(_2);
         storage_live(_3);
-        _0 = ();
         _2 = &mut (*_1);
         _3 = {impl Drop for RawVec::<_, _>}::drop::<u8, Global>(move _2) -> bb1 (unwind: bb2);
     }
 
     bb1: {
+        _0 = const ();
         return;
     }
 
@@ -1178,6 +1188,15 @@ fn compiletime(fmt: Arguments::<'_>, force_no_backtrace: bool) -> !
     }
 }
 
+// Full name: core::panicking::panic_cannot_unwind
+#[lang_item(PanicCannotUnwind)]
+fn panic_cannot_unwind() -> !
+= <missing>
+
+// Full name: std::alloc::__default_lib_allocator::__rdl_dealloc
+pub fn __rdl_dealloc(_1: *mut u8, _2: usize, _3: usize)
+= <missing>
+
 // Full name: core::ptr::drop_glue::<[u8]>
 #[lang_item(DropGlue)]
 fn drop_glue::<[u8]>(_1: &'_ mut [u8])
@@ -1187,7 +1206,7 @@ fn drop_glue::<[u8]>(_1: &'_ mut [u8])
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }
@@ -1201,7 +1220,6 @@ pub fn {impl Drop for RawVec::<_, _>}::drop::<u8, Global>(self: &'_ mut RawVec::
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(_2);
         _2 = &two-phase-mut (*self).inner;
         _0 = alloc::raw_vec::{RawVecInner::<_>}::deallocate::<Global>(move _2, const LAYOUT::<u8>) -> bb1 (unwind: bb2);
@@ -1244,7 +1262,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -1317,7 +1335,6 @@ fn alloc::raw_vec::{RawVecInner::<_>}::deallocate::<Global>(self: &'_ mut RawVec
         storage_live(_0);
         storage_live(_5);
         storage_live(_8);
-        _0 = ();
         storage_live(_3);
         storage_live(_4);
         _4 = &(*self);
@@ -1342,6 +1359,7 @@ fn alloc::raw_vec::{RawVecInner::<_>}::deallocate::<Global>(self: &'_ mut RawVec
 
     bb3: {
         storage_dead(_9);
+        _0 = const ();
         storage_dead(layout);
         storage_dead(ptr);
         storage_dead(_3);
@@ -1354,6 +1372,7 @@ fn alloc::raw_vec::{RawVecInner::<_>}::deallocate::<Global>(self: &'_ mut RawVec
 
     bb5: {
         storage_dead(_3);
+        _0 = const ();
         goto bb6;
     }
 
@@ -1370,10 +1389,10 @@ fn alloc::raw_vec::{RawVecInner::<_>}::deallocate::<Global>(self: &'_ mut RawVec
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -1414,7 +1433,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: alloc::raw_vec::{RawVecInner::<_>}::current_memory::<Global>
 fn current_memory::<Global>(self_1: &'_ RawVecInner::<Global>, elem_layout: Layout) -> Option::<(NonNull::<u8>, Layout)>
@@ -1431,21 +1450,19 @@ fn current_memory::<Global>(self_1: &'_ RawVecInner::<Global>, elem_layout: Layo
     let layout: Layout; // local
     let mut align: usize; // local
     let mut _11: (NonNull::<u8>, Layout); // anonymous local
-    let _12: (); // anonymous local
-    let mut _13: Alignment; // anonymous local
-    let _14: (); // anonymous local
-    let mut self_15: NonNull::<u8>; // local
-    let mut self_16: PhantomData::<u8>; // local
+    let mut _12: NonNull::<u8>; // anonymous local
+    let _13: (); // anonymous local
+    let mut _14: Alignment; // anonymous local
+    let _15: (); // anonymous local
+    let mut _16: bool; // anonymous local
     let mut _17: bool; // anonymous local
-    let mut _18: bool; // anonymous local
 
     bb0: {
         storage_live(_0);
         storage_live(self_3);
-        storage_live(_12);
         storage_live(_13);
         storage_live(_14);
-        storage_live(self_15);
+        storage_live(_15);
         self_3 = copy elem_layout.size;
         switch copy self_3 -> 0usize: bb3, otherwise: bb1;
     }
@@ -1477,13 +1494,13 @@ fn current_memory::<Global>(self_1: &'_ RawVecInner::<Global>, elem_layout: Layo
         self_8 = copy (*self_1).cap;
         rhs = transmute<usize>(copy self_8);
         storage_dead(self_8);
-        storage_live(_17);
-        _17 = ub_checks;
-        if move _17 -> bb5 else -> bb7;
+        storage_live(_16);
+        _16 = ub_checks;
+        if move _16 -> bb5 else -> bb7;
     }
 
     bb5: {
-        _12 = core::num::{usize}::unchecked_mul::precondition_check(copy self_3, copy rhs) -> bb7 (unwind: bb6);
+        _13 = core::num::{usize}::unchecked_mul::precondition_check(copy self_3, copy rhs) -> bb7 (unwind: bb6);
     }
 
     bb6: {
@@ -1495,15 +1512,15 @@ fn current_memory::<Global>(self_1: &'_ RawVecInner::<Global>, elem_layout: Layo
         storage_dead(rhs);
         storage_live(layout);
         storage_live(align);
-        _13 = copy elem_layout.align;
-        align = transmute<usize>(copy _13);
-        storage_live(_18);
-        _18 = ub_checks;
-        if move _18 -> bb8 else -> bb10;
+        _14 = copy elem_layout.align;
+        align = transmute<usize>(copy _14);
+        storage_live(_17);
+        _17 = ub_checks;
+        if move _17 -> bb8 else -> bb10;
     }
 
     bb8: {
-        _14 = core::alloc::layout::{Layout}::from_size_align_unchecked::precondition_check(copy alloc_size, move align) -> bb10 (unwind: bb9);
+        _15 = core::alloc::layout::{Layout}::from_size_align_unchecked::precondition_check(copy alloc_size, move align) -> bb10 (unwind: bb9);
     }
 
     bb9: {
@@ -1511,14 +1528,13 @@ fn current_memory::<Global>(self_1: &'_ RawVecInner::<Global>, elem_layout: Layo
     }
 
     bb10: {
-        layout = Layout { size: copy alloc_size, align: copy _13 };
+        layout = Layout { size: copy alloc_size, align: copy _14 };
         storage_dead(align);
         storage_live(_11);
-        storage_live(self_16);
-        self_15 = copy (*self_1).ptr.pointer;
-        self_16 = copy (*self_1).ptr._marker;
-        storage_dead(self_16);
-        _11 = (copy self_15, copy layout);
+        storage_live(_12);
+        _12 = copy (*self_1).ptr;
+        _11 = (move _12, copy layout);
+        storage_dead(_12);
         _0 = Option::<(NonNull::<u8>, Layout)>::Some { _0: move _11 };
         storage_dead(_11);
         storage_dead(layout);
@@ -1568,7 +1584,6 @@ fn core::num::{usize}::unchecked_mul::precondition_check(lhs: usize, rhs: usize)
         storage_live(msg);
         storage_live(_4);
         storage_live(_6);
-        _0 = ();
         storage_live(_7);
         storage_live(_8);
         _8 = cast<u64>(copy lhs);
@@ -1625,6 +1640,7 @@ fn core::num::{usize}::unchecked_mul::precondition_check(lhs: usize, rhs: usize)
     }
 
     bb5: {
+        _0 = const ();
         return;
     }
 
@@ -1665,7 +1681,6 @@ fn core::alloc::layout::{Layout}::from_size_align_unchecked::precondition_check(
         storage_live(_5);
         storage_live(alignment);
         storage_live(_10);
-        _0 = ();
         storage_live(_3);
         storage_live(_7);
         storage_live(_9);
@@ -1706,6 +1721,7 @@ fn core::alloc::layout::{Layout}::from_size_align_unchecked::precondition_check(
     }
 
     bb6: {
+        _0 = const ();
         storage_dead(_3);
         return;
     }
@@ -1761,7 +1777,7 @@ fn core::alloc::layout::{Layout}::from_size_align_unchecked::precondition_check(
 
 // Full name: core::intrinsics::mul_with_overflow::<u64>
 #[rustc_intrinsic]
-pub fn mul_with_overflow::<u64>(x_1: u64, y_2: u64) -> (u64, bool)
+pub fn mul_with_overflow::<u64>(_1: u64, _2: u64) -> (u64, bool)
 = <intrinsic:mul_with_overflow>
 
 

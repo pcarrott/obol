@@ -16,7 +16,6 @@ fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(a);
         a = [const 1u32; 2usize];
         storage_live(_2);

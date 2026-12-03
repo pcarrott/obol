@@ -37,12 +37,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -91,6 +93,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -107,6 +110,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -185,7 +189,7 @@ pub fn mul2_add1(x: u32) -> u32
     }
 
     bb1: {
-        assert assert(move _5._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb2 (unwind: bb7);
+        assert assert(move _5._1 == false) (overflow) -> bb2 (unwind: bb7);
     }
 
     bb2: {
@@ -196,7 +200,7 @@ pub fn mul2_add1(x: u32) -> u32
     }
 
     bb3: {
-        assert assert(move _6._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb4 (unwind: bb5);
+        assert assert(move _6._1 == false) (overflow) -> bb4 (unwind: bb5);
     }
 
     bb4: {
@@ -250,7 +254,7 @@ pub fn use_mul2_add1(x: u32, y: u32) -> u32
     }
 
     bb2: {
-        assert assert(move _6._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb3 (unwind: bb4);
+        assert assert(move _6._1 == false) (overflow) -> bb3 (unwind: bb4);
     }
 
     bb3: {
@@ -282,12 +286,11 @@ pub fn test_crate::incr(x: &'_ mut u32)
     bb0: {
         storage_live(_0);
         storage_live(_2);
-        _0 = ();
         _2 = add_with_overflow::<u32>(copy (*x), const 1u32) -> bb1 (unwind: bb4);
     }
 
     bb1: {
-        assert assert(move _2._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb2 (unwind: bb3);
+        assert assert(move _2._1 == false) (overflow) -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -322,7 +325,6 @@ pub fn use_incr()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(x);
         x = const 0u32;
         storage_live(_2);
@@ -419,7 +421,7 @@ pub fn i32_id(i: i32) -> i32
     }
 
     bb3: {
-        assert assert(move _7._1 == false) (overflow) (panic_fn: panic_const_sub_overflow) -> bb4 (unwind: bb12);
+        assert assert(move _7._1 == false) (overflow) -> bb4 (unwind: bb12);
     }
 
     bb4: {
@@ -434,7 +436,7 @@ pub fn i32_id(i: i32) -> i32
     }
 
     bb6: {
-        assert assert(move _8._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb7 (unwind: bb9);
+        assert assert(move _8._1 == false) (overflow) -> bb7 (unwind: bb9);
     }
 
     bb7: {
@@ -486,7 +488,7 @@ pub fn impl_Counter_for_usize::incr(self: &'_ mut usize) -> usize
     }
 
     bb1: {
-        assert assert(move _3._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb2 (unwind: bb3);
+        assert assert(move _3._1 == false) (overflow) -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -507,7 +509,7 @@ pub fn impl_Counter_for_usize::incr(self: &'_ mut usize) -> usize
 
 // Full name: core::intrinsics::add_with_overflow::<u32>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<u32>(x_1: u32, y_2: u32) -> (u32, bool)
+pub fn add_with_overflow::<u32>(_1: u32, _2: u32) -> (u32, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_add_overflow
@@ -545,7 +547,7 @@ pub fn panic_const_add_overflow() -> !
 
 // Full name: core::intrinsics::sub_with_overflow::<i32>
 #[rustc_intrinsic]
-pub fn sub_with_overflow::<i32>(x_1: i32, y_2: i32) -> (i32, bool)
+pub fn sub_with_overflow::<i32>(_1: i32, _2: i32) -> (i32, bool)
 = <intrinsic:sub_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_sub_overflow
@@ -583,12 +585,12 @@ pub fn panic_const_sub_overflow() -> !
 
 // Full name: core::intrinsics::add_with_overflow::<i32>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<i32>(x_1: i32, y_2: i32) -> (i32, bool)
+pub fn add_with_overflow::<i32>(_1: i32, _2: i32) -> (i32, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::intrinsics::add_with_overflow::<usize>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<usize>(x_1: usize, y_2: usize) -> (usize, bool)
+pub fn add_with_overflow::<usize>(_1: usize, _2: usize) -> (usize, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::fmt::{Arguments::<'_>}::from_str::<'_>
@@ -663,7 +665,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -719,10 +721,10 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -763,7 +765,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]

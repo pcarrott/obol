@@ -67,12 +67,14 @@ pub struct Arguments::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -121,6 +123,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -137,6 +140,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -173,9 +177,7 @@ pub struct Error {}
 // Full name: anon_const_0
 const anon_const_0: i32 = 42i32
 
-// Full name: anon_const_1
-const anon_const_1: i32 = 42i32
-
+#[lang_item(Debug)]
 #[diagnostic_item("Debug")]
 vtable {vtable}::core::fmt::Debug::<&'_ i32>: [*const (); 4usize] = [cast<*const ()>(fnptr(drop_glue::<&'_ i32>)), no-provenance 8, no-provenance 8, cast<*const ()>(fnptr({impl core::fmt::Debug for &'_ T}::fmt::<'_, i32>))]
 
@@ -188,6 +190,7 @@ vtable unknown_trait::<&'_ i32>: [*const (); 3usize] = [cast<*const ()>(fnptr(dr
 // Full name: FakeTrait
 trait FakeTrait
 
+#[lang_item(Debug)]
 #[diagnostic_item("Debug")]
 trait core::fmt::Debug
 
@@ -215,7 +218,7 @@ impl<'a, _, T> LendingIterator for Option::<&'_ missing(@TypeFree(1))> {
 
 // Full name: {impl core::fmt::Debug for &'_ i32}
 impl core::fmt::Debug for &'_ i32 {
-    proof ImpliedClause0: (&'_ i32: FakeTrait) = {impl FakeTrait for &'_ i32}
+    proof ImpliedClause0: (&'_ i32: FakeTrait) = impl_FakeTrait_for_ref
     vtable: {vtable}::core::fmt::Debug::<&'_ i32>
 }
 
@@ -245,7 +248,7 @@ impl "impl_Display_for_i32" Display for i32 {
 }
 
 // Full name: {impl FakeTrait for &'_ i32}
-impl FakeTrait for &'_ i32 {
+impl "impl_FakeTrait_for_ref" FakeTrait for &'_ i32 {
     vtable: unknown_trait::<&'_ i32>
 }
 
@@ -285,7 +288,6 @@ pub fn main()
         storage_live(_0);
         storage_live(_26);
         storage_live(_27);
-        _0 = ();
         storage_live(x);
         x = const 42i32;
         storage_live(iter);
@@ -316,7 +318,7 @@ pub fn main()
         storage_live(_11);
         _11 = &sum;
         storage_live(_12);
-        _26 = const &anon_const_1;
+        _26 = const &anon_const_0;
         _12 = &(*_26);
         _10 = (move _11, move _12);
         storage_dead(_12);
@@ -403,7 +405,6 @@ pub fn for_each::<Option::<&'_ i32>, test_crate::main::{closure}::{closure}>(ite
         storage_live(_0);
         storage_live(_3);
         storage_live(_6);
-        _0 = ();
         goto bb1;
     }
 
@@ -556,7 +557,6 @@ fn test_crate::main::{closure}::<i16, extern "rust-call" fn((&'_ i32,)), (&'_ mu
         storage_live(_6);
         storage_live(_7);
         storage_live(_8);
-        _0 = ();
         item = noretag move spread_args._0;
         storage_live(_4);
         _4 = copy (*item);
@@ -566,7 +566,7 @@ fn test_crate::main::{closure}::<i16, extern "rust-call" fn((&'_ i32,)), (&'_ mu
 
     bb1: {
         _7 = noretag copy (*_1).upvar_0;
-        assert assert(move _5._1 == false) (overflow) (panic_fn: panic_const_add_overflow) -> bb2 (unwind: bb3);
+        assert assert(move _5._1 == false) (overflow) -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -593,7 +593,7 @@ fn assert_failed_inner(_1: AssertKind, _2: &'_ (dyn core::fmt::Debug), _3: &'_ (
 
 // Full name: core::intrinsics::add_with_overflow::<i32>
 #[rustc_intrinsic]
-pub fn add_with_overflow::<i32>(x_1: i32, y_2: i32) -> (i32, bool)
+pub fn add_with_overflow::<i32>(_1: i32, _2: i32) -> (i32, bool)
 = <intrinsic:add_with_overflow>
 
 // Full name: core::panicking::panic_const::panic_const_add_overflow
@@ -701,7 +701,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -757,10 +757,10 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
     }
 }
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -801,7 +801,7 @@ fn new::<'_>(message: &'_ Arguments::<'_>, location: &'_ Location::<'_>, can_unw
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]
@@ -822,7 +822,7 @@ fn drop_glue::<&'_ i32>(_1: &'_ mut &'_ i32)
 
     bb0: {
         storage_live(_0);
-        _0 = ();
+        _0 = const ();
         return;
     }
 }

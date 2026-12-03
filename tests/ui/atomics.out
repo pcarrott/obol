@@ -45,12 +45,14 @@ struct str {
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
   pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
   pointer: *const Argument::<'_> is !null,
@@ -118,6 +120,7 @@ pub struct Argument::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
   pointer: *const str is !null,
@@ -134,6 +137,7 @@ enum ArgumentType::<'_> {
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
+#[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
   pointer: *const () is !null,
@@ -213,7 +217,6 @@ pub fn main()
 
     bb0: {
         storage_live(_0);
-        _0 = ();
         storage_live(a);
         a = core::sync::atomic::{Atomic::<usize>}::new(const 0usize) -> bb1 (unwind: bb10);
     }
@@ -322,7 +325,6 @@ pub fn store(self: &'_ Atomic::<usize>, val: usize, order: Ordering)
     bb0: {
         storage_live(_0);
         storage_live(_4);
-        _0 = ();
         storage_live(_5);
         storage_live(_6);
         _6 = &raw const (*self).v;
@@ -333,6 +335,7 @@ pub fn store(self: &'_ Atomic::<usize>, val: usize, order: Ordering)
 
     bb1: {
         storage_dead(_5);
+        _0 = const ();
         return;
     }
 
@@ -510,7 +513,6 @@ fn core::sync::atomic::atomic_store::<usize, false>(dst: *mut usize, val: usize,
         storage_live(_4);
         storage_live(_5);
         storage_live(_7);
-        _0 = ();
         _4 = @discriminant(order);
         switch move _4 -> 0isize: bb1, 1isize: bb3, 2isize: bb5, 3isize: bb8, 4isize: bb11, otherwise: bb14;
     }
@@ -785,27 +787,27 @@ fn core::sync::atomic::atomic_load::<usize, false>(dst: *const usize, order: Ord
 
 // Full name: core::intrinsics::atomic_xadd::<usize, usize, AtomicOrdering::Relaxed {  }>
 #[rustc_intrinsic]
-pub fn atomic_xadd::<usize, usize, AtomicOrdering::Relaxed {  }>(dst_1: *mut usize, src_2: usize) -> usize
+pub fn atomic_xadd::<usize, usize, AtomicOrdering::Relaxed {  }>(_1: *mut usize, _2: usize) -> usize
 = <intrinsic:atomic_xadd>
 
 // Full name: core::intrinsics::atomic_xadd::<usize, usize, AtomicOrdering::Release {  }>
 #[rustc_intrinsic]
-pub fn atomic_xadd::<usize, usize, AtomicOrdering::Release {  }>(dst_1: *mut usize, src_2: usize) -> usize
+pub fn atomic_xadd::<usize, usize, AtomicOrdering::Release {  }>(_1: *mut usize, _2: usize) -> usize
 = <intrinsic:atomic_xadd>
 
 // Full name: core::intrinsics::atomic_xadd::<usize, usize, AtomicOrdering::Acquire {  }>
 #[rustc_intrinsic]
-pub fn atomic_xadd::<usize, usize, AtomicOrdering::Acquire {  }>(dst_1: *mut usize, src_2: usize) -> usize
+pub fn atomic_xadd::<usize, usize, AtomicOrdering::Acquire {  }>(_1: *mut usize, _2: usize) -> usize
 = <intrinsic:atomic_xadd>
 
 // Full name: core::intrinsics::atomic_xadd::<usize, usize, AtomicOrdering::AcqRel {  }>
 #[rustc_intrinsic]
-pub fn atomic_xadd::<usize, usize, AtomicOrdering::AcqRel {  }>(dst_1: *mut usize, src_2: usize) -> usize
+pub fn atomic_xadd::<usize, usize, AtomicOrdering::AcqRel {  }>(_1: *mut usize, _2: usize) -> usize
 = <intrinsic:atomic_xadd>
 
 // Full name: core::intrinsics::atomic_xadd::<usize, usize, AtomicOrdering::SeqCst {  }>
 #[rustc_intrinsic]
-pub fn atomic_xadd::<usize, usize, AtomicOrdering::SeqCst {  }>(dst_1: *mut usize, src_2: usize) -> usize
+pub fn atomic_xadd::<usize, usize, AtomicOrdering::SeqCst {  }>(_1: *mut usize, _2: usize) -> usize
 = <intrinsic:atomic_xadd>
 
 // Full name: core::sync::atomic::atomic_compare_exchange::<usize>
@@ -1129,11 +1131,11 @@ pub fn atomic_compare_exchange::<usize>(dst: *mut usize, old: usize, new: usize,
 }
 
 #[rustc_intrinsic]
-pub fn core::intrinsics::atomic_store::<usize, AtomicOrdering::Relaxed {  }, false>(dst_1: *mut usize, val_2: usize)
+pub fn core::intrinsics::atomic_store::<usize, AtomicOrdering::Relaxed {  }, false>(_1: *mut usize, _2: usize)
 = <intrinsic:atomic_store>
 
 #[rustc_intrinsic]
-pub fn core::intrinsics::atomic_store::<usize, AtomicOrdering::Release {  }, false>(dst_1: *mut usize, val_2: usize)
+pub fn core::intrinsics::atomic_store::<usize, AtomicOrdering::Release {  }, false>(_1: *mut usize, _2: usize)
 = <intrinsic:atomic_store>
 
 // Full name: core::panicking::panic_fmt
@@ -1163,7 +1165,7 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 
     bb1: {
         storage_live(_4);
-        _4 = abort() -> bb2 (unwind: bb3);
+        _4 = abort_immediate() -> bb2 (unwind: bb3);
     }
 
     bb2: {
@@ -1220,100 +1222,100 @@ pub fn panic_fmt(fmt: Arguments::<'_>) -> !
 }
 
 #[rustc_intrinsic]
-pub fn core::intrinsics::atomic_store::<usize, AtomicOrdering::SeqCst {  }, false>(dst_1: *mut usize, val_2: usize)
+pub fn core::intrinsics::atomic_store::<usize, AtomicOrdering::SeqCst {  }, false>(_1: *mut usize, _2: usize)
 = <intrinsic:atomic_store>
 
 #[rustc_intrinsic]
-pub fn core::intrinsics::atomic_load::<usize, AtomicOrdering::Relaxed {  }, false>(src_1: *const usize) -> usize
+pub fn core::intrinsics::atomic_load::<usize, AtomicOrdering::Relaxed {  }, false>(_1: *const usize) -> usize
 = <intrinsic:atomic_load>
 
 #[rustc_intrinsic]
-pub fn core::intrinsics::atomic_load::<usize, AtomicOrdering::Acquire {  }, false>(src_1: *const usize) -> usize
+pub fn core::intrinsics::atomic_load::<usize, AtomicOrdering::Acquire {  }, false>(_1: *const usize) -> usize
 = <intrinsic:atomic_load>
 
 #[rustc_intrinsic]
-pub fn core::intrinsics::atomic_load::<usize, AtomicOrdering::SeqCst {  }, false>(src_1: *const usize) -> usize
+pub fn core::intrinsics::atomic_load::<usize, AtomicOrdering::SeqCst {  }, false>(_1: *const usize) -> usize
 = <intrinsic:atomic_load>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::Relaxed {  }, AtomicOrdering::Relaxed {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::Relaxed {  }, AtomicOrdering::Relaxed {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::Relaxed {  }, AtomicOrdering::Relaxed {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::Relaxed {  }, AtomicOrdering::Acquire {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::Relaxed {  }, AtomicOrdering::Acquire {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::Relaxed {  }, AtomicOrdering::Acquire {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::Relaxed {  }, AtomicOrdering::SeqCst {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::Relaxed {  }, AtomicOrdering::SeqCst {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::Relaxed {  }, AtomicOrdering::SeqCst {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::Release {  }, AtomicOrdering::Relaxed {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::Release {  }, AtomicOrdering::Relaxed {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::Release {  }, AtomicOrdering::Relaxed {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::Release {  }, AtomicOrdering::Acquire {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::Release {  }, AtomicOrdering::Acquire {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::Release {  }, AtomicOrdering::Acquire {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::Release {  }, AtomicOrdering::SeqCst {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::Release {  }, AtomicOrdering::SeqCst {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::Release {  }, AtomicOrdering::SeqCst {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::Acquire {  }, AtomicOrdering::Relaxed {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::Acquire {  }, AtomicOrdering::Relaxed {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::Acquire {  }, AtomicOrdering::Relaxed {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::Acquire {  }, AtomicOrdering::Acquire {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::Acquire {  }, AtomicOrdering::Acquire {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::Acquire {  }, AtomicOrdering::Acquire {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::Acquire {  }, AtomicOrdering::SeqCst {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::Acquire {  }, AtomicOrdering::SeqCst {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::Acquire {  }, AtomicOrdering::SeqCst {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::AcqRel {  }, AtomicOrdering::Relaxed {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::AcqRel {  }, AtomicOrdering::Relaxed {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::AcqRel {  }, AtomicOrdering::Relaxed {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::AcqRel {  }, AtomicOrdering::Acquire {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::AcqRel {  }, AtomicOrdering::Acquire {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::AcqRel {  }, AtomicOrdering::Acquire {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::AcqRel {  }, AtomicOrdering::SeqCst {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::AcqRel {  }, AtomicOrdering::SeqCst {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::AcqRel {  }, AtomicOrdering::SeqCst {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::SeqCst {  }, AtomicOrdering::Relaxed {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::SeqCst {  }, AtomicOrdering::Relaxed {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::SeqCst {  }, AtomicOrdering::Relaxed {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::SeqCst {  }, AtomicOrdering::Acquire {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::SeqCst {  }, AtomicOrdering::Acquire {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::SeqCst {  }, AtomicOrdering::Acquire {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
 // Full name: core::intrinsics::atomic_cxchg::<usize, AtomicOrdering::SeqCst {  }, AtomicOrdering::SeqCst {  }>
 #[rustc_intrinsic]
-pub fn atomic_cxchg::<usize, AtomicOrdering::SeqCst {  }, AtomicOrdering::SeqCst {  }>(dst_1: *mut usize, old_2: usize, src_3: usize) -> (usize, bool)
+pub fn atomic_cxchg::<usize, AtomicOrdering::SeqCst {  }, AtomicOrdering::SeqCst {  }>(_1: *mut usize, _2: usize, _3: usize) -> (usize, bool)
 = <intrinsic:atomic_cxchg>
 
-// Full name: core::intrinsics::abort
+// Full name: core::intrinsics::abort_immediate
 #[rustc_intrinsic]
-pub fn abort() -> !
-= <intrinsic:abort>
+pub fn abort_immediate() -> !
+= <intrinsic:abort_immediate>
 
 // Full name: core::panic::location::{Location::<'_>}::caller::<'_>
 #[track_caller]
@@ -1353,7 +1355,7 @@ fn core::panic::panic_info::{PanicInfo::<'_>}::new::<'_>(message: &'_ Arguments:
 // Full name: core::panicking::panic_fmt::panic_impl
 #[lang_item(PanicImpl)]
 extern fn panic_impl(_1: &'_ PanicInfo::<'_>) -> !
-= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked to panic_handler
+= <extern:_RNvCs<hash>_7___rustc17rust_begin_unwind> linked(strong) to panic_handler
 
 // Full name: core::intrinsics::caller_location
 #[rustc_intrinsic]
