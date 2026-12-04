@@ -396,6 +396,7 @@ impl ItemTransCtx<'_, '_> {
                     index: TypeVarId::from_usize(i),
                     name: format!("T{i}"),
                     variance: Variance::Unknown,
+                    may_dangle: false,
                 })
                 .collect();
         }
@@ -808,6 +809,7 @@ impl ItemTransCtx<'_, '_> {
                             variance: Variance::Unknown,
                             mutability: LifetimeMutability::Unknown,
                             late_bound: false,
+                            may_dangle: false,
                         });
                     }
                     params.regions.push(RegionParam {
@@ -816,6 +818,7 @@ impl ItemTransCtx<'_, '_> {
                         variance: Variance::Unknown,
                         mutability: LifetimeMutability::Unknown,
                         late_bound: false,
+                        may_dangle: param.pure_wrt_drop,
                     });
                 }
                 GenericParamDefKind::Type { .. } => {
@@ -825,12 +828,14 @@ impl ItemTransCtx<'_, '_> {
                             index: i,
                             name: "_".to_string(),
                             variance: Variance::Unknown,
+                            may_dangle: false,
                         });
                     }
                     params.types.push(TypeParam {
                         index: TypeVarId::from_usize(index),
                         name,
                         variance: Variance::Unknown,
+                        may_dangle: param.pure_wrt_drop,
                     });
                 }
                 GenericParamDefKind::Const { .. } => {

@@ -396,12 +396,12 @@ trait Drop
 unsafe trait Allocator
 
 // Full name: alloc::vec::{impl Drop for Vec::<_, _>}
-unsafe impl<T, A> Drop for Vec::<_, _> {
+unsafe impl<#[may_dangle] T, A> Drop for Vec::<_, _> {
     vtable: unknown // obol doesn't translate trait impl vtables
 }
 
 // Full name: alloc::raw_vec::{impl Drop for RawVec::<_, _>}
-unsafe impl<T, A> Drop for RawVec::<_, _> {
+unsafe impl<#[may_dangle] T, A> Drop for RawVec::<_, _> {
     vtable: unknown // obol doesn't translate trait impl vtables
 }
 

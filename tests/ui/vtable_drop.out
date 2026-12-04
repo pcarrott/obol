@@ -346,7 +346,7 @@ unsafe trait Allocator
 trait Clone
 
 // Full name: alloc::boxed::{impl Drop for Box::<_, _>}
-unsafe impl<T, A> Drop for Box::<_, _> {
+unsafe impl<#[may_dangle] T, A> Drop for Box::<_, _> {
     vtable: unknown // obol doesn't translate trait impl vtables
 }
 

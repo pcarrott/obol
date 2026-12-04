@@ -683,7 +683,7 @@ impl<A> core::io::write::Write for Vec::<u8, _> {
 }
 
 // Full name: alloc::vec::{impl Drop for Vec::<_, _>}
-unsafe impl<T, A> Drop for Vec::<_, _> {
+unsafe impl<#[may_dangle] T, A> Drop for Vec::<_, _> {
     vtable: unknown // obol doesn't translate trait impl vtables
 }
 
@@ -693,7 +693,7 @@ impl<'a, _, T, A> SpecExtend<&'_ T, Iter::<'_, _>> for Vec::<_, missing(@TypeFre
 }
 
 // Full name: alloc::raw_vec::{impl Drop for RawVec::<_, _>}
-unsafe impl<T, A> Drop for RawVec::<_, _> {
+unsafe impl<#[may_dangle] T, A> Drop for RawVec::<_, _> {
     vtable: unknown // obol doesn't translate trait impl vtables
 }
 
