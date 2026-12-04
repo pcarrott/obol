@@ -146,13 +146,13 @@ const anon_const_2: [u8; 28usize] = [97u8, 116u8, 116u8, 101u8, 109u8, 112u8, 11
 // Full name: FakeTrait
 trait FakeTrait
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::ops::arith::Add
 #[lang_item(Add)]
 trait Add
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: core::ops::arith::{impl Add<&'_ u32> for &'_ u32}
 impl<'_, '_> "impl_Add_ref_for_ref" Add<&'_ u32> for &'_ u32 {

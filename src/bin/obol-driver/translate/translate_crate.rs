@@ -595,11 +595,23 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
         trait_def: ty::TraitDef,
     ) -> TraitDeclId {
         let src = self.make_dep_source(span);
-        *self
-            .t_ctx
-            .register_and_enqueue_id(&src, TransItemSource::TraitDecl(trait_def.0))
-            .as_trait_decl()
-            .unwrap()
+        let item_src = TransItemSource::TraitDecl(trait_def.0);
+        let id = self.t_ctx.register_and_enqueue_id(&src, item_src.clone());
+        // The name matcher reads the implemented trait's name from the names of trait impls, so
+        // the trait is named as soon as it is registered, as charon does.
+        if !self.t_ctx.translated.item_names.contains_key(&id) {
+            let name = self
+                .t_ctx
+                .translate_name(&item_src)
+                .unwrap_or_else(|_| Name {
+                    name: vec![PathElem::Ident(
+                        trait_def.0.name().into(),
+                        Disambiguator::ZERO,
+                    )],
+                });
+            self.t_ctx.translated.item_names.insert(id, name);
+        }
+        *id.as_trait_decl().unwrap()
     }
 }
 

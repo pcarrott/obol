@@ -155,10 +155,6 @@ const anon_const_0: [u8; 19usize] = [110u8, 111u8, 116u8, 32u8, 121u8, 101u8, 11
 // Full name: FakeTrait
 trait FakeTrait
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: test_crate::BoolTrait
 trait BoolTrait
 
@@ -176,6 +172,10 @@ trait WithConstTy
 
 // Full name: test_crate::ChildTrait2
 trait ChildTrait2
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: test_crate::{impl BoolTrait for bool}
 impl "impl_BoolTrait_for_bool" BoolTrait for bool {

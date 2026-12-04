@@ -178,10 +178,6 @@ const anon_const_5: [u8; 221usize] = [117u8, 110u8, 115u8, 97u8, 102u8, 101u8, 3
 // Full name: FakeTrait
 trait FakeTrait
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::slice::index::SliceIndex
 #[diagnostic_item("SliceIndex")]
 impl(in core) unsafe trait SliceIndex
@@ -193,6 +189,10 @@ trait Ord
 // Full name: core::ops::drop::Drop
 #[lang_item(Drop)]
 trait Drop
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: core::slice::index::{impl SliceIndex<[T]> for usize}
 unsafe impl<T> "impl_SliceIndex_slice_for_usize" SliceIndex<[T]> for usize {

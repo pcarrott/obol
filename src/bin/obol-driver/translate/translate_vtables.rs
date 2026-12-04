@@ -217,7 +217,7 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
 
     /// The principal trait `principal` of a vtable of `self_ty`, or `FakeTrait` (applied to
     /// `self_ty`) if there is none.
-    fn translate_principal_ref(
+    pub(crate) fn translate_principal_ref(
         &mut self,
         span: Span,
         self_ty: ty::Ty,

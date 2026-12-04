@@ -299,10 +299,6 @@ const anon_const_3: [u8; 198usize] = [117u8, 110u8, 115u8, 97u8, 102u8, 101u8, 3
 // Full name: FakeTrait
 trait FakeTrait
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::convert::From
 #[lang_item(From)]
 #[diagnostic_item("From")]
@@ -314,6 +310,10 @@ trait Drop
 
 // Full name: core::alloc::Allocator
 unsafe trait Allocator
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: core::convert::num::{impl From<i32> for i64}
 impl "impl_From_i32_for_i64" From<i32> for i64 {

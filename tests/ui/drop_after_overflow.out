@@ -146,13 +146,13 @@ const anon_const_1: [u8; 28usize] = [97u8, 116u8, 116u8, 101u8, 109u8, 112u8, 11
 // Full name: FakeTrait
 trait FakeTrait
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::ops::drop::Drop
 #[lang_item(Drop)]
 trait Drop
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: test_crate::{impl Drop for Foo}
 impl "impl_Drop_for_Foo" Drop for Foo {

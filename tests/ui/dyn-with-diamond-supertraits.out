@@ -161,23 +161,23 @@ vtable {vtable}::test_crate::Left::<i32>: [*const (); 5usize] = [cast<*const ()>
 // Full name: FakeTrait
 trait FakeTrait
 
-trait test_crate::Join
-
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 trait test_crate::Super
-
-trait test_crate::Right
 
 trait test_crate::Internal
 
 trait test_crate::Left
 
+trait test_crate::Right
+
+trait test_crate::Join
+
 // Full name: core::ops::arith::Add
 #[lang_item(Add)]
 trait Add
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: test_crate::{impl test_crate::Super<i32> for i32}
 impl test_crate::Super<i32> for i32 {
@@ -233,6 +233,11 @@ impl test_crate::Right<i32> for i32 {
     vtable: {vtable}::test_crate::Right::<i32, i32>
 }
 
+// Full name: {impl FakeTrait for i32}
+impl "impl_FakeTrait_for_i32" FakeTrait for i32 {
+    vtable: unknown_trait::<i32>
+}
+
 // Full name: {impl test_crate::Internal for i32}
 impl test_crate::Internal for i32 {
     proof ImpliedClause0: (i32: FakeTrait) = impl_FakeTrait_for_i32
@@ -244,11 +249,6 @@ impl test_crate::Left for i32 {
     proof ImpliedClause0: (i32: test_crate::Internal) = {impl test_crate::Internal for i32}
     proof ImpliedClause1: (i32: FakeTrait) = impl_FakeTrait_for_i32
     vtable: {vtable}::test_crate::Left::<i32>
-}
-
-// Full name: {impl FakeTrait for i32}
-impl "impl_FakeTrait_for_i32" FakeTrait for i32 {
-    vtable: unknown_trait::<i32>
 }
 
 // Full name: test_crate::{impl test_crate::Super<i32> for i32}::super_method

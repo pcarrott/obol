@@ -251,6 +251,13 @@ pub struct Location::<'_> {
   _filename: PhantomData::<&'_ str>,
 }
 
+// Full name: core::ops::range::Range::<usize>
+#[lang_item(Range)]
+pub struct Range::<usize> {
+  start: usize,
+  end: usize,
+}
+
 // Full name: core::panic::location::Location::<'_>
 #[lang_item(PanicLocation)]
 pub struct Location::<'_> {
@@ -289,13 +296,6 @@ pub struct NonNull::<str> {
 // Full name: core::marker::PhantomData::<&'_ str>
 #[lang_item(PhantomData)]
 pub struct PhantomData::<&'_ str> {}
-
-// Full name: core::ops::range::Range::<usize>
-#[lang_item(Range)]
-pub struct Range::<usize> {
-  start: usize,
-  end: usize,
-}
 
 #[lang_item(Debug)]
 #[diagnostic_item("Debug")]
@@ -341,14 +341,6 @@ vtable unknown_trait::<&'_ usize>: [*const (); 3usize] = [cast<*const ()>(fnptr(
 // Full name: FakeTrait
 trait FakeTrait
 
-#[lang_item(Debug)]
-#[diagnostic_item("Debug")]
-trait core::fmt::Debug
-
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::iter::traits::collect::IntoIterator
 #[diagnostic_item("IntoIterator")]
 trait IntoIterator
@@ -357,6 +349,10 @@ trait IntoIterator
 #[lang_item(Iterator)]
 #[diagnostic_item("Iterator")]
 trait Iterator
+
+#[lang_item(Debug)]
+#[diagnostic_item("Debug")]
+trait core::fmt::Debug
 
 // Full name: core::iter::range::RangeIteratorImpl
 trait RangeIteratorImpl
@@ -394,6 +390,10 @@ impl(in core) unsafe trait SliceIndex
 // Full name: core::fmt::Display
 #[diagnostic_item("Display")]
 trait Display
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: core::fmt::LowerHex
 trait LowerHex

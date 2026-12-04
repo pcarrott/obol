@@ -55,10 +55,6 @@ trait FakeTrait
 #[diagnostic_item("Debug")]
 trait core::fmt::Debug
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::fmt::LowerHex
 trait LowerHex
 
@@ -68,6 +64,10 @@ trait UpperHex
 // Full name: core::fmt::Display
 #[diagnostic_item("Display")]
 trait Display
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: {impl core::fmt::Debug for u32}
 impl core::fmt::Debug for u32 {

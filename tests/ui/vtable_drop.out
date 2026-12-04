@@ -329,16 +329,16 @@ trait FakeTrait
 
 trait test_crate::Modifiable
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::ops::drop::Drop
 #[lang_item(Drop)]
 trait Drop
 
 // Full name: core::alloc::Allocator
 unsafe trait Allocator
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: core::clone::Clone
 #[lang_item(Clone)]

@@ -18,11 +18,11 @@ vtable {vtable}::test_crate::Feline::<HouseCat>: [*const (); 4usize] = [cast<*co
 // Full name: FakeTrait
 trait FakeTrait
 
-trait test_crate::Cat
-
 trait test_crate::Feline
 
 trait test_crate::Pettable
+
+trait test_crate::Cat
 
 // Full name: test_crate::{impl test_crate::Feline for HouseCat}
 impl test_crate::Feline for HouseCat {
@@ -53,15 +53,15 @@ impl test_crate::Pettable for HouseCat {
     vtable: {vtable}::test_crate::Pettable::<HouseCat>
 }
 
+// Full name: {impl FakeTrait for HouseCat}
+impl "impl_FakeTrait_for_HouseCat" FakeTrait for HouseCat {
+    vtable: unknown_trait::<HouseCat>
+}
+
 // Full name: {impl test_crate::Feline for HouseCat}
 impl test_crate::Feline for HouseCat {
     proof ImpliedClause0: (HouseCat: FakeTrait) = impl_FakeTrait_for_HouseCat
     vtable: {vtable}::test_crate::Feline::<HouseCat>
-}
-
-// Full name: {impl FakeTrait for HouseCat}
-impl "impl_FakeTrait_for_HouseCat" FakeTrait for HouseCat {
-    vtable: unknown_trait::<HouseCat>
 }
 
 // Full name: test_crate::{impl test_crate::Feline for HouseCat}::hunt

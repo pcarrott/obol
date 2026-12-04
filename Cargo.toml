@@ -6,10 +6,10 @@ license = "Apache-2.0"
 publish = false
 
 [dependencies]
-charon_lib = { package = "charon", git = "https://github.com/pcarrott/charon", rev = "a048470573c7e6a4f7adefa4cae2e739e18cdf05", default-features = false, features = ["rustc"] }
+charon_lib = { package = "charon", git = "https://github.com/pcarrott/charon", rev = "ce724642d9e9ec2e2014201500c4035ec45c20e2", default-features = false, features = ["rustc"] }
 # charon_lib = { package = "charon", path = "../charon/charon", default-features = true }
 # Must be at the same revision as `charon_lib`.
-rustc_const_uneval = { git = "https://github.com/pcarrott/charon", rev = "a048470573c7e6a4f7adefa4cae2e739e18cdf05" }
+rustc_const_uneval = { git = "https://github.com/pcarrott/charon", rev = "ce724642d9e9ec2e2014201500c4035ec45c20e2" }
 anyhow = "1"
 log = "0.4.17"
 clap = { version = "4.0", features = ["derive", "env"] }

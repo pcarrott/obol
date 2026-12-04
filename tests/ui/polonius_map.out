@@ -648,14 +648,14 @@ pub struct FormattingOptions {
   precision: u16,
 }
 
-// Full name: core::num::niche_types::NonZeroU16Inner
-pub struct NonZeroU16Inner {
-  _0: u16 is 1u16..=65535u16,
-}
-
 // Full name: core::num::niche_types::NonZeroUsizeInner
 pub struct NonZeroUsizeInner {
   _0: usize is 1usize..=18446744073709551615usize,
+}
+
+// Full name: core::num::niche_types::NonZeroU16Inner
+pub struct NonZeroU16Inner {
+  _0: u16 is 1u16..=65535u16,
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
@@ -684,10 +684,16 @@ pub enum Option::<!> {
   Some { _0: ! },
 }
 
-// Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 2usize]>
+// Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 4usize]>
 #[lang_item(ManuallyDrop)]
-pub struct ManuallyDrop::<[u8; 2usize]> {
-  value: [u8; 2usize],
+pub struct ManuallyDrop::<[u8; 4usize]> {
+  value: [u8; 4usize],
+}
+
+// Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 8usize]>
+#[lang_item(ManuallyDrop)]
+pub struct ManuallyDrop::<[u8; 8usize]> {
+  value: [u8; 8usize],
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<Tag>
@@ -702,16 +708,10 @@ pub struct ManuallyDrop::<[u8; 1usize]> {
   value: [u8; 1usize],
 }
 
-// Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 4usize]>
+// Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 2usize]>
 #[lang_item(ManuallyDrop)]
-pub struct ManuallyDrop::<[u8; 4usize]> {
-  value: [u8; 4usize],
-}
-
-// Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 8usize]>
-#[lang_item(ManuallyDrop)]
-pub struct ManuallyDrop::<[u8; 8usize]> {
-  value: [u8; 8usize],
+pub struct ManuallyDrop::<[u8; 2usize]> {
+  value: [u8; 2usize],
 }
 
 // Full name: core::mem::alignment::AlignmentEnum
@@ -931,25 +931,13 @@ const anon_const_9: [u8; 16usize] = [255u8; 16usize]
 // Full name: FakeTrait
 trait FakeTrait
 
-#[fundamental]
-#[lang_item(FnMut)]
-trait core::ops::function::FnMut
-
-#[fundamental]
-#[lang_item(Fn)]
-trait core::ops::function::Fn
-
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
-#[fundamental]
-#[lang_item(FnOnce)]
-trait core::ops::function::FnOnce
-
 // Full name: core::ops::index::Index
 #[lang_item(Index)]
 trait Index
+
+#[fundamental]
+#[lang_item(FnMut)]
+trait core::ops::function::FnMut
 
 // Full name: core::hash::BuildHasher
 #[diagnostic_item("BuildHasher")]
@@ -964,6 +952,10 @@ trait core::hash::Hasher
 // Full name: core::fmt::Display
 #[diagnostic_item("Display")]
 trait Display
+
+#[fundamental]
+#[lang_item(Fn)]
+trait core::ops::function::Fn
 
 // Full name: core::hash::sip::Sip
 trait Sip
@@ -981,6 +973,10 @@ trait SpecRangeSetup
 
 // Full name: core::alloc::Allocator
 unsafe trait Allocator
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: hashbrown::Equivalent
 trait Equivalent
@@ -1004,6 +1000,10 @@ trait FunnelShift
 
 // Full name: core::intrinsics::fallback::DisjointBitOr
 trait DisjointBitOr
+
+#[fundamental]
+#[lang_item(FnOnce)]
+trait core::ops::function::FnOnce
 
 // Full name: std::collections::hash::map::{impl Index<&'_ Q> for std::collections::hash::map::HashMap::<_, _, missing(@TypeFree(4)), missing(@TypeFree(5))>}
 impl<'_, _, K, Q, V, S, A> Index<&'_ Q> for std::collections::hash::map::HashMap::<_, _, missing(@TypeFree(4)), missing(@TypeFree(5))> {

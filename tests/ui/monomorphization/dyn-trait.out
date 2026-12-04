@@ -559,19 +559,19 @@ trait FakeTrait
 #[diagnostic_item("Display")]
 trait core::fmt::Display
 
-#[diagnostic_item("FmtWrite")]
-trait core::fmt::Write
-
-#[lang_item(Debug)]
-#[diagnostic_item("Debug")]
-trait core::fmt::Debug
-
 // Full name: alloc::string::ToString
 #[diagnostic_item("ToString")]
 trait ToString
 
 // Full name: alloc::string::SpecToString
 trait SpecToString
+
+#[diagnostic_item("FmtWrite")]
+trait core::fmt::Write
+
+#[lang_item(Debug)]
+#[diagnostic_item("Debug")]
+trait core::fmt::Debug
 
 // Full name: alloc::slice::{[T]}::to_vec_in::ConvertVec
 trait ConvertVec

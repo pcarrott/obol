@@ -455,10 +455,6 @@ const anon_const_12: [u8; 17usize] = [97u8, 108u8, 108u8, 111u8, 99u8, 97u8, 116
 // Full name: FakeTrait
 trait FakeTrait
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::ops::deref::DerefMut
 #[lang_item(DerefMut)]
 trait DerefMut
@@ -474,6 +470,10 @@ trait Drop
 
 // Full name: core::alloc::Allocator
 unsafe trait Allocator
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: alloc::boxed::{impl DerefMut for Box::<_, _>}
 impl<T, A> DerefMut for Box::<_, _> {

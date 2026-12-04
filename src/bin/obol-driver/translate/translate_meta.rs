@@ -261,7 +261,19 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                         .as_trait_impl()
                         .copied()
                         .unwrap();
-                    ImplElem::Trait(impl_id)
+                    let mut bt_tcx = ItemTransCtx::new(None, self);
+                    let (impl_trait, is_negative) =
+                        bt_tcx.translate_impl_trait(Span::dummy(), def_id);
+                    let params = bt_tcx.translate_def_generic_params(def_id);
+                    ImplElem::Trait {
+                        impl_id,
+                        impl_trait: TraitImplHeader(HashConsed::new(Binder::new(
+                            BinderKind::TraitImplBlock,
+                            params,
+                            impl_trait,
+                        ))),
+                        is_negative,
+                    }
                 } else {
                     let ty = self.tcx.type_of(internal).skip_binder();
                     let ty = rustc_public::rustc_internal::stable(ty);
@@ -325,10 +337,24 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                     name: vec![PathElem::Builtin(BuiltinPathElem::Str, Disambiguator::ZERO)],
                 },
                 // Rendered `{impl Trait for Ty}`, like other trait impls.
-                TransItemSource::VTableImpl(..) => {
+                TransItemSource::VTableImpl(self_ty, principal) => {
                     let id = self.id_map[src].as_trait_impl().copied().unwrap();
+                    let principal = principal
+                        .clone()
+                        .map(|(def_id, args)| ty::TraitRef::try_new(def_id, args.into()).unwrap());
+                    let mut bt_tcx = ItemTransCtx::new(None, self);
+                    let impl_trait =
+                        bt_tcx.translate_principal_ref(Span::dummy(), *self_ty, &principal)?;
                     Name {
-                        name: vec![PathElem::Impl(ImplElem::Trait(id))],
+                        name: vec![PathElem::Impl(ImplElem::Trait {
+                            impl_id: id,
+                            impl_trait: TraitImplHeader(HashConsed::new(Binder::new(
+                                BinderKind::TraitImplBlock,
+                                GenericParams::empty(),
+                                impl_trait,
+                            ))),
+                            is_negative: false,
+                        })],
                     }
                 }
                 _ => unreachable!("Item source without def_id: {src:?}"),

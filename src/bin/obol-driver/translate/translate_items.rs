@@ -903,15 +903,12 @@ impl ItemTransCtx<'_, '_> {
         })
     }
 
-    /// Barebones trait implementation: records which trait is implemented and its arguments (so the
-    /// impl renders as `{impl Trait for Ty}`), but omits the implemented items.
-    pub fn translate_trait_impl(
-        mut self,
-        trans_id: TraitImplId,
-        item_meta: ItemMeta,
+    /// The trait that the impl `impl_def_id` implements, and whether the impl is negative.
+    pub fn translate_impl_trait(
+        &mut self,
+        span: Span,
         impl_def_id: rustc_public::DefId,
-    ) -> Result<TraitImpl, Error> {
-        let span = item_meta.span;
+    ) -> (TraitDeclRef, bool) {
         let internal = rustc_public::rustc_internal::internal(self.t_ctx.tcx, impl_def_id);
         let trait_ref = self.t_ctx.tcx.impl_trait_ref(internal).skip_binder();
         let trait_ref = rustc_public::rustc_internal::stable(trait_ref);
@@ -925,16 +922,36 @@ impl ItemTransCtx<'_, '_> {
 
         let header = self.t_ctx.tcx.impl_trait_header(internal);
         let is_negative = matches!(header.polarity, rustc_middle::ty::ImplPolarity::Negative);
-        let is_unsafe = header.safety.is_unsafe();
+        let impl_trait = TraitDeclRef {
+            id: trait_decl_id,
+            generics: Box::new(generics),
+        };
+        (impl_trait, is_negative)
+    }
+
+    /// Barebones trait implementation: records which trait is implemented and its arguments (so the
+    /// impl renders as `{impl Trait for Ty}`), but omits the implemented items.
+    pub fn translate_trait_impl(
+        mut self,
+        trans_id: TraitImplId,
+        item_meta: ItemMeta,
+        impl_def_id: rustc_public::DefId,
+    ) -> Result<TraitImpl, Error> {
+        let span = item_meta.span;
+        let internal = rustc_public::rustc_internal::internal(self.t_ctx.tcx, impl_def_id);
+        let (impl_trait, is_negative) = self.translate_impl_trait(span, impl_def_id);
+        let is_unsafe = self
+            .t_ctx
+            .tcx
+            .impl_trait_header(internal)
+            .safety
+            .is_unsafe();
 
         Ok(TraitImpl {
             def_id: trans_id,
             item_meta,
             src: TraitImplSource::Normal,
-            impl_trait: TraitDeclRef {
-                id: trait_decl_id,
-                generics: Box::new(generics),
-            },
+            impl_trait,
             is_negative,
             is_unsafe,
             generics: self.translate_def_generic_params(impl_def_id),

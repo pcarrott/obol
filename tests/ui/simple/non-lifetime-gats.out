@@ -314,10 +314,6 @@ const anon_const_4: [u8; 17usize] = [97u8, 108u8, 108u8, 111u8, 99u8, 97u8, 116u
 // Full name: FakeTrait
 trait FakeTrait
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: test_crate::PointerFamily
 trait PointerFamily
 
@@ -327,6 +323,10 @@ trait Drop
 
 // Full name: core::alloc::Allocator
 unsafe trait Allocator
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: test_crate::{impl PointerFamily for BoxFamily}
 impl "impl_PointerFamily_for_BoxFamily" PointerFamily for BoxFamily {

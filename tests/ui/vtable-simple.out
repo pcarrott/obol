@@ -150,14 +150,14 @@ trait FakeTrait
 
 trait test_crate::Modifiable
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::clone::Clone
 #[lang_item(Clone)]
 #[diagnostic_item("Clone")]
 trait Clone
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: {impl test_crate::Modifiable<i32> for i32}
 impl "impl_Modifiable_i32_for_i32" test_crate::Modifiable<i32> for i32 {

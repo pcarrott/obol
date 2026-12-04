@@ -649,18 +649,12 @@ vtable unknown_trait::<core::io::error::Error>: [*const (); 3usize] = [cast<*con
 // Full name: FakeTrait
 trait FakeTrait
 
+#[diagnostic_item("IoWrite")]
+trait core::io::write::Write
+
 #[lang_item(Debug)]
 #[diagnostic_item("Debug")]
 trait core::fmt::Debug
-
-#[diagnostic_item("Error")]
-trait core::error::Error
-
-#[diagnostic_item("FmtWrite")]
-trait core::fmt::Write
-
-#[diagnostic_item("IoWrite")]
-trait core::io::write::Write
 
 // Full name: core::ops::drop::Drop
 #[lang_item(Drop)]
@@ -671,6 +665,12 @@ trait SpecExtend
 
 // Full name: core::alloc::Allocator
 unsafe trait Allocator
+
+#[diagnostic_item("Error")]
+trait core::error::Error
+
+#[diagnostic_item("FmtWrite")]
+trait core::fmt::Write
 
 // Full name: core::cmp::PartialOrd
 #[lang_item(PartialOrd)]

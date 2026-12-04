@@ -222,12 +222,12 @@ const anon_const_1: [u8; 259usize] = [117u8, 110u8, 115u8, 97u8, 102u8, 101u8, 3
 // Full name: FakeTrait
 trait FakeTrait
 
+// Full name: core::alloc::global::GlobalAlloc
+unsafe trait GlobalAlloc
+
 // Full name: core::fmt::Write
 #[diagnostic_item("FmtWrite")]
 trait Write
-
-// Full name: core::alloc::global::GlobalAlloc
-unsafe trait GlobalAlloc
 
 // Full name: test_crate::{impl GlobalAlloc for Null}
 unsafe impl "impl_GlobalAlloc_for_Null" GlobalAlloc for Null {

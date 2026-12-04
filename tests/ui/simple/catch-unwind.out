@@ -283,16 +283,16 @@ trait FakeTrait
 #[diagnostic_item("Any")]
 trait Any
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::ops::drop::Drop
 #[lang_item(Drop)]
 trait Drop
 
 // Full name: core::alloc::Allocator
 unsafe trait Allocator
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: alloc::boxed::{impl Drop for Box::<_, _>}
 unsafe impl<#[may_dangle] T, A> Drop for Box::<_, _> {

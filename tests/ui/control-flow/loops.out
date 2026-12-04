@@ -296,10 +296,6 @@ const anon_const_8: [u8; 184usize] = [117u8, 110u8, 115u8, 97u8, 102u8, 101u8, 3
 // Full name: FakeTrait
 trait FakeTrait
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::iter::traits::collect::IntoIterator
 #[diagnostic_item("IntoIterator")]
 trait IntoIterator
@@ -328,6 +324,10 @@ trait PartialOrd
 // Full name: core::iter::range::Step
 #[diagnostic_item("range_step")]
 trait Step
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: core::iter::traits::collect::{impl IntoIterator for I}
 impl<I> "impl_IntoIterator_for_T" IntoIterator for I {

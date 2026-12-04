@@ -608,13 +608,6 @@ trait core::fmt::Display
 #[lang_item(Fn)]
 trait Fn
 
-#[diagnostic_item("FmtWrite")]
-trait core::fmt::Write
-
-#[lang_item(Debug)]
-#[diagnostic_item("Debug")]
-trait core::fmt::Debug
-
 // Full name: alloc::string::ToString
 #[diagnostic_item("ToString")]
 trait ToString
@@ -622,9 +615,16 @@ trait ToString
 // Full name: alloc::string::SpecToString
 trait SpecToString
 
+#[diagnostic_item("FmtWrite")]
+trait core::fmt::Write
+
 // Full name: core::ops::drop::Drop
 #[lang_item(Drop)]
 trait Drop
+
+#[lang_item(Debug)]
+#[diagnostic_item("Debug")]
+trait core::fmt::Debug
 
 // Full name: core::alloc::Allocator
 unsafe trait Allocator

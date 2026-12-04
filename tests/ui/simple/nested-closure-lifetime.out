@@ -132,6 +132,11 @@ vtable unknown_trait::<&'_ &'_ i32>: [*const (); 3usize] = [cast<*const ()>(fnpt
 // Full name: FakeTrait
 trait FakeTrait
 
+// Full name: core::cmp::PartialEq
+#[lang_item(PartialEq)]
+#[diagnostic_item("PartialEq")]
+trait PartialEq
+
 #[lang_item(Debug)]
 #[diagnostic_item("Debug")]
 trait core::fmt::Debug
@@ -139,11 +144,6 @@ trait core::fmt::Debug
 // Full name: core::fmt::Write
 #[diagnostic_item("FmtWrite")]
 trait Write
-
-// Full name: core::cmp::PartialEq
-#[lang_item(PartialEq)]
-#[diagnostic_item("PartialEq")]
-trait PartialEq
 
 // Full name: core::fmt::LowerHex
 trait LowerHex

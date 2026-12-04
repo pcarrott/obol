@@ -345,14 +345,6 @@ vtable unknown_trait::<&'_ i32>: [*const (); 3usize] = [cast<*const ()>(fnptr(dr
 // Full name: FakeTrait
 trait FakeTrait
 
-#[lang_item(Debug)]
-#[diagnostic_item("Debug")]
-trait core::fmt::Debug
-
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::iter::traits::collect::IntoIterator
 #[diagnostic_item("IntoIterator")]
 trait IntoIterator
@@ -366,6 +358,10 @@ trait Iterator
 #[lang_item(AddAssign)]
 trait AddAssign
 
+#[lang_item(Debug)]
+#[diagnostic_item("Debug")]
+trait core::fmt::Debug
+
 // Full name: core::ops::drop::Drop
 #[lang_item(Drop)]
 trait Drop
@@ -376,6 +372,10 @@ impl(in core) unsafe trait SliceIndex
 
 // Full name: core::array::iter::iter_inner::PartialDrop
 trait PartialDrop
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: core::fmt::LowerHex
 trait LowerHex

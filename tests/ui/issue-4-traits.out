@@ -91,14 +91,6 @@ vtable unknown_trait::<&'_ ()>: [*const (); 3usize] = [cast<*const ()>(fnptr(dro
 // Full name: FakeTrait
 trait FakeTrait
 
-#[lang_item(Debug)]
-#[diagnostic_item("Debug")]
-trait core::fmt::Debug
-
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::convert::TryInto
 #[diagnostic_item("TryInto")]
 trait TryInto
@@ -106,6 +98,14 @@ trait TryInto
 // Full name: core::convert::TryFrom
 #[diagnostic_item("TryFrom")]
 trait TryFrom
+
+#[lang_item(Debug)]
+#[diagnostic_item("Debug")]
+trait core::fmt::Debug
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: core::convert::{impl TryInto<U> for T}
 impl<T, U> "impl_TryInto_for_T" TryInto<U> for T {

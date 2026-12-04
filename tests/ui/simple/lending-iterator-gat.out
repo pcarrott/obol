@@ -194,12 +194,12 @@ trait FakeTrait
 #[diagnostic_item("Debug")]
 trait core::fmt::Debug
 
+// Full name: test_crate::LendingIterator
+trait LendingIterator
+
 // Full name: core::fmt::Write
 #[diagnostic_item("FmtWrite")]
 trait Write
-
-// Full name: test_crate::LendingIterator
-trait LendingIterator
 
 // Full name: core::fmt::LowerHex
 trait LowerHex

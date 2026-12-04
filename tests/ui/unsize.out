@@ -638,10 +638,6 @@ trait FakeTrait
 #[diagnostic_item("Display")]
 trait core::fmt::Display
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::clone::Clone
 #[lang_item(Clone)]
 #[diagnostic_item("Clone")]
@@ -653,6 +649,10 @@ trait Drop
 
 // Full name: core::alloc::Allocator
 unsafe trait Allocator
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: alloc::string::{impl Clone for String}
 impl "impl_Clone_for_String" Clone for String {

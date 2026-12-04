@@ -139,14 +139,14 @@ trait FakeTrait
 #[diagnostic_item("Debug")]
 trait core::fmt::Debug
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::clone::Clone
 #[lang_item(Clone)]
 #[diagnostic_item("Clone")]
 trait Clone
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: core::fmt::LowerHex
 trait LowerHex

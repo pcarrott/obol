@@ -53,10 +53,6 @@ const anon_const_0: [u8; 1usize] = [66u8]
 // Full name: FakeTrait
 trait FakeTrait
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::cmp::PartialEq
 #[lang_item(PartialEq)]
 #[diagnostic_item("PartialEq")]
@@ -66,6 +62,10 @@ trait PartialEq
 #[lang_item(Debug)]
 #[diagnostic_item("Debug")]
 trait Debug
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: test_crate::{impl PartialEq<Foo> for Foo}
 impl "impl_PartialEq_Foo_for_Foo" PartialEq<Foo> for Foo {

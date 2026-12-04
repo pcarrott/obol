@@ -509,16 +509,16 @@ const anon_const_12: [u8; 61usize] = [105u8, 115u8, 95u8, 110u8, 111u8, 110u8, 1
 // Full name: FakeTrait
 trait FakeTrait
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::ops::drop::Drop
 #[lang_item(Drop)]
 trait Drop
 
 // Full name: core::alloc::Allocator
 unsafe trait Allocator
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: core::cmp::PartialOrd
 #[lang_item(PartialOrd)]

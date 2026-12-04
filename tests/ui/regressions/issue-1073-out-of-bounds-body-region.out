@@ -239,13 +239,13 @@ const anon_const_7: [u8; 40usize] = [22u8, 115u8, 108u8, 105u8, 99u8, 101u8, 32u
 // Full name: FakeTrait
 trait FakeTrait
 
-// Full name: core::fmt::Write
-#[diagnostic_item("FmtWrite")]
-trait Write
-
 // Full name: core::fmt::Display
 #[diagnostic_item("Display")]
 trait Display
+
+// Full name: core::fmt::Write
+#[diagnostic_item("FmtWrite")]
+trait Write
 
 // Full name: core::fmt::num::imp::{impl Display for usize}
 impl "impl_Display_for_usize" Display for usize {
