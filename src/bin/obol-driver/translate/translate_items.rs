@@ -309,6 +309,10 @@ impl ItemTransCtx<'_, '_> {
             .collect();
         let ptr_metadata = self.translate_ptr_metadata();
         let marker_traits = self.translate_marker_traits(def.ty_with_args(genargs));
+        let tcx = self.t_ctx.tcx;
+        let has_drop_impl = tcx
+            .adt_destructor(rustc_public::rustc_internal::internal(tcx, def.def_id()))
+            .is_some();
         let type_def = TypeDecl {
             def_id: trans_id,
             item_meta,
@@ -319,6 +323,7 @@ impl ItemTransCtx<'_, '_> {
             monomorphic_layouts: Default::default(),
             ptr_metadata,
             marker_traits,
+            has_drop_impl,
         };
 
         Ok(type_def)
@@ -346,6 +351,7 @@ impl ItemTransCtx<'_, '_> {
             ptr_metadata: PtrMetadata::None,
             marker_traits: self
                 .translate_marker_traits(ty::Ty::from_rigid_kind(ty::RigidTy::Foreign(*def))),
+            has_drop_impl: false,
         };
 
         Ok(type_def)
@@ -410,6 +416,7 @@ impl ItemTransCtx<'_, '_> {
             monomorphic_layouts: Default::default(),
             ptr_metadata,
             marker_traits,
+            has_drop_impl: false,
         })
     }
 
@@ -448,6 +455,7 @@ impl ItemTransCtx<'_, '_> {
             monomorphic_layouts: Default::default(),
             ptr_metadata: PtrMetadata::Length,
             marker_traits: self.translate_marker_traits(ty::Ty::from_rigid_kind(ty::RigidTy::Str)),
+            has_drop_impl: false,
         })
     }
 
@@ -724,6 +732,7 @@ impl ItemTransCtx<'_, '_> {
             monomorphic_layouts: Default::default(),
             ptr_metadata,
             marker_traits: self.translate_marker_traits(closure_ty),
+            has_drop_impl: false,
         };
 
         Ok(type_def)
