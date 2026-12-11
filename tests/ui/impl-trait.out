@@ -7,11 +7,11 @@ struct test_crate::wrap::{closure}::{closure} {}
 
 // Full name: test_crate::WrapClone::<&'_ u32>
 pub struct WrapClone::<&'_ u32> {
-  _0: &'_ u32,
+    _0: &'_ u32,
 }
 
 struct (_,)::<&'_ u32> {
-  _0: &'_ u32,
+    _0: &'_ u32,
 }
 
 // Full name: anon_const_0

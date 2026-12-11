@@ -5,15 +5,15 @@ struct () {}
 
 // Full name: test_crate::Foo
 enum Foo {
-  A,
-  B,
+    A,
+    B,
 }
 
 // Full name: test_crate::Ordering
 enum Ordering {
-  Less,
-  Equal,
-  Greater,
+    Less,
+    Equal,
+    Greater,
 }
 
 // Full name: FakeTrait

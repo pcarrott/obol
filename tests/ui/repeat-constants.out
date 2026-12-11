@@ -4,9 +4,9 @@
 struct () {}
 
 struct (_, _, _)::<[u16; 2usize], [u8; 3usize], [i64; 1usize]> {
-  _0: [u16; 2usize],
-  _1: [u8; 3usize],
-  _2: [i64; 1usize],
+    _0: [u16; 2usize],
+    _1: [u8; 3usize],
+    _2: [i64; 1usize],
 }
 
 // Full name: test_crate::ZEROS

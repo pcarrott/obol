@@ -4,26 +4,26 @@
 struct () {}
 
 struct (_, _)::<u8, bool> {
-  _0: u8,
-  _1: bool,
+    _0: u8,
+    _1: bool,
 }
 
 // Full name: test_crate::Struct::<bool>
 struct Struct::<bool> {
-  _0: bool,
+    _0: bool,
 }
 
 // Full name: alloc::string::String
 #[lang_item(String)]
 pub struct String {
-  vec: Vec::<u8, Global>,
+    vec: Vec::<u8, Global>,
 }
 
 // Full name: alloc::vec::Vec::<u8, Global>
 #[diagnostic_item("Vec")]
 pub struct Vec::<u8, Global> {
-  buf: RawVec::<u8, Global>,
-  len: usize,
+    buf: RawVec::<u8, Global>,
+    len: usize,
 }
 
 // Full name: alloc::alloc::Global
@@ -32,15 +32,15 @@ pub struct Global {}
 
 // Full name: alloc::raw_vec::RawVec::<u8, Global>
 struct RawVec::<u8, Global> {
-  inner: RawVecInner::<Global>,
-  _marker: PhantomData::<u8>,
+    inner: RawVecInner::<Global>,
+    _marker: PhantomData::<u8>,
 }
 
 // Full name: alloc::raw_vec::RawVecInner::<Global>
 struct RawVecInner::<Global> {
-  ptr: NonNull::<u8>,
-  cap: UsizeNoHighBit,
-  alloc: Global,
+    ptr: NonNull::<u8>,
+    cap: UsizeNoHighBit,
+    alloc: Global,
 }
 
 // Full name: core::marker::PhantomData::<u8>
@@ -51,12 +51,12 @@ pub struct PhantomData::<u8> {}
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
-  pointer: *const u8 is !null,
+    pointer: *const u8 is !null,
 }
 
 // Full name: core::num::niche_types::UsizeNoHighBit
 pub struct UsizeNoHighBit {
-  _0: usize is 0usize..=9223372036854775807usize,
+    _0: usize is 0usize..=9223372036854775807usize,
 }
 
 // Full name: FakeTrait

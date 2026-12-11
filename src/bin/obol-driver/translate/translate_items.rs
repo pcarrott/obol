@@ -42,14 +42,11 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                 if let Some(trans_id) = trans_id
                     && let Some(n) = ctx.translated.item_names.get(&trans_id)
                 {
-                    let safe_name = Name {
-                        name: n
-                            .name
-                            .iter()
-                            .filter(|e| !matches!(e, PathElem::Instantiated(_)))
-                            .cloned()
-                            .collect(),
-                    };
+                    let safe_name: Name = n
+                        .elems()
+                        .filter(|e| !matches!(e, PathElem::Instantiated(_)))
+                        .cloned()
+                        .collect();
                     ctx.translated.item_names.insert(trans_id, safe_name);
                 }
             };
@@ -89,8 +86,8 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
             self.translated
                 .item_names
                 .entry(trans_id)
-                .or_insert_with(|| Name {
-                    name: vec![PathElem::Ident(def_id.name().into(), Disambiguator::ZERO)],
+                .or_insert_with(|| {
+                    Name::from_iter([PathElem::Ident(def_id.name().into(), Disambiguator::ZERO)])
                 });
         }
 
@@ -212,9 +209,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
     }
 
     pub fn translate_fake_dyn_trait(&mut self) {
-        let fake_name = Name {
-            name: vec![PathElem::Ident("FakeTrait".into(), Disambiguator::ZERO)],
-        };
+        let fake_name = Name::from_iter([PathElem::Ident("FakeTrait".into(), Disambiguator::ZERO)]);
         self.translated
             .item_names
             .insert(ItemId::TraitDecl(TraitDeclId::ZERO), fake_name.clone());

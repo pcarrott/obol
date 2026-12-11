@@ -5,18 +5,18 @@ struct () {}
 
 // Full name: test_crate::Foo
 enum Foo {
-  A,
-  B { _0: usize },
+    A,
+    B { _0: usize },
 }
 
 // Full name: test_crate::Bar::<'_>
 struct Bar::<'_> {
-  r: &'_ i32,
+    r: &'_ i32,
 }
 
 // Full name: test_crate::Bar::<'_>
 struct Bar::<'_> {
-  r: &'_ i32,
+    r: &'_ i32,
 }
 
 // Full name: FakeTrait

@@ -4,8 +4,8 @@
 struct () {}
 
 struct (_, _)::<u8, bool> {
-  _0: u8,
-  _1: bool,
+    _0: u8,
+    _1: bool,
 }
 
 // Full name: FakeTrait

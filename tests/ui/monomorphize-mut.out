@@ -5,47 +5,47 @@ struct () {}
 
 // Full name: test_crate::Foo3::<&'_ mut u32>
 struct Foo3::<&'_ mut u32> {
-  _0: Foo2::<&'_ mut u32>,
+    _0: Foo2::<&'_ mut u32>,
 }
 
 // Full name: test_crate::List::<&'_ mut u32>
 enum List::<&'_ mut u32> {
-  Nil,
-  Cons { _0: ListNode::<&'_ mut u32> },
+    Nil,
+    Cons { _0: ListNode::<&'_ mut u32> },
 }
 
 // Full name: test_crate::ArrayWrapper::<&'_ mut u32, 1usize>
 struct ArrayWrapper::<&'_ mut u32, 1usize> {
-  _0: [&'_ mut u32; 1usize],
+    _0: [&'_ mut u32; 1usize],
 }
 
 // Full name: test_crate::ArrayWrapper::<&'_ mut u32, 2usize>
 struct ArrayWrapper::<&'_ mut u32, 2usize> {
-  _0: [&'_ mut u32; 2usize],
+    _0: [&'_ mut u32; 2usize],
 }
 
 // Full name: test_crate::Foo2::<&'_ mut u32>
 struct Foo2::<&'_ mut u32> {
-  _0: Foo1::<&'_ mut u32>,
+    _0: Foo1::<&'_ mut u32>,
 }
 
 // Full name: test_crate::ListNode::<&'_ mut u32>
 struct ListNode::<&'_ mut u32> {
-  val: &'_ mut u32,
-  next: Box::<List::<&'_ mut u32>, Global>,
+    val: &'_ mut u32,
+    next: Box::<List::<&'_ mut u32>, Global>,
 }
 
 // Full name: test_crate::Foo1::<&'_ mut u32>
 struct Foo1::<&'_ mut u32> {
-  _0: &'_ mut u32,
+    _0: &'_ mut u32,
 }
 
 // Full name: alloc::boxed::Box::<List::<&'_ mut u32>, Global>
 #[fundamental]
 #[lang_item(OwnedBox)]
 pub struct Box::<List::<&'_ mut u32>, Global> {
-  _0: BoxRaw::<List::<&'_ mut u32>>,
-  _1: Global,
+    _0: BoxRaw::<List::<&'_ mut u32>>,
+    _1: Global,
 }
 
 // Full name: alloc::alloc::Global
@@ -54,15 +54,15 @@ pub struct Global {}
 
 // Full name: alloc::boxed::BoxRaw::<List::<&'_ mut u32>>
 struct BoxRaw::<List::<&'_ mut u32>> {
-  pointer: NonNull::<List::<&'_ mut u32>>,
-  _marker: PhantomData::<List::<&'_ mut u32>>,
+    pointer: NonNull::<List::<&'_ mut u32>>,
+    _marker: PhantomData::<List::<&'_ mut u32>>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<List::<&'_ mut u32>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<List::<&'_ mut u32>> {
-  pointer: *const List::<&'_ mut u32> is !null,
+    pointer: *const List::<&'_ mut u32> is !null,
 }
 
 // Full name: core::marker::PhantomData::<List::<&'_ mut u32>>

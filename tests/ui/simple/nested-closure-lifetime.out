@@ -4,102 +4,102 @@
 struct () {}
 
 struct test_crate::foo::{closure}::{closure}::{closure} {
-  upvar_0: &'_ i32,
+    upvar_0: &'_ i32,
 }
 
 struct (_, _)::<&'_ &'_ i32, &'_ &'_ i32> {
-  _0: &'_ &'_ i32,
-  _1: &'_ &'_ i32,
+    _0: &'_ &'_ i32,
+    _1: &'_ &'_ i32,
 }
 
 // Full name: core::panicking::AssertKind
 pub enum AssertKind {
-  Eq,
-  Ne,
-  Match,
+    Eq,
+    Ne,
+    Match,
 }
 
 // Full name: core::option::Option::<Arguments::<'_>>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<Arguments::<'_>> {
-  None,
-  Some { _0: Arguments::<'_> },
+    None,
+    Some { _0: Arguments::<'_> },
 }
 
 // Full name: core::mem::maybe_uninit::MaybeUninit::<[u8; 8usize]>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<[u8; 8usize]> {
-  uninit: (),
-  value: ManuallyDrop::<[u8; 8usize]>,
+    uninit: (),
+    value: ManuallyDrop::<[u8; 8usize]>,
 }
 
 struct test_crate::foo::{closure}::{closure} {
-  upvar_0: &'_ i32,
+    upvar_0: &'_ i32,
 }
 
 struct (_,)::<&'_ i32> {
-  _0: &'_ i32,
+    _0: &'_ i32,
 }
 
 // Full name: core::fmt::Arguments::<'_>
 #[lang_item(FormatArguments)]
 pub struct Arguments::<'_> {
-  template: NonNull::<u8>,
-  args: NonNull::<Argument::<'_>>,
+    template: NonNull::<u8>,
+    args: NonNull::<Argument::<'_>>,
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 8usize]>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<[u8; 8usize]> {
-  value: [u8; 8usize],
+    value: [u8; 8usize],
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
-  pointer: *const u8 is !null,
+    pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
-  pointer: *const Argument::<'_> is !null,
+    pointer: *const Argument::<'_> is !null,
 }
 
 // Full name: core::fmt::rt::Argument::<'_>
 #[lang_item(FormatArgument)]
 pub struct Argument::<'_> {
-  ty: ArgumentType::<'_>,
+    ty: ArgumentType::<'_>,
 }
 
 // Full name: core::fmt::rt::ArgumentType::<'_>
 enum ArgumentType::<'_> {
-  Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>, _lifetime: PhantomData::<&'_ ()> },
-  Count { _0: u16 },
+    Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>, _lifetime: PhantomData::<&'_ ()> },
+    Count { _0: u16 },
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
-  pointer: *const () is !null,
+    pointer: *const () is !null,
 }
 
 // Full name: core::fmt::Formatter::<'_>
 #[diagnostic_item("Formatter")]
 pub struct Formatter::<'_> {
-  options: FormattingOptions,
-  buf: &'_ mut (dyn Write),
+    options: FormattingOptions,
+    buf: &'_ mut (dyn Write),
 }
 
 // Full name: core::result::Result::<(), Error>
 #[diagnostic_item("Result")]
 pub enum Result::<(), Error> {
-  Ok { _0: () },
-  Err { _0: Error },
+    Ok { _0: () },
+    Err { _0: Error },
 }
 
 // Full name: core::marker::PhantomData::<&'_ ()>
@@ -108,9 +108,9 @@ pub struct PhantomData::<&'_ ()> {}
 
 // Full name: core::fmt::FormattingOptions
 pub struct FormattingOptions {
-  flags: u32,
-  width: u16,
-  precision: u16,
+    flags: u32,
+    width: u16,
+    precision: u16,
 }
 
 // Full name: core::fmt::Error

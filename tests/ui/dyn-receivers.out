@@ -7,66 +7,66 @@ struct () {}
 #[fundamental]
 #[lang_item(OwnedBox)]
 pub struct Box::<(dyn T), Global> {
-  _0: BoxRaw::<(dyn T)>,
-  _1: Global,
+    _0: BoxRaw::<(dyn T)>,
+    _1: Global,
 }
 
 // Full name: alloc::rcs::rc::Rc::<(dyn T), Global>
 #[diagnostic_item("Rc")]
 pub struct Rc::<(dyn T), Global> {
-  ptr: NonNull::<RcInner::<(dyn T)>>,
-  phantom: PhantomData::<RcInner::<(dyn T)>>,
-  alloc: Global,
+    ptr: NonNull::<RcInner::<(dyn T)>>,
+    phantom: PhantomData::<RcInner::<(dyn T)>>,
+    alloc: Global,
 }
 
 // Full name: core::ptr::non_null::NonNull::<RcInner::<(dyn T)>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<RcInner::<(dyn T)>> {
-  pointer: *const RcInner::<(dyn T)> is !null,
+    pointer: *const RcInner::<(dyn T)> is !null,
 }
 
 // Full name: alloc::rcs::rc::RcInner::<(dyn T)>
 struct RcInner::<(dyn T)> {
-  strong: Cell::<usize>,
-  weak: Cell::<usize>,
-  value: (dyn T),
+    strong: Cell::<usize>,
+    weak: Cell::<usize>,
+    value: (dyn T),
 }
 
 // Full name: alloc::rcs::arc::Arc::<(dyn T), Global>
 #[diagnostic_item("Arc")]
 pub struct Arc::<(dyn T), Global> {
-  ptr: NonNull::<ArcInner::<(dyn T)>>,
-  phantom: PhantomData::<ArcInner::<(dyn T)>>,
-  alloc: Global,
+    ptr: NonNull::<ArcInner::<(dyn T)>>,
+    phantom: PhantomData::<ArcInner::<(dyn T)>>,
+    alloc: Global,
 }
 
 // Full name: core::ptr::non_null::NonNull::<ArcInner::<(dyn T)>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<ArcInner::<(dyn T)>> {
-  pointer: *const ArcInner::<(dyn T)> is !null,
+    pointer: *const ArcInner::<(dyn T)> is !null,
 }
 
 // Full name: alloc::rcs::arc::ArcInner::<(dyn T)>
 struct ArcInner::<(dyn T)> {
-  strong: Atomic::<usize>,
-  weak: Atomic::<usize>,
-  data: (dyn T),
+    strong: Atomic::<usize>,
+    weak: Atomic::<usize>,
+    data: (dyn T),
 }
 
 // Full name: core::pin::Pin::<&'_ mut (dyn T)>
 #[fundamental]
 #[lang_item(Pin)]
 pub struct Pin::<&'_ mut (dyn T)> {
-  pointer: &'_ mut (dyn T),
+    pointer: &'_ mut (dyn T),
 }
 
 // Full name: core::pin::Pin::<Box::<(dyn T), Global>>
 #[fundamental]
 #[lang_item(Pin)]
 pub struct Pin::<Box::<(dyn T), Global>> {
-  pointer: Box::<(dyn T), Global>,
+    pointer: Box::<(dyn T), Global>,
 }
 
 // Full name: alloc::alloc::Global
@@ -75,8 +75,8 @@ pub struct Global {}
 
 // Full name: alloc::boxed::BoxRaw::<(dyn T)>
 struct BoxRaw::<(dyn T)> {
-  pointer: NonNull::<(dyn T)>,
-  _marker: PhantomData::<(dyn T)>,
+    pointer: NonNull::<(dyn T)>,
+    _marker: PhantomData::<(dyn T)>,
 }
 
 // Full name: core::marker::PhantomData::<RcInner::<(dyn T)>>
@@ -86,7 +86,7 @@ pub struct PhantomData::<RcInner::<(dyn T)>> {}
 // Full name: core::cell::Cell::<usize>
 #[diagnostic_item("Cell")]
 pub struct Cell::<usize> {
-  value: UnsafeCell::<usize>,
+    value: UnsafeCell::<usize>,
 }
 
 // Full name: core::marker::PhantomData::<ArcInner::<(dyn T)>>
@@ -96,14 +96,14 @@ pub struct PhantomData::<ArcInner::<(dyn T)>> {}
 // Full name: core::sync::atomic::Atomic::<usize>
 #[diagnostic_item("Atomic")]
 pub struct Atomic::<usize> {
-  v: UnsafeCell::<Align8::<usize>>,
+    v: UnsafeCell::<Align8::<usize>>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<(dyn T)>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<(dyn T)> {
-  pointer: *const (dyn T) is !null,
+    pointer: *const (dyn T) is !null,
 }
 
 // Full name: core::marker::PhantomData::<(dyn T)>
@@ -113,18 +113,18 @@ pub struct PhantomData::<(dyn T)> {}
 // Full name: core::cell::UnsafeCell::<usize>
 #[lang_item(UnsafeCell)]
 pub struct UnsafeCell::<usize> {
-  value: usize,
+    value: usize,
 }
 
 // Full name: core::cell::UnsafeCell::<Align8::<usize>>
 #[lang_item(UnsafeCell)]
 pub struct UnsafeCell::<Align8::<usize>> {
-  value: Align8::<usize>,
+    value: Align8::<usize>,
 }
 
 // Full name: core::sync::atomic::private::Align8::<usize>
 pub struct Align8::<usize> {
-  _0: usize,
+    _0: usize,
 }
 
 // Full name: FakeTrait

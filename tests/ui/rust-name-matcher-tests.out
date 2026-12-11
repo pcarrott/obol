@@ -5,16 +5,16 @@ struct () {}
 
 // Full name: test_crate::Generic::<i32>
 struct Generic::<i32> {
-  value: i32,
+    value: i32,
 }
 
 // Full name: test_crate::Generic::<&'_ str>
 struct Generic::<&'_ str> {
-  value: &'_ str,
+    value: &'_ str,
 }
 
 struct str {
-  _0: [u8],
+    _0: [u8],
 }
 
 // Full name: anon_const_0

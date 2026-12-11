@@ -138,6 +138,23 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
         let value = ConstantExpr::new(ConstantExprKind::Array(entries), ty.clone());
         let self_ty = self.translate_ty(span, from_ty)?;
         let trait_ref = self.translate_principal_ref(span, from_ty, &principal)?;
+        // The `dyn` type of the vtable, as `translate_dyn_ty` translates it: the principal trait
+        // applied to the `dyn` type variable, or `FakeTrait` without principal trait.
+        let dyn_ty = Self::dyn_predicate(match principal {
+            Some(_) => {
+                let mut generics = trait_ref.generics.clone();
+                let dyn_self =
+                    TyKind::TypeVar(DeBruijnVar::bound(DeBruijnId::zero(), TypeVarId::ZERO));
+                generics.types = std::iter::once(dyn_self.into_ty())
+                    .chain(generics.types.into_iter().skip(1))
+                    .collect();
+                TraitDeclRef {
+                    id: trait_ref.id,
+                    generics,
+                }
+            }
+            None => self.dummy_trait_decl_ref(),
+        });
         let impl_ref = TraitImplRef {
             id: self.register_vtable_impl(span, from_ty, principal),
             generics: Box::new(GenericArgs::empty()),
@@ -152,6 +169,7 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
             global_kind: GlobalKind::VTable,
             src: GlobalSource::VTableInstance {
                 self_ty,
+                dyn_ty,
                 trait_ref,
                 impl_ref: Some(impl_ref),
             },

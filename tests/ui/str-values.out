@@ -4,13 +4,13 @@
 struct () {}
 
 struct str {
-  _0: [u8],
+    _0: [u8],
 }
 
 // Full name: test_crate::Wrap::<str>
 struct Wrap::<str> {
-  _0: u8,
-  _1: str,
+    _0: u8,
+    _1: str,
 }
 
 // Full name: anon_const_0

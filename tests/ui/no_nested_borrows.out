@@ -5,128 +5,128 @@ struct () {}
 
 // Full name: test_crate::Tuple::<u32, u32>
 pub struct Tuple::<u32, u32> {
-  _0: u32,
-  _1: u32,
+    _0: u32,
+    _1: u32,
 }
 
 // Full name: test_crate::Tuple::<u32, u64>
 pub struct Tuple::<u32, u64> {
-  _0: u32,
-  _1: u64,
+    _0: u32,
+    _1: u64,
 }
 
 // Full name: test_crate::Pair::<u32, u64>
 pub struct Pair::<u32, u64> {
-  x: u32,
-  y: u64,
+    x: u32,
+    y: u64,
 }
 
 struct (_, _)::<u32, bool> {
-  _0: u32,
-  _1: bool,
+    _0: u32,
+    _1: bool,
 }
 
 // Full name: test_crate::Pair::<u32, u32>
 pub struct Pair::<u32, u32> {
-  x: u32,
-  y: u32,
+    x: u32,
+    y: u32,
 }
 
 // Full name: test_crate::Sum::<u32, bool>
 pub enum Sum::<u32, bool> {
-  Left { _0: u32 },
-  Right { _0: bool },
+    Left { _0: u32 },
+    Right { _0: bool },
 }
 
 // Full name: test_crate::One::<u64>
 pub enum One::<u64> {
-  One { _0: u64 },
+    One { _0: u64 },
 }
 
 // Full name: test_crate::EmptyEnum
 pub enum EmptyEnum {
-  Empty,
+    Empty,
 }
 
 // Full name: test_crate::Enum
 pub enum Enum {
-  Variant1,
-  Variant2,
+    Variant1,
+    Variant2,
 }
 
 // Full name: test_crate::List::<i32>
 pub enum List::<i32> {
-  Cons { _0: i32, _1: Box::<List::<i32>, Global> },
-  Nil,
+    Cons { _0: i32, _1: Box::<List::<i32>, Global> },
+    Nil,
 }
 
 // Full name: alloc::boxed::Box::<List::<i32>, Global>
 #[fundamental]
 #[lang_item(OwnedBox)]
 pub struct Box::<List::<i32>, Global> {
-  _0: BoxRaw::<List::<i32>>,
-  _1: Global,
+    _0: BoxRaw::<List::<i32>>,
+    _1: Global,
 }
 
 // Full name: alloc::boxed::Box::<i32, Global>
 #[fundamental]
 #[lang_item(OwnedBox)]
 pub struct Box::<i32, Global> {
-  _0: BoxRaw::<i32>,
-  _1: Global,
+    _0: BoxRaw::<i32>,
+    _1: Global,
 }
 
 struct str {
-  _0: [u8],
+    _0: [u8],
 }
 
 // Full name: test_crate::StructWithTuple::<u32, u32>
 pub struct StructWithTuple::<u32, u32> {
-  p: (u32, u32),
+    p: (u32, u32),
 }
 
 struct (_, _)::<u32, u32> {
-  _0: u32,
-  _1: u32,
+    _0: u32,
+    _1: u32,
 }
 
 // Full name: test_crate::StructWithTuple::<i16, i16>
 pub struct StructWithTuple::<i16, i16> {
-  p: (i16, i16),
+    p: (i16, i16),
 }
 
 struct (_, _)::<i16, i16> {
-  _0: i16,
-  _1: i16,
+    _0: i16,
+    _1: i16,
 }
 
 // Full name: test_crate::StructWithTuple::<u64, i64>
 pub struct StructWithTuple::<u64, i64> {
-  p: (u64, i64),
+    p: (u64, i64),
 }
 
 struct (_, _)::<u64, i64> {
-  _0: u64,
-  _1: i64,
+    _0: u64,
+    _1: i64,
 }
 
 // Full name: test_crate::StructWithPair::<u32, u32>
 pub struct StructWithPair::<u32, u32> {
-  p: Pair::<u32, u32>,
+    p: Pair::<u32, u32>,
 }
 
 // Full name: core::fmt::Arguments::<'_>
 #[lang_item(FormatArguments)]
 pub struct Arguments::<'_> {
-  template: NonNull::<u8>,
-  args: NonNull::<Argument::<'_>>,
+    template: NonNull::<u8>,
+    args: NonNull::<Argument::<'_>>,
 }
 
 // Full name: core::alloc::layout::Layout
 #[lang_item(AllocLayout)]
 pub struct Layout {
-  size: usize,
-  align: Alignment,
+    size: usize,
+    align: Alignment,
 }
 
 // Full name: alloc::alloc::Global
@@ -135,86 +135,86 @@ pub struct Global {}
 
 // Full name: alloc::boxed::BoxRaw::<i32>
 struct BoxRaw::<i32> {
-  pointer: NonNull::<i32>,
-  _marker: PhantomData::<i32>,
+    pointer: NonNull::<i32>,
+    _marker: PhantomData::<i32>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<i32>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<i32> {
-  pointer: *const i32 is !null,
+    pointer: *const i32 is !null,
 }
 
 // Full name: core::fmt::Arguments::<'_>
 #[lang_item(FormatArguments)]
 pub struct Arguments::<'_> {
-  template: NonNull::<u8>,
-  args: NonNull::<Argument::<'_>>,
+    template: NonNull::<u8>,
+    args: NonNull::<Argument::<'_>>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
-  pointer: *const u8 is !null,
+    pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
-  pointer: *const Argument::<'_> is !null,
+    pointer: *const Argument::<'_> is !null,
 }
 
 // Full name: core::panic::panic_info::PanicInfo::<'_>
 #[lang_item(PanicInfo)]
 pub struct PanicInfo::<'_> {
-  message: &'_ Arguments::<'_>,
-  location: &'_ Location::<'_>,
-  can_unwind: bool,
-  force_no_backtrace: bool,
+    message: &'_ Arguments::<'_>,
+    location: &'_ Location::<'_>,
+    can_unwind: bool,
+    force_no_backtrace: bool,
 }
 
 // Full name: core::panic::location::Location::<'_>
 #[lang_item(PanicLocation)]
 pub struct Location::<'_> {
-  filename: NonNull::<str>,
-  line: u32,
-  col: u32,
-  _filename: PhantomData::<&'_ str>,
+    filename: NonNull::<str>,
+    line: u32,
+    col: u32,
+    _filename: PhantomData::<&'_ str>,
 }
 
 // Full name: core::result::Result::<NonNull::<[u8]>, AllocError>
 #[diagnostic_item("Result")]
 pub enum Result::<NonNull::<[u8]>, AllocError> {
-  Ok { _0: NonNull::<[u8]> },
-  Err { _0: AllocError },
+    Ok { _0: NonNull::<[u8]> },
+    Err { _0: AllocError },
 }
 
 // Full name: core::ptr::non_null::NonNull::<[u8]>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<[u8]> {
-  pointer: *const [u8] is !null,
+    pointer: *const [u8] is !null,
 }
 
 // Full name: core::mem::alignment::Alignment
 pub struct Alignment {
-  _inner_repr_trick: AlignmentEnum,
+    _inner_repr_trick: AlignmentEnum,
 }
 
 // Full name: alloc::boxed::BoxRaw::<List::<i32>>
 struct BoxRaw::<List::<i32>> {
-  pointer: NonNull::<List::<i32>>,
-  _marker: PhantomData::<List::<i32>>,
+    pointer: NonNull::<List::<i32>>,
+    _marker: PhantomData::<List::<i32>>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<List::<i32>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<List::<i32>> {
-  pointer: *const List::<i32> is !null,
+    pointer: *const List::<i32> is !null,
 }
 
 // Full name: core::marker::PhantomData::<i32>
@@ -224,48 +224,48 @@ pub struct PhantomData::<i32> {}
 // Full name: core::panic::location::Location::<'_>
 #[lang_item(PanicLocation)]
 pub struct Location::<'_> {
-  filename: NonNull::<str>,
-  line: u32,
-  col: u32,
-  _filename: PhantomData::<&'_ str>,
+    filename: NonNull::<str>,
+    line: u32,
+    col: u32,
+    _filename: PhantomData::<&'_ str>,
 }
 
 // Full name: core::panic::panic_info::PanicInfo::<'_>
 #[lang_item(PanicInfo)]
 pub struct PanicInfo::<'_> {
-  message: &'_ Arguments::<'_>,
-  location: &'_ Location::<'_>,
-  can_unwind: bool,
-  force_no_backtrace: bool,
+    message: &'_ Arguments::<'_>,
+    location: &'_ Location::<'_>,
+    can_unwind: bool,
+    force_no_backtrace: bool,
 }
 
 // Full name: core::ops::control_flow::ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>
 #[diagnostic_item("ControlFlow")]
 pub enum ControlFlow::<Result::<!, AllocError>, NonNull::<u8>> {
-  Continue { _0: NonNull::<u8> },
-  Break { _0: Result::<!, AllocError> },
+    Continue { _0: NonNull::<u8> },
+    Break { _0: Result::<!, AllocError> },
 }
 
 // Full name: core::result::Result::<NonNull::<u8>, AllocError>
 #[diagnostic_item("Result")]
 pub enum Result::<NonNull::<u8>, AllocError> {
-  Ok { _0: NonNull::<u8> },
-  Err { _0: AllocError },
+    Ok { _0: NonNull::<u8> },
+    Err { _0: AllocError },
 }
 
 // Full name: core::option::Option::<NonNull::<u8>>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<NonNull::<u8>> {
-  None,
-  Some { _0: NonNull::<u8> },
+    None,
+    Some { _0: NonNull::<u8> },
 }
 
 // Full name: core::alloc::AllocError
 pub struct AllocError {}
 
 struct (_,)::<Layout> {
-  _0: Layout,
+    _0: Layout,
 }
 
 // Full name: core::marker::PhantomData::<List::<i32>>
@@ -273,21 +273,21 @@ struct (_,)::<Layout> {
 pub struct PhantomData::<List::<i32>> {}
 
 struct (_, _)::<Arguments::<'_>, bool> {
-  _0: Arguments::<'_>,
-  _1: bool,
+    _0: Arguments::<'_>,
+    _1: bool,
 }
 
 // Full name: core::fmt::rt::Argument::<'_>
 #[lang_item(FormatArgument)]
 pub struct Argument::<'_> {
-  ty: ArgumentType::<'_>,
+    ty: ArgumentType::<'_>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
-  pointer: *const str is !null,
+    pointer: *const str is !null,
 }
 
 // Full name: core::marker::PhantomData::<&'_ str>
@@ -296,104 +296,104 @@ pub struct PhantomData::<&'_ str> {}
 
 // Full name: core::mem::alignment::AlignmentEnum
 enum AlignmentEnum {
-  _Align1Shl0,
-  _Align1Shl1,
-  _Align1Shl2,
-  _Align1Shl3,
-  _Align1Shl4,
-  _Align1Shl5,
-  _Align1Shl6,
-  _Align1Shl7,
-  _Align1Shl8,
-  _Align1Shl9,
-  _Align1Shl10,
-  _Align1Shl11,
-  _Align1Shl12,
-  _Align1Shl13,
-  _Align1Shl14,
-  _Align1Shl15,
-  _Align1Shl16,
-  _Align1Shl17,
-  _Align1Shl18,
-  _Align1Shl19,
-  _Align1Shl20,
-  _Align1Shl21,
-  _Align1Shl22,
-  _Align1Shl23,
-  _Align1Shl24,
-  _Align1Shl25,
-  _Align1Shl26,
-  _Align1Shl27,
-  _Align1Shl28,
-  _Align1Shl29,
-  _Align1Shl30,
-  _Align1Shl31,
-  _Align1Shl32,
-  _Align1Shl33,
-  _Align1Shl34,
-  _Align1Shl35,
-  _Align1Shl36,
-  _Align1Shl37,
-  _Align1Shl38,
-  _Align1Shl39,
-  _Align1Shl40,
-  _Align1Shl41,
-  _Align1Shl42,
-  _Align1Shl43,
-  _Align1Shl44,
-  _Align1Shl45,
-  _Align1Shl46,
-  _Align1Shl47,
-  _Align1Shl48,
-  _Align1Shl49,
-  _Align1Shl50,
-  _Align1Shl51,
-  _Align1Shl52,
-  _Align1Shl53,
-  _Align1Shl54,
-  _Align1Shl55,
-  _Align1Shl56,
-  _Align1Shl57,
-  _Align1Shl58,
-  _Align1Shl59,
-  _Align1Shl60,
-  _Align1Shl61,
-  _Align1Shl62,
-  _Align1Shl63,
+    _Align1Shl0,
+    _Align1Shl1,
+    _Align1Shl2,
+    _Align1Shl3,
+    _Align1Shl4,
+    _Align1Shl5,
+    _Align1Shl6,
+    _Align1Shl7,
+    _Align1Shl8,
+    _Align1Shl9,
+    _Align1Shl10,
+    _Align1Shl11,
+    _Align1Shl12,
+    _Align1Shl13,
+    _Align1Shl14,
+    _Align1Shl15,
+    _Align1Shl16,
+    _Align1Shl17,
+    _Align1Shl18,
+    _Align1Shl19,
+    _Align1Shl20,
+    _Align1Shl21,
+    _Align1Shl22,
+    _Align1Shl23,
+    _Align1Shl24,
+    _Align1Shl25,
+    _Align1Shl26,
+    _Align1Shl27,
+    _Align1Shl28,
+    _Align1Shl29,
+    _Align1Shl30,
+    _Align1Shl31,
+    _Align1Shl32,
+    _Align1Shl33,
+    _Align1Shl34,
+    _Align1Shl35,
+    _Align1Shl36,
+    _Align1Shl37,
+    _Align1Shl38,
+    _Align1Shl39,
+    _Align1Shl40,
+    _Align1Shl41,
+    _Align1Shl42,
+    _Align1Shl43,
+    _Align1Shl44,
+    _Align1Shl45,
+    _Align1Shl46,
+    _Align1Shl47,
+    _Align1Shl48,
+    _Align1Shl49,
+    _Align1Shl50,
+    _Align1Shl51,
+    _Align1Shl52,
+    _Align1Shl53,
+    _Align1Shl54,
+    _Align1Shl55,
+    _Align1Shl56,
+    _Align1Shl57,
+    _Align1Shl58,
+    _Align1Shl59,
+    _Align1Shl60,
+    _Align1Shl61,
+    _Align1Shl62,
+    _Align1Shl63,
 }
 
 // Full name: core::result::Result::<!, AllocError>
 #[diagnostic_item("Result")]
 pub enum Result::<!, AllocError> {
-  Ok { _0: ! },
-  Err { _0: AllocError },
+    Ok { _0: ! },
+    Err { _0: AllocError },
 }
 
 // Full name: core::fmt::rt::ArgumentType::<'_>
 enum ArgumentType::<'_> {
-  Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>, _lifetime: PhantomData::<&'_ ()> },
-  Count { _0: u16 },
+    Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>, _lifetime: PhantomData::<&'_ ()> },
+    Count { _0: u16 },
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
-  pointer: *const () is !null,
+    pointer: *const () is !null,
 }
 
 // Full name: core::fmt::Formatter::<'_>
 #[diagnostic_item("Formatter")]
 pub struct Formatter::<'_> {
-  options: FormattingOptions,
-  buf: &'_ mut (dyn Write),
+    options: FormattingOptions,
+    buf: &'_ mut (dyn Write),
 }
 
 // Full name: core::result::Result::<(), Error>
 #[diagnostic_item("Result")]
 pub enum Result::<(), Error> {
-  Ok { _0: () },
-  Err { _0: Error },
+    Ok { _0: () },
+    Err { _0: Error },
 }
 
 // Full name: core::marker::PhantomData::<&'_ ()>
@@ -405,9 +405,9 @@ pub struct Error {}
 
 // Full name: core::fmt::FormattingOptions
 pub struct FormattingOptions {
-  flags: u32,
-  width: u16,
-  precision: u16,
+    flags: u32,
+    width: u16,
+    precision: u16,
 }
 
 // Full name: anon_const_0

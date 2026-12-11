@@ -8,78 +8,78 @@ struct test_crate::map::{closure}::{closure} {}
 // Full name: core::ops::range::Range::<u8>
 #[lang_item(Range)]
 pub struct Range::<u8> {
-  start: u8,
-  end: u8,
+    start: u8,
+    end: u8,
 }
 
 // Full name: core::option::Option::<u8>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<u8> {
-  None,
-  Some { _0: u8 },
+    None,
+    Some { _0: u8 },
 }
 
 struct (_, _)::<&'_ usize, &'_ usize> {
-  _0: &'_ usize,
-  _1: &'_ usize,
+    _0: &'_ usize,
+    _1: &'_ usize,
 }
 
 // Full name: core::panicking::AssertKind
 pub enum AssertKind {
-  Eq,
-  Ne,
-  Match,
+    Eq,
+    Ne,
+    Match,
 }
 
 // Full name: core::option::Option::<Arguments::<'_>>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<Arguments::<'_>> {
-  None,
-  Some { _0: Arguments::<'_> },
+    None,
+    Some { _0: Arguments::<'_> },
 }
 
 // Full name: core::ops::try_trait::NeverShortCircuit::<[i32; 256usize]>
 struct NeverShortCircuit::<[i32; 256usize]> {
-  _0: [i32; 256usize],
+    _0: [i32; 256usize],
 }
 
 struct core::ops::try_trait::{NeverShortCircuit::<_>}::wrap_mut_1::{closure}::{closure} {
-  upvar_0: test_crate::map::{closure}::{closure},
+    upvar_0: test_crate::map::{closure}::{closure},
 }
 
 // Full name: core::ops::try_trait::NeverShortCircuit::<i32>
 struct NeverShortCircuit::<i32> {
-  _0: i32,
+    _0: i32,
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<[i32; 256usize]>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<[i32; 256usize]> {
-  value: [i32; 256usize],
+    value: [i32; 256usize],
 }
 
 // Full name: core::array::drain::Drain::<'_, '_, i32, core::ops::try_trait::{NeverShortCircuit::<_>}::wrap_mut_1::{closure}::{closure}>
 struct Drain::<'_, '_, i32, core::ops::try_trait::{NeverShortCircuit::<_>}::wrap_mut_1::{closure}::{closure}> {
-  ptr: NonNull::<i32>,
-  end_or_len: *mut i32,
-  f: &'_ mut core::ops::try_trait::{NeverShortCircuit::<_>}::wrap_mut_1::{closure}::{closure},
-  l: PhantomData::<&'_ mut [i32]>,
+    ptr: NonNull::<i32>,
+    end_or_len: *mut i32,
+    f: &'_ mut core::ops::try_trait::{NeverShortCircuit::<_>}::wrap_mut_1::{closure}::{closure},
+    l: PhantomData::<&'_ mut [i32]>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<i32>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<i32> {
-  pointer: *const i32 is !null,
+    pointer: *const i32 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<ManuallyDrop::<[i32; 256usize]>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<ManuallyDrop::<[i32; 256usize]>> {
-  pointer: *const ManuallyDrop::<[i32; 256usize]> is !null,
+    pointer: *const ManuallyDrop::<[i32; 256usize]> is !null,
 }
 
 // Full name: core::marker::PhantomData::<&'_ mut [i32]>
@@ -89,15 +89,15 @@ pub struct PhantomData::<&'_ mut [i32]> {}
 // Full name: core::mem::maybe_uninit::MaybeUninit::<i32>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<i32> {
-  uninit: (),
-  value: ManuallyDrop::<i32>,
+    uninit: (),
+    value: ManuallyDrop::<i32>,
 }
 
 // Full name: core::ops::control_flow::ControlFlow::<NeverShortCircuitResidual, ()>
 #[diagnostic_item("ControlFlow")]
 pub enum ControlFlow::<NeverShortCircuitResidual, ()> {
-  Continue { _0: () },
-  Break { _0: NeverShortCircuitResidual },
+    Continue { _0: () },
+    Break { _0: NeverShortCircuitResidual },
 }
 
 // Full name: core::ops::try_trait::NeverShortCircuitResidual
@@ -106,120 +106,120 @@ enum NeverShortCircuitResidual {
 
 // Full name: core::array::Guard::<'_, i32>
 struct Guard::<'_, i32> {
-  array_mut: &'_ mut [MaybeUninit::<i32>],
-  initialized: usize,
+    array_mut: &'_ mut [MaybeUninit::<i32>],
+    initialized: usize,
 }
 
 // Full name: core::ops::control_flow::ControlFlow::<ControlFlow::<NeverShortCircuitResidual, !>, i32>
 #[diagnostic_item("ControlFlow")]
 pub enum ControlFlow::<ControlFlow::<NeverShortCircuitResidual, !>, i32> {
-  Continue { _0: i32 },
-  Break { _0: ControlFlow::<NeverShortCircuitResidual, !> },
+    Continue { _0: i32 },
+    Break { _0: ControlFlow::<NeverShortCircuitResidual, !> },
 }
 
 // Full name: core::ops::control_flow::ControlFlow::<NeverShortCircuitResidual, i32>
 #[diagnostic_item("ControlFlow")]
 pub enum ControlFlow::<NeverShortCircuitResidual, i32> {
-  Continue { _0: i32 },
-  Break { _0: NeverShortCircuitResidual },
+    Continue { _0: i32 },
+    Break { _0: NeverShortCircuitResidual },
 }
 
 struct (_,)::<usize> {
-  _0: usize,
+    _0: usize,
 }
 
 // Full name: core::ops::control_flow::ControlFlow::<NeverShortCircuitResidual, !>
 #[diagnostic_item("ControlFlow")]
 pub enum ControlFlow::<NeverShortCircuitResidual, !> {
-  Continue { _0: ! },
-  Break { _0: NeverShortCircuitResidual },
+    Continue { _0: ! },
+    Break { _0: NeverShortCircuitResidual },
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<i32>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<i32> {
-  value: i32,
+    value: i32,
 }
 
 struct str {
-  _0: [u8],
+    _0: [u8],
 }
 
 struct (_, _)::<u8, bool> {
-  _0: u8,
-  _1: bool,
+    _0: u8,
+    _1: bool,
 }
 
 // Full name: core::fmt::Arguments::<'_>
 #[lang_item(FormatArguments)]
 pub struct Arguments::<'_> {
-  template: NonNull::<u8>,
-  args: NonNull::<Argument::<'_>>,
+    template: NonNull::<u8>,
+    args: NonNull::<Argument::<'_>>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
-  pointer: *const u8 is !null,
+    pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
-  pointer: *const Argument::<'_> is !null,
+    pointer: *const Argument::<'_> is !null,
 }
 
 struct (_,)::<i32> {
-  _0: i32,
+    _0: i32,
 }
 
 struct (_, _)::<u64, bool> {
-  _0: u64,
-  _1: bool,
+    _0: u64,
+    _1: bool,
 }
 
 struct (_, _)::<Arguments::<'_>, bool> {
-  _0: Arguments::<'_>,
-  _1: bool,
+    _0: Arguments::<'_>,
+    _1: bool,
 }
 
 struct (_,)::<test_crate::map::{closure}::{closure}> {
-  _0: test_crate::map::{closure}::{closure},
+    _0: test_crate::map::{closure}::{closure},
 }
 
 // Full name: core::fmt::rt::Argument::<'_>
 #[lang_item(FormatArgument)]
 pub struct Argument::<'_> {
-  ty: ArgumentType::<'_>,
+    ty: ArgumentType::<'_>,
 }
 
 // Full name: core::fmt::rt::ArgumentType::<'_>
 enum ArgumentType::<'_> {
-  Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>, _lifetime: PhantomData::<&'_ ()> },
-  Count { _0: u16 },
+    Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>, _lifetime: PhantomData::<&'_ ()> },
+    Count { _0: u16 },
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
-  pointer: *const () is !null,
+    pointer: *const () is !null,
 }
 
 // Full name: core::fmt::Formatter::<'_>
 #[diagnostic_item("Formatter")]
 pub struct Formatter::<'_> {
-  options: FormattingOptions,
-  buf: &'_ mut (dyn Write),
+    options: FormattingOptions,
+    buf: &'_ mut (dyn Write),
 }
 
 // Full name: core::result::Result::<(), Error>
 #[diagnostic_item("Result")]
 pub enum Result::<(), Error> {
-  Ok { _0: () },
-  Err { _0: Error },
+    Ok { _0: () },
+    Err { _0: Error },
 }
 
 // Full name: core::marker::PhantomData::<&'_ ()>
@@ -229,58 +229,58 @@ pub struct PhantomData::<&'_ ()> {}
 // Full name: core::fmt::Arguments::<'_>
 #[lang_item(FormatArguments)]
 pub struct Arguments::<'_> {
-  template: NonNull::<u8>,
-  args: NonNull::<Argument::<'_>>,
+    template: NonNull::<u8>,
+    args: NonNull::<Argument::<'_>>,
 }
 
 // Full name: core::panic::panic_info::PanicInfo::<'_>
 #[lang_item(PanicInfo)]
 pub struct PanicInfo::<'_> {
-  message: &'_ Arguments::<'_>,
-  location: &'_ Location::<'_>,
-  can_unwind: bool,
-  force_no_backtrace: bool,
+    message: &'_ Arguments::<'_>,
+    location: &'_ Location::<'_>,
+    can_unwind: bool,
+    force_no_backtrace: bool,
 }
 
 // Full name: core::panic::location::Location::<'_>
 #[lang_item(PanicLocation)]
 pub struct Location::<'_> {
-  filename: NonNull::<str>,
-  line: u32,
-  col: u32,
-  _filename: PhantomData::<&'_ str>,
+    filename: NonNull::<str>,
+    line: u32,
+    col: u32,
+    _filename: PhantomData::<&'_ str>,
 }
 
 // Full name: core::ops::range::Range::<usize>
 #[lang_item(Range)]
 pub struct Range::<usize> {
-  start: usize,
-  end: usize,
+    start: usize,
+    end: usize,
 }
 
 // Full name: core::panic::location::Location::<'_>
 #[lang_item(PanicLocation)]
 pub struct Location::<'_> {
-  filename: NonNull::<str>,
-  line: u32,
-  col: u32,
-  _filename: PhantomData::<&'_ str>,
+    filename: NonNull::<str>,
+    line: u32,
+    col: u32,
+    _filename: PhantomData::<&'_ str>,
 }
 
 // Full name: core::panic::panic_info::PanicInfo::<'_>
 #[lang_item(PanicInfo)]
 pub struct PanicInfo::<'_> {
-  message: &'_ Arguments::<'_>,
-  location: &'_ Location::<'_>,
-  can_unwind: bool,
-  force_no_backtrace: bool,
+    message: &'_ Arguments::<'_>,
+    location: &'_ Location::<'_>,
+    can_unwind: bool,
+    force_no_backtrace: bool,
 }
 
 // Full name: core::fmt::FormattingOptions
 pub struct FormattingOptions {
-  flags: u32,
-  width: u16,
-  precision: u16,
+    flags: u32,
+    width: u16,
+    precision: u16,
 }
 
 // Full name: core::fmt::Error
@@ -290,7 +290,7 @@ pub struct Error {}
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
-  pointer: *const str is !null,
+    pointer: *const str is !null,
 }
 
 // Full name: core::marker::PhantomData::<&'_ str>

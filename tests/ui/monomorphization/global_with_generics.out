@@ -5,7 +5,7 @@ struct () {}
 
 // Full name: test_crate::Foo::<bool>
 struct Foo::<bool> {
-  value: bool,
+    value: bool,
 }
 
 // Full name: test_crate::FooBool

@@ -600,15 +600,12 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
         // The name matcher reads the implemented trait's name from the names of trait impls, so
         // the trait is named as soon as it is registered, as charon does.
         if !self.t_ctx.translated.item_names.contains_key(&id) {
-            let name = self
-                .t_ctx
-                .translate_name(&item_src)
-                .unwrap_or_else(|_| Name {
-                    name: vec![PathElem::Ident(
-                        trait_def.0.name().into(),
-                        Disambiguator::ZERO,
-                    )],
-                });
+            let name = self.t_ctx.translate_name(&item_src).unwrap_or_else(|_| {
+                Name::from_iter([PathElem::Ident(
+                    trait_def.0.name().into(),
+                    Disambiguator::ZERO,
+                )])
+            });
             self.t_ctx.translated.item_names.insert(id, name);
         }
         *id.as_trait_decl().unwrap()
@@ -1146,8 +1143,8 @@ pub fn translate<'tcx, 'ctx>(
         }
         for id in missing {
             let src = ctx.reverse_id_map.get(&id).unwrap().clone();
-            let name = ctx.translate_name(&src).unwrap_or_else(|_| Name {
-                name: vec![PathElem::Ident("unknown".into(), Disambiguator::ZERO)],
+            let name = ctx.translate_name(&src).unwrap_or_else(|_| {
+                Name::from_iter([PathElem::Ident("unknown".into(), Disambiguator::ZERO)])
             });
             ctx.translated.item_names.insert(id, name);
         }

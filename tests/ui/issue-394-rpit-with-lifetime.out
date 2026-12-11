@@ -5,7 +5,7 @@ struct () {}
 
 // Full name: core::iter::sources::from_fn::FromFn::<{closure}>
 pub struct FromFn::<{closure}> {
-  _0: {closure},
+    _0: {closure},
 }
 
 // Full name: test_crate::sparse_transitions::{closure}::{closure}

@@ -5,40 +5,40 @@ struct () {}
 
 // Full name: test_crate::Foo
 enum Foo {
-  A,
-  B,
+    A,
+    B,
 }
 
 // Full name: core::fmt::Formatter::<'_>
 #[diagnostic_item("Formatter")]
 pub struct Formatter::<'_> {
-  options: FormattingOptions,
-  buf: &'_ mut (dyn Write),
+    options: FormattingOptions,
+    buf: &'_ mut (dyn Write),
 }
 
 // Full name: core::result::Result::<(), Error>
 #[diagnostic_item("Result")]
 pub enum Result::<(), Error> {
-  Ok { _0: () },
-  Err { _0: Error },
+    Ok { _0: () },
+    Err { _0: Error },
 }
 
 struct str {
-  _0: [u8],
+    _0: [u8],
 }
 
 // Full name: core::fmt::Formatter::<'_>
 #[diagnostic_item("Formatter")]
 pub struct Formatter::<'_> {
-  options: FormattingOptions,
-  buf: &'_ mut (dyn Write),
+    options: FormattingOptions,
+    buf: &'_ mut (dyn Write),
 }
 
 // Full name: core::fmt::FormattingOptions
 pub struct FormattingOptions {
-  flags: u32,
-  width: u16,
-  precision: u16,
+    flags: u32,
+    width: u16,
+    precision: u16,
 }
 
 // Full name: core::fmt::Error

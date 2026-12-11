@@ -4,15 +4,15 @@
 struct () {}
 
 struct test_crate::call_fn::{closure}::{closure} {
-  upvar_0: &'_ &'_ [u8],
+    upvar_0: &'_ &'_ [u8],
 }
 
 struct (_,)::<usize> {
-  _0: usize,
+    _0: usize,
 }
 
 struct (_,)::<&'_ &'_ [u8]> {
-  _0: &'_ &'_ [u8],
+    _0: &'_ &'_ [u8],
 }
 
 // Full name: FakeTrait

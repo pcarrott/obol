@@ -5,8 +5,8 @@ struct () {}
 
 // Full name: test_crate::MyResult::<Never, u8>
 enum MyResult::<Never, u8> {
-  Ok { _0: Never },
-  Err { _0: u8 },
+    Ok { _0: Never },
+    Err { _0: u8 },
 }
 
 // Full name: test_crate::Never

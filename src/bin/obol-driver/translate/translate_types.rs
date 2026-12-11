@@ -101,7 +101,12 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
 
     /// The `dyn` type whose only trait clause is `trait_ref` (see `translate_dyn_ty`).
     fn dyn_ty(trait_ref: TraitDeclRef) -> TyKind {
-        TyKind::DynTrait(DynPredicate {
+        TyKind::DynTrait(Self::dyn_predicate(trait_ref))
+    }
+
+    /// The predicate of the `dyn` type whose only trait clause is `trait_ref`.
+    pub(crate) fn dyn_predicate(trait_ref: TraitDeclRef) -> DynPredicate {
+        DynPredicate {
             binder: Binder {
                 params: GenericParams {
                     regions: vec![].into(),
@@ -129,7 +134,7 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
                 .into_ty(),
                 kind: BinderKind::Dyn,
             },
-        })
+        }
     }
 
     /// Translates the trait object type `dyn_ty`. Its trait clause is its principal trait,

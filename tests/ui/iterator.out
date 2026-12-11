@@ -6,193 +6,193 @@ struct () {}
 // Full name: core::array::iter::IntoIter::<i32, 7usize>
 #[diagnostic_item("ArrayIntoIter")]
 pub struct IntoIter::<i32, 7usize> {
-  inner: ManuallyDrop::<PolymorphicIter::<[MaybeUninit::<i32>; 7usize]>>,
+    inner: ManuallyDrop::<PolymorphicIter::<[MaybeUninit::<i32>; 7usize]>>,
 }
 
 // Full name: core::option::Option::<i32>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<i32> {
-  None,
-  Some { _0: i32 },
+    None,
+    Some { _0: i32 },
 }
 
 struct (_, _)::<i32, bool> {
-  _0: i32,
-  _1: bool,
+    _0: i32,
+    _1: bool,
 }
 
 // Full name: core::slice::iter::Iter::<'_, i32>
 #[diagnostic_item("SliceIter")]
 pub struct Iter::<'_, i32> {
-  ptr: NonNull::<i32>,
-  end_or_len: *const i32,
-  _marker: PhantomData::<&'_ i32>,
+    ptr: NonNull::<i32>,
+    end_or_len: *const i32,
+    _marker: PhantomData::<&'_ i32>,
 }
 
 // Full name: core::option::Option::<&'_ i32>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<&'_ i32> {
-  None,
-  Some { _0: &'_ i32 },
+    None,
+    Some { _0: &'_ i32 },
 }
 
 // Full name: core::slice::iter::Chunks::<'_, i32>
 pub struct Chunks::<'_, i32> {
-  v: &'_ [i32],
-  chunk_size: usize,
+    v: &'_ [i32],
+    chunk_size: usize,
 }
 
 // Full name: core::option::Option::<&'_ [i32]>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<&'_ [i32]> {
-  None,
-  Some { _0: &'_ [i32] },
+    None,
+    Some { _0: &'_ [i32] },
 }
 
 // Full name: core::slice::iter::ChunksExact::<'_, i32>
 pub struct ChunksExact::<'_, i32> {
-  v: &'_ [i32],
-  rem: &'_ [i32],
-  chunk_size: usize,
+    v: &'_ [i32],
+    rem: &'_ [i32],
+    chunk_size: usize,
 }
 
 struct (_, _)::<&'_ i32, &'_ i32> {
-  _0: &'_ i32,
-  _1: &'_ i32,
+    _0: &'_ i32,
+    _1: &'_ i32,
 }
 
 // Full name: core::panicking::AssertKind
 pub enum AssertKind {
-  Eq,
-  Ne,
-  Match,
+    Eq,
+    Ne,
+    Match,
 }
 
 // Full name: core::option::Option::<Arguments::<'_>>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<Arguments::<'_>> {
-  None,
-  Some { _0: Arguments::<'_> },
+    None,
+    Some { _0: Arguments::<'_> },
 }
 
 // Full name: core::mem::maybe_uninit::MaybeUninit::<i32>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<i32> {
-  uninit: (),
-  value: ManuallyDrop::<i32>,
+    uninit: (),
+    value: ManuallyDrop::<i32>,
 }
 
 // Full name: core::array::iter::iter_inner::PolymorphicIter::<[MaybeUninit::<i32>; 7usize]>
 struct PolymorphicIter::<[MaybeUninit::<i32>; 7usize]> {
-  alive: IndexRange,
-  data: [MaybeUninit::<i32>; 7usize],
+    alive: IndexRange,
+    data: [MaybeUninit::<i32>; 7usize],
 }
 
 // Full name: core::ops::index_range::IndexRange
 struct IndexRange {
-  start: usize,
-  end: usize,
+    start: usize,
+    end: usize,
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<PolymorphicIter::<[MaybeUninit::<i32>; 7usize]>>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<PolymorphicIter::<[MaybeUninit::<i32>; 7usize]>> {
-  value: PolymorphicIter::<[MaybeUninit::<i32>; 7usize]>,
+    value: PolymorphicIter::<[MaybeUninit::<i32>; 7usize]>,
 }
 
 // Full name: core::array::iter::iter_inner::PolymorphicIter::<[MaybeUninit::<i32>]>
 struct PolymorphicIter::<[MaybeUninit::<i32>]> {
-  alive: IndexRange,
-  data: [MaybeUninit::<i32>],
+    alive: IndexRange,
+    data: [MaybeUninit::<i32>],
 }
 
 // Full name: core::fmt::Arguments::<'_>
 #[lang_item(FormatArguments)]
 pub struct Arguments::<'_> {
-  template: NonNull::<u8>,
-  args: NonNull::<Argument::<'_>>,
+    template: NonNull::<u8>,
+    args: NonNull::<Argument::<'_>>,
 }
 
 struct str {
-  _0: [u8],
+    _0: [u8],
 }
 
 // Full name: core::ptr::non_null::NonNull::<i32>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<i32> {
-  pointer: *const i32 is !null,
+    pointer: *const i32 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
-  pointer: *const u8 is !null,
+    pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
-  pointer: *const Argument::<'_> is !null,
+    pointer: *const Argument::<'_> is !null,
 }
 
 struct (_, _)::<&'_ [i32], &'_ [i32]> {
-  _0: &'_ [i32],
-  _1: &'_ [i32],
+    _0: &'_ [i32],
+    _1: &'_ [i32],
 }
 
 // Full name: core::option::Option::<(&'_ [i32], &'_ [i32])>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<(&'_ [i32], &'_ [i32])> {
-  None,
-  Some { _0: (&'_ [i32], &'_ [i32]) },
+    None,
+    Some { _0: (&'_ [i32], &'_ [i32]) },
 }
 
 // Full name: core::option::Option::<usize>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<usize> {
-  None,
-  Some { _0: usize },
+    None,
+    Some { _0: usize },
 }
 
 // Full name: core::fmt::Arguments::<'_>
 #[lang_item(FormatArguments)]
 pub struct Arguments::<'_> {
-  template: NonNull::<u8>,
-  args: NonNull::<Argument::<'_>>,
+    template: NonNull::<u8>,
+    args: NonNull::<Argument::<'_>>,
 }
 
 // Full name: core::panic::panic_info::PanicInfo::<'_>
 #[lang_item(PanicInfo)]
 pub struct PanicInfo::<'_> {
-  message: &'_ Arguments::<'_>,
-  location: &'_ Location::<'_>,
-  can_unwind: bool,
-  force_no_backtrace: bool,
+    message: &'_ Arguments::<'_>,
+    location: &'_ Location::<'_>,
+    can_unwind: bool,
+    force_no_backtrace: bool,
 }
 
 // Full name: core::panic::location::Location::<'_>
 #[lang_item(PanicLocation)]
 pub struct Location::<'_> {
-  filename: NonNull::<str>,
-  line: u32,
-  col: u32,
-  _filename: PhantomData::<&'_ str>,
+    filename: NonNull::<str>,
+    line: u32,
+    col: u32,
+    _filename: PhantomData::<&'_ str>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<[i32]>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<[i32]> {
-  pointer: *const [i32] is !null,
+    pointer: *const [i32] is !null,
 }
 
 // Full name: core::marker::PhantomData::<&'_ i32>
@@ -200,50 +200,50 @@ pub struct NonNull::<[i32]> {
 pub struct PhantomData::<&'_ i32> {}
 
 struct (_, _)::<u64, bool> {
-  _0: u64,
-  _1: bool,
+    _0: u64,
+    _1: bool,
 }
 
 // Full name: core::panic::location::Location::<'_>
 #[lang_item(PanicLocation)]
 pub struct Location::<'_> {
-  filename: NonNull::<str>,
-  line: u32,
-  col: u32,
-  _filename: PhantomData::<&'_ str>,
+    filename: NonNull::<str>,
+    line: u32,
+    col: u32,
+    _filename: PhantomData::<&'_ str>,
 }
 
 // Full name: core::panic::panic_info::PanicInfo::<'_>
 #[lang_item(PanicInfo)]
 pub struct PanicInfo::<'_> {
-  message: &'_ Arguments::<'_>,
-  location: &'_ Location::<'_>,
-  can_unwind: bool,
-  force_no_backtrace: bool,
+    message: &'_ Arguments::<'_>,
+    location: &'_ Location::<'_>,
+    can_unwind: bool,
+    force_no_backtrace: bool,
 }
 
 struct (_, _)::<Arguments::<'_>, bool> {
-  _0: Arguments::<'_>,
-  _1: bool,
+    _0: Arguments::<'_>,
+    _1: bool,
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<i32>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<i32> {
-  value: i32,
+    value: i32,
 }
 
 // Full name: core::fmt::rt::Argument::<'_>
 #[lang_item(FormatArgument)]
 pub struct Argument::<'_> {
-  ty: ArgumentType::<'_>,
+    ty: ArgumentType::<'_>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
-  pointer: *const str is !null,
+    pointer: *const str is !null,
 }
 
 // Full name: core::marker::PhantomData::<&'_ str>
@@ -252,29 +252,29 @@ pub struct PhantomData::<&'_ str> {}
 
 // Full name: core::fmt::rt::ArgumentType::<'_>
 enum ArgumentType::<'_> {
-  Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>, _lifetime: PhantomData::<&'_ ()> },
-  Count { _0: u16 },
+    Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>, _lifetime: PhantomData::<&'_ ()> },
+    Count { _0: u16 },
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
-  pointer: *const () is !null,
+    pointer: *const () is !null,
 }
 
 // Full name: core::fmt::Formatter::<'_>
 #[diagnostic_item("Formatter")]
 pub struct Formatter::<'_> {
-  options: FormattingOptions,
-  buf: &'_ mut (dyn Write),
+    options: FormattingOptions,
+    buf: &'_ mut (dyn Write),
 }
 
 // Full name: core::result::Result::<(), Error>
 #[diagnostic_item("Result")]
 pub enum Result::<(), Error> {
-  Ok { _0: () },
-  Err { _0: Error },
+    Ok { _0: () },
+    Err { _0: Error },
 }
 
 // Full name: core::marker::PhantomData::<&'_ ()>
@@ -283,9 +283,9 @@ pub struct PhantomData::<&'_ ()> {}
 
 // Full name: core::fmt::FormattingOptions
 pub struct FormattingOptions {
-  flags: u32,
-  width: u16,
-  precision: u16,
+    flags: u32,
+    width: u16,
+    precision: u16,
 }
 
 // Full name: core::fmt::Error

@@ -7,7 +7,7 @@ struct () {}
 #[lang_item(CStr)]
 #[diagnostic_item("cstr_type")]
 pub struct CStr {
-  inner: [i8],
+    inner: [i8],
 }
 
 // Full name: anon_const_0

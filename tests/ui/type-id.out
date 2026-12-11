@@ -6,7 +6,7 @@ struct () {}
 // Full name: core::any::TypeId
 #[lang_item(TypeId)]
 pub struct TypeId {
-  data: [*const (); 2usize],
+    data: [*const (); 2usize],
 }
 
 // Full name: FakeTrait

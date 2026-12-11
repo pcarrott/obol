@@ -188,14 +188,15 @@ checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
 name = "charon"
-version = "0.1.336"
-source = "git+https://github.com/pcarrott/charon?rev=ce724642d9e9ec2e2014201500c4035ec45c20e2#ce724642d9e9ec2e2014201500c4035ec45c20e2"
+version = "0.1.340"
+source = "git+https://github.com/pcarrott/charon?rev=3f29554ef845ddaf3f7b3bc400c634217299ec07#3f29554ef845ddaf3f7b3bc400c634217299ec07"
 dependencies = [
  "annotate-snippets",
  "anstream 0.6.21",
  "anyhow",
  "assert_cmd",
  "bitflags",
+ "charon-pretty-macro",
  "clap",
  "convert_case",
  "derive_generic_visitor",
@@ -217,6 +218,7 @@ dependencies = [
  "postcard",
  "rustc-hash",
  "rustc_apfloat",
+ "rustc_bodysnatcher",
  "rustc_const_uneval",
  "rustc_trait_elaboration",
  "serde",
@@ -236,6 +238,16 @@ dependencies = [
  "ustr",
  "wait-timeout",
  "which 7.0.3",
+]
+
+[[package]]
+name = "charon-pretty-macro"
+version = "0.1.0"
+source = "git+https://github.com/pcarrott/charon?rev=3f29554ef845ddaf3f7b3bc400c634217299ec07#3f29554ef845ddaf3f7b3bc400c634217299ec07"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 1.0.109",
 ]
 
 [[package]]
@@ -562,7 +574,7 @@ checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
 [[package]]
 name = "hax-adt-into"
 version = "0.3.5"
-source = "git+https://github.com/pcarrott/charon?rev=ce724642d9e9ec2e2014201500c4035ec45c20e2#ce724642d9e9ec2e2014201500c4035ec45c20e2"
+source = "git+https://github.com/pcarrott/charon?rev=3f29554ef845ddaf3f7b3bc400c634217299ec07#3f29554ef845ddaf3f7b3bc400c634217299ec07"
 dependencies = [
  "itertools 0.13.0",
  "proc-macro2",
@@ -1070,18 +1082,27 @@ dependencies = [
 ]
 
 [[package]]
-name = "rustc_const_uneval"
+name = "rustc_bodysnatcher"
 version = "0.1.0"
-source = "git+https://github.com/pcarrott/charon?rev=ce724642d9e9ec2e2014201500c4035ec45c20e2#ce724642d9e9ec2e2014201500c4035ec45c20e2"
+source = "git+https://github.com/pcarrott/charon?rev=3f29554ef845ddaf3f7b3bc400c634217299ec07#3f29554ef845ddaf3f7b3bc400c634217299ec07"
 dependencies = [
  "rustc-hash",
+]
+
+[[package]]
+name = "rustc_const_uneval"
+version = "0.1.0"
+source = "git+https://github.com/pcarrott/charon?rev=3f29554ef845ddaf3f7b3bc400c634217299ec07#3f29554ef845ddaf3f7b3bc400c634217299ec07"
+dependencies = [
+ "rustc-hash",
+ "rustc_bodysnatcher",
  "rustc_trait_elaboration",
 ]
 
 [[package]]
 name = "rustc_trait_elaboration"
 version = "0.1.0"
-source = "git+https://github.com/pcarrott/charon?rev=ce724642d9e9ec2e2014201500c4035ec45c20e2#ce724642d9e9ec2e2014201500c4035ec45c20e2"
+source = "git+https://github.com/pcarrott/charon?rev=3f29554ef845ddaf3f7b3bc400c634217299ec07#3f29554ef845ddaf3f7b3bc400c634217299ec07"
 dependencies = [
  "itertools 0.13.0",
  "rustc-hash",

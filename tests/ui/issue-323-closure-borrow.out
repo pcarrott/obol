@@ -8,7 +8,7 @@ struct Rng {}
 
 // Full name: test_crate::new::{closure}::{closure}
 struct {closure} {
-  upvar_0: &'_ mut Rng,
+    upvar_0: &'_ mut Rng,
 }
 
 // Full name: FakeTrait

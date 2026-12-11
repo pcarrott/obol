@@ -4,23 +4,23 @@
 struct () {}
 
 struct (_, _)::<&'_ i32, &'_ i32> {
-  _0: &'_ i32,
-  _1: &'_ i32,
+    _0: &'_ i32,
+    _1: &'_ i32,
 }
 
 // Full name: core::panicking::AssertKind
 pub enum AssertKind {
-  Eq,
-  Ne,
-  Match,
+    Eq,
+    Ne,
+    Match,
 }
 
 // Full name: core::option::Option::<Arguments::<'_>>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<Arguments::<'_>> {
-  None,
-  Some { _0: Arguments::<'_> },
+    None,
+    Some { _0: Arguments::<'_> },
 }
 
 // Full name: core::fmt::Arguments::<'_>
@@ -34,8 +34,8 @@ pub opaque type Formatter::<'_>
 // Full name: core::result::Result::<(), Error>
 #[diagnostic_item("Result")]
 pub enum Result::<(), Error> {
-  Ok { _0: () },
-  Err { _0: Error },
+    Ok { _0: () },
+    Err { _0: Error },
 }
 
 // Full name: core::fmt::Error

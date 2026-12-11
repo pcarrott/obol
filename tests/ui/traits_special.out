@@ -6,8 +6,8 @@ struct () {}
 // Full name: core::result::Result::<bool, ()>
 #[diagnostic_item("Result")]
 pub enum Result::<bool, ()> {
-  Ok { _0: bool },
-  Err { _0: () },
+    Ok { _0: bool },
+    Err { _0: () },
 }
 
 // Full name: FakeTrait

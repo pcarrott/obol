@@ -4,8 +4,8 @@
 struct () {}
 
 struct (_, _)::<i32, i32> {
-  _0: i32,
-  _1: i32,
+    _0: i32,
+    _1: i32,
 }
 
 // Full name: FakeTrait

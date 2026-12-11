@@ -101,8 +101,7 @@ pub fn translate_rust_text(
 
 /// `Name` is a complex datastructure; to inspect it we serialize it a little bit.
 pub fn repr_name(crate_data: &TranslatedCrate, n: &Name) -> String {
-    n.name
-        .iter()
+    n.elems()
         .map(|path_elem| match path_elem {
             PathElem::Ident(i, _) => i.to_string(),
             PathElem::Impl(elem) => match elem {
@@ -129,8 +128,8 @@ pub fn repr_span(span: Span) -> String {
 
 pub fn trait_name(crate_data: &TranslatedCrate, trait_id: TraitDeclId) -> &str {
     let tr = &crate_data.trait_decls[trait_id];
-    let PathElem::Ident(trait_name, _) = tr.item_meta.name.name.last().unwrap() else {
+    let PathElem::Ident(trait_name, _) = tr.item_meta.name.last().unwrap() else {
         panic!()
     };
-    trait_name
+    trait_name.as_str()
 }

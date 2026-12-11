@@ -5,29 +5,29 @@ struct () {}
 
 #[diagnostic_item("HashMap")]
 pub struct std::collections::hash::map::HashMap::<u32, u32, RandomState, Global> {
-  base: hashbrown::map::HashMap::<u32, u32, RandomState, Global>,
+    base: hashbrown::map::HashMap::<u32, u32, RandomState, Global>,
 }
 
 // Full name: core::option::Option::<&'_ u32>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<&'_ u32> {
-  None,
-  Some { _0: &'_ u32 },
+    None,
+    Some { _0: &'_ u32 },
 }
 
 // Full name: core::option::Option::<u32>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<u32> {
-  None,
-  Some { _0: u32 },
+    None,
+    Some { _0: u32 },
 }
 
 // Full name: std::hash::random::RandomState
 pub struct RandomState {
-  k0: u64,
-  k1: u64,
+    k0: u64,
+    k1: u64,
 }
 
 // Full name: alloc::alloc::Global
@@ -35,175 +35,175 @@ pub struct RandomState {
 pub struct Global {}
 
 pub struct hashbrown::map::HashMap::<u32, u32, RandomState, Global> {
-  hash_builder: RandomState,
-  table: RawTable::<(u32, u32), Global>,
+    hash_builder: RandomState,
+    table: RawTable::<(u32, u32), Global>,
 }
 
 struct str {
-  _0: [u8],
+    _0: [u8],
 }
 
 // Full name: hashbrown::raw::RawTable::<(u32, u32), Global>
 struct RawTable::<(u32, u32), Global> {
-  table: RawTableInner,
-  alloc: Global,
-  marker: PhantomData::<(u32, u32)>,
+    table: RawTableInner,
+    alloc: Global,
+    marker: PhantomData::<(u32, u32)>,
 }
 
 // Full name: core::option::Option::<&'_ (u32, u32)>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<&'_ (u32, u32)> {
-  None,
-  Some { _0: &'_ (u32, u32) },
+    None,
+    Some { _0: &'_ (u32, u32) },
 }
 
 struct hashbrown::map::equivalent_key::{closure}::{closure} {
-  upvar_0: &'_ u32,
+    upvar_0: &'_ u32,
 }
 
 struct (_, _)::<u32, u32> {
-  _0: u32,
-  _1: u32,
+    _0: u32,
+    _1: u32,
 }
 
 // Full name: core::option::Option::<Bucket::<(u32, u32)>>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<Bucket::<(u32, u32)>> {
-  None,
-  Some { _0: Bucket::<(u32, u32)> },
+    None,
+    Some { _0: Bucket::<(u32, u32)> },
 }
 
 // Full name: hashbrown::raw::Bucket::<(u32, u32)>
 struct Bucket::<(u32, u32)> {
-  ptr: NonNull::<(u32, u32)>,
+    ptr: NonNull::<(u32, u32)>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<(u32, u32)>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<(u32, u32)> {
-  pointer: *const (u32, u32) is !null,
+    pointer: *const (u32, u32) is !null,
 }
 
 // Full name: hashbrown::raw::RawTableInner
 struct RawTableInner {
-  bucket_mask: usize,
-  ctrl: NonNull::<u8>,
-  growth_left: usize,
-  items: usize,
+    bucket_mask: usize,
+    ctrl: NonNull::<u8>,
+    growth_left: usize,
+    items: usize,
 }
 
 struct hashbrown::map::make_hasher::{closure}::{closure} {
-  upvar_0: &'_ RandomState,
+    upvar_0: &'_ RandomState,
 }
 
 // Full name: core::result::Result::<Bucket::<(u32, u32)>, usize>
 #[diagnostic_item("Result")]
 pub enum Result::<Bucket::<(u32, u32)>, usize> {
-  Ok { _0: Bucket::<(u32, u32)> },
-  Err { _0: usize },
+    Ok { _0: Bucket::<(u32, u32)> },
+    Err { _0: usize },
 }
 
 // Full name: hashbrown::control::tag::Tag
 struct Tag {
-  _0: u8,
+    _0: u8,
 }
 
 // Full name: std::hash::random::DefaultHasher
 pub struct DefaultHasher {
-  _0: SipHasher13,
+    _0: SipHasher13,
 }
 
 // Full name: core::option::Option::<usize>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<usize> {
-  None,
-  Some { _0: usize },
+    None,
+    Some { _0: usize },
 }
 
 struct (_,)::<usize> {
-  _0: usize,
+    _0: usize,
 }
 
 struct hashbrown::raw::{RawTable::<_, _>}::find::{closure}::{closure} {
-  upvar_0: &'_ mut hashbrown::map::equivalent_key::{closure}::{closure},
-  upvar_1: &'_ RawTable::<(u32, u32), Global>,
+    upvar_0: &'_ mut hashbrown::map::equivalent_key::{closure}::{closure},
+    upvar_1: &'_ RawTable::<(u32, u32), Global>,
 }
 
 // Full name: core::panicking::AssertKind
 pub enum AssertKind {
-  Eq,
-  Ne,
-  Match,
+    Eq,
+    Ne,
+    Match,
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
-  pointer: *const u8 is !null,
+    pointer: *const u8 is !null,
 }
 
 // Full name: core::result::Result::<usize, usize>
 #[diagnostic_item("Result")]
 pub enum Result::<usize, usize> {
-  Ok { _0: usize },
-  Err { _0: usize },
+    Ok { _0: usize },
+    Err { _0: usize },
 }
 
 struct hashbrown::raw::{RawTable::<_, _>}::find_or_find_insert_index::{closure}::{closure} {
-  upvar_0: &'_ mut hashbrown::map::equivalent_key::{closure}::{closure},
-  upvar_1: &'_ RawTable::<(u32, u32), Global>,
+    upvar_0: &'_ mut hashbrown::map::equivalent_key::{closure}::{closure},
+    upvar_1: &'_ RawTable::<(u32, u32), Global>,
 }
 
 // Full name: core::fmt::Arguments::<'_>
 #[lang_item(FormatArguments)]
 pub struct Arguments::<'_> {
-  template: NonNull::<u8>,
-  args: NonNull::<Argument::<'_>>,
+    template: NonNull::<u8>,
+    args: NonNull::<Argument::<'_>>,
 }
 
 // Full name: core::fmt::rt::Argument::<'_>
 #[lang_item(FormatArgument)]
 pub struct Argument::<'_> {
-  ty: ArgumentType::<'_>,
+    ty: ArgumentType::<'_>,
 }
 
 // Full name: core::fmt::rt::ArgumentType::<'_>
 enum ArgumentType::<'_> {
-  Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>, _lifetime: PhantomData::<&'_ ()> },
-  Count { _0: u16 },
+    Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), Error>, _lifetime: PhantomData::<&'_ ()> },
+    Count { _0: u16 },
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
-  pointer: *const () is !null,
+    pointer: *const () is !null,
 }
 
 // Full name: core::fmt::Formatter::<'_>
 #[diagnostic_item("Formatter")]
 pub struct Formatter::<'_> {
-  options: FormattingOptions,
-  buf: &'_ mut (dyn Write),
+    options: FormattingOptions,
+    buf: &'_ mut (dyn Write),
 }
 
 // Full name: core::result::Result::<(), Error>
 #[diagnostic_item("Result")]
 pub enum Result::<(), Error> {
-  Ok { _0: () },
-  Err { _0: Error },
+    Ok { _0: () },
+    Err { _0: Error },
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
-  pointer: *const Argument::<'_> is !null,
+    pointer: *const Argument::<'_> is !null,
 }
 
 // Full name: core::marker::PhantomData::<&'_ ()>
@@ -212,25 +212,25 @@ pub struct PhantomData::<&'_ ()> {}
 
 // Full name: core::hash::sip::SipHasher13
 pub struct SipHasher13 {
-  hasher: core::hash::sip::Hasher::<Sip13Rounds>,
+    hasher: core::hash::sip::Hasher::<Sip13Rounds>,
 }
 
 struct core::hash::sip::Hasher::<Sip13Rounds> {
-  k0: u64,
-  k1: u64,
-  length: usize,
-  state: State,
-  tail: u64,
-  ntail: usize,
-  _marker: PhantomData::<Sip13Rounds>,
+    k0: u64,
+    k1: u64,
+    length: usize,
+    state: State,
+    tail: u64,
+    ntail: usize,
+    _marker: PhantomData::<Sip13Rounds>,
 }
 
 // Full name: core::hash::sip::State
 struct State {
-  v0: u64,
-  v2: u64,
-  v1: u64,
-  v3: u64,
+    v0: u64,
+    v2: u64,
+    v1: u64,
+    v3: u64,
 }
 
 // Full name: core::marker::PhantomData::<Sip13Rounds>
@@ -239,80 +239,80 @@ pub struct PhantomData::<Sip13Rounds> {}
 
 // Full name: hashbrown::raw::ProbeSeq
 struct ProbeSeq {
-  pos: usize,
-  stride: usize,
+    pos: usize,
+    stride: usize,
 }
 
 // Full name: hashbrown::control::bitmask::BitMaskIter
 struct BitMaskIter {
-  _0: BitMask,
+    _0: BitMask,
 }
 
 // Full name: hashbrown::control::bitmask::BitMask
 struct BitMask {
-  _0: u16,
+    _0: u16,
 }
 
 // Full name: core::core_arch::x86::__m128i
 pub struct __m128i {
-  _0: [i64; 2usize],
+    _0: [i64; 2usize],
 }
 
 // Full name: core::option::Option::<NonZero::<u16>>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<NonZero::<u16>> {
-  None,
-  Some { _0: NonZero::<u16> },
+    None,
+    Some { _0: NonZero::<u16> },
 }
 
 // Full name: core::num::nonzero::NonZero::<u16>
 #[rustc_nonnull_optimization_guaranteed]
 #[diagnostic_item("NonZero")]
 pub struct NonZero::<u16> {
-  _0: NonZeroU16Inner,
+    _0: NonZeroU16Inner,
 }
 
 // Full name: core::result::Result::<(), TryReserveError>
 #[diagnostic_item("Result")]
 pub enum Result::<(), TryReserveError> {
-  Ok { _0: () },
-  Err { _0: TryReserveError },
+    Ok { _0: () },
+    Err { _0: TryReserveError },
 }
 
 // Full name: hashbrown::TryReserveError
 pub enum TryReserveError {
-  CapacityOverflow,
-  AllocError { layout: Layout },
+    CapacityOverflow,
+    AllocError { layout: Layout },
 }
 
 // Full name: hashbrown::raw::Fallibility
 enum Fallibility {
-  Fallible,
-  Infallible,
+    Fallible,
+    Infallible,
 }
 
 // Full name: hashbrown::control::group::sse2::Group
 struct Group {
-  _0: __m128i,
+    _0: __m128i,
 }
 
 // Full name: core::panic::panic_info::PanicInfo::<'_>
 #[lang_item(PanicInfo)]
 pub struct PanicInfo::<'_> {
-  message: &'_ Arguments::<'_>,
-  location: &'_ Location::<'_>,
-  can_unwind: bool,
-  force_no_backtrace: bool,
+    message: &'_ Arguments::<'_>,
+    location: &'_ Location::<'_>,
+    can_unwind: bool,
+    force_no_backtrace: bool,
 }
 
 // Full name: core::panic::location::Location::<'_>
 #[lang_item(PanicLocation)]
 pub struct Location::<'_> {
-  filename: NonNull::<str>,
-  line: u32,
-  col: u32,
-  _filename: PhantomData::<&'_ str>,
+    filename: NonNull::<str>,
+    line: u32,
+    col: u32,
+    _filename: PhantomData::<&'_ str>,
 }
 
 // Full name: core::hash::sip::Sip13Rounds
@@ -320,315 +320,315 @@ struct Sip13Rounds {}
 
 // Full name: core::core_arch::simd::Simd::<i8, 16usize>
 struct Simd::<i8, 16usize> {
-  _0: [i8; 16usize],
+    _0: [i8; 16usize],
 }
 
 struct (_, _)::<&'_ mut RawTableInner, usize> {
-  _0: &'_ mut RawTableInner,
-  _1: usize,
+    _0: &'_ mut RawTableInner,
+    _1: usize,
 }
 
 struct hashbrown::raw::{RawTable::<_, _>}::reserve_rehash::{closure}::{closure} {
-  upvar_0: &'_ hashbrown::map::make_hasher::{closure}::{closure},
+    upvar_0: &'_ hashbrown::map::make_hasher::{closure}::{closure},
 }
 
 // Full name: core::option::Option::<unsafe fn(*mut u8)>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<unsafe fn(*mut u8)> {
-  None,
-  Some { _0: unsafe fn(*mut u8) },
+    None,
+    Some { _0: unsafe fn(*mut u8) },
 }
 
 struct hashbrown::raw::{RawTable::<_, _>}::reserve_rehash::{closure#1}::{closure} {}
 
 // Full name: hashbrown::raw::TableLayout
 struct TableLayout {
-  size: usize,
-  ctrl_align: usize,
+    size: usize,
+    ctrl_align: usize,
 }
 
 // Full name: core::panic::location::Location::<'_>
 #[lang_item(PanicLocation)]
 pub struct Location::<'_> {
-  filename: NonNull::<str>,
-  line: u32,
-  col: u32,
-  _filename: PhantomData::<&'_ str>,
+    filename: NonNull::<str>,
+    line: u32,
+    col: u32,
+    _filename: PhantomData::<&'_ str>,
 }
 
 // Full name: core::panic::panic_info::PanicInfo::<'_>
 #[lang_item(PanicInfo)]
 pub struct PanicInfo::<'_> {
-  message: &'_ Arguments::<'_>,
-  location: &'_ Location::<'_>,
-  can_unwind: bool,
-  force_no_backtrace: bool,
+    message: &'_ Arguments::<'_>,
+    location: &'_ Location::<'_>,
+    can_unwind: bool,
+    force_no_backtrace: bool,
 }
 
 struct (_, _)::<usize, bool> {
-  _0: usize,
-  _1: bool,
+    _0: usize,
+    _1: bool,
 }
 
 // Full name: hashbrown::scopeguard::ScopeGuard::<&'_ mut RawTableInner, hashbrown::raw::{RawTableInner}::rehash_in_place::{closure}::{closure}>
 struct ScopeGuard::<&'_ mut RawTableInner, hashbrown::raw::{RawTableInner}::rehash_in_place::{closure}::{closure}> {
-  dropfn: hashbrown::raw::{RawTableInner}::rehash_in_place::{closure}::{closure},
-  value: &'_ mut RawTableInner,
+    dropfn: hashbrown::raw::{RawTableInner}::rehash_in_place::{closure}::{closure},
+    value: &'_ mut RawTableInner,
 }
 
 struct hashbrown::raw::{RawTableInner}::rehash_in_place::{closure}::{closure} {
-  upvar_0: Option::<unsafe fn(*mut u8)>,
-  upvar_1: usize,
+    upvar_0: Option::<unsafe fn(*mut u8)>,
+    upvar_1: usize,
 }
 
 // Full name: core::ops::range::Range::<usize>
 #[lang_item(Range)]
 pub struct Range::<usize> {
-  start: usize,
-  end: usize,
+    start: usize,
+    end: usize,
 }
 
 // Full name: core::option::Option::<NonZero::<usize>>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<NonZero::<usize>> {
-  None,
-  Some { _0: NonZero::<usize> },
+    None,
+    Some { _0: NonZero::<usize> },
 }
 
 // Full name: core::num::nonzero::NonZero::<usize>
 #[rustc_nonnull_optimization_guaranteed]
 #[diagnostic_item("NonZero")]
 pub struct NonZero::<usize> {
-  _0: NonZeroUsizeInner,
+    _0: NonZeroUsizeInner,
 }
 
 // Full name: hashbrown::scopeguard::ScopeGuard::<RawTableInner, hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure}>
 struct ScopeGuard::<RawTableInner, hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure}> {
-  dropfn: hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure},
-  value: RawTableInner,
+    dropfn: hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure},
+    value: RawTableInner,
 }
 
 // Full name: core::ops::control_flow::ControlFlow::<Result::<!, TryReserveError>, ScopeGuard::<RawTableInner, hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure}>>
 #[diagnostic_item("ControlFlow")]
 pub enum ControlFlow::<Result::<!, TryReserveError>, ScopeGuard::<RawTableInner, hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure}>> {
-  Continue { _0: ScopeGuard::<RawTableInner, hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure}> },
-  Break { _0: Result::<!, TryReserveError> },
+    Continue { _0: ScopeGuard::<RawTableInner, hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure}> },
+    Break { _0: Result::<!, TryReserveError> },
 }
 
 // Full name: core::result::Result::<ScopeGuard::<RawTableInner, hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure}>, TryReserveError>
 #[diagnostic_item("Result")]
 pub enum Result::<ScopeGuard::<RawTableInner, hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure}>, TryReserveError> {
-  Ok { _0: ScopeGuard::<RawTableInner, hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure}> },
-  Err { _0: TryReserveError },
+    Ok { _0: ScopeGuard::<RawTableInner, hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure}> },
+    Err { _0: TryReserveError },
 }
 
 // Full name: core::result::Result::<!, TryReserveError>
 #[diagnostic_item("Result")]
 pub enum Result::<!, TryReserveError> {
-  Ok { _0: ! },
-  Err { _0: TryReserveError },
+    Ok { _0: ! },
+    Err { _0: TryReserveError },
 }
 
 // Full name: hashbrown::raw::FullBucketsIndices
 struct FullBucketsIndices {
-  current_group: BitMaskIter,
-  group_first_index: usize,
-  ctrl: NonNull::<u8>,
-  items: usize,
+    current_group: BitMaskIter,
+    group_first_index: usize,
+    ctrl: NonNull::<u8>,
+    items: usize,
 }
 
 // Full name: core::ops::control_flow::ControlFlow::<Result::<!, TryReserveError>, RawTableInner>
 #[diagnostic_item("ControlFlow")]
 pub enum ControlFlow::<Result::<!, TryReserveError>, RawTableInner> {
-  Continue { _0: RawTableInner },
-  Break { _0: Result::<!, TryReserveError> },
+    Continue { _0: RawTableInner },
+    Break { _0: Result::<!, TryReserveError> },
 }
 
 // Full name: core::result::Result::<RawTableInner, TryReserveError>
 #[diagnostic_item("Result")]
 pub enum Result::<RawTableInner, TryReserveError> {
-  Ok { _0: RawTableInner },
-  Err { _0: TryReserveError },
+    Ok { _0: RawTableInner },
+    Err { _0: TryReserveError },
 }
 
 struct hashbrown::raw::{RawTableInner}::prepare_resize::{closure}::{closure} {
-  upvar_0: &'_ Global,
-  upvar_1: TableLayout,
+    upvar_0: &'_ Global,
+    upvar_1: TableLayout,
 }
 
 struct (_, _)::<Arguments::<'_>, bool> {
-  _0: Arguments::<'_>,
-  _1: bool,
+    _0: Arguments::<'_>,
+    _1: bool,
 }
 
 struct (_, _)::<u64, bool> {
-  _0: u64,
-  _1: bool,
+    _0: u64,
+    _1: bool,
 }
 
 // Full name: core::iter::adapters::step_by::StepBy::<Range::<usize>>
 pub struct StepBy::<Range::<usize>> {
-  iter: Range::<usize>,
-  step_minus_one: usize,
-  first_take: bool,
+    iter: Range::<usize>,
+    step_minus_one: usize,
+    first_take: bool,
 }
 
 // Full name: core::result::Result::<usize, !>
 #[diagnostic_item("Result")]
 pub enum Result::<usize, !> {
-  Ok { _0: usize },
-  Err { _0: ! },
+    Ok { _0: usize },
+    Err { _0: ! },
 }
 
 // Full name: core::mem::maybe_uninit::MaybeUninit::<[u8; 8usize]>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<[u8; 8usize]> {
-  uninit: (),
-  value: ManuallyDrop::<[u8; 8usize]>,
+    uninit: (),
+    value: ManuallyDrop::<[u8; 8usize]>,
 }
 
 // Full name: core::ops::control_flow::ControlFlow::<Result::<!, TryReserveError>, usize>
 #[diagnostic_item("ControlFlow")]
 pub enum ControlFlow::<Result::<!, TryReserveError>, usize> {
-  Continue { _0: usize },
-  Break { _0: Result::<!, TryReserveError> },
+    Continue { _0: usize },
+    Break { _0: Result::<!, TryReserveError> },
 }
 
 // Full name: core::result::Result::<usize, TryReserveError>
 #[diagnostic_item("Result")]
 pub enum Result::<usize, TryReserveError> {
-  Ok { _0: usize },
-  Err { _0: TryReserveError },
+    Ok { _0: usize },
+    Err { _0: TryReserveError },
 }
 
 // Full name: core::mem::maybe_uninit::MaybeUninit::<Tag>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<Tag> {
-  uninit: (),
-  value: ManuallyDrop::<Tag>,
+    uninit: (),
+    value: ManuallyDrop::<Tag>,
 }
 
 struct (_,)::<&'_ mut &'_ mut RawTableInner> {
-  _0: &'_ mut &'_ mut RawTableInner,
+    _0: &'_ mut &'_ mut RawTableInner,
 }
 
 // Full name: core::mem::maybe_uninit::MaybeUninit::<[u8; 4usize]>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<[u8; 4usize]> {
-  uninit: (),
-  value: ManuallyDrop::<[u8; 4usize]>,
+    uninit: (),
+    value: ManuallyDrop::<[u8; 4usize]>,
 }
 
 // Full name: core::mem::maybe_uninit::MaybeUninit::<[u8; 2usize]>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<[u8; 2usize]> {
-  uninit: (),
-  value: ManuallyDrop::<[u8; 2usize]>,
+    uninit: (),
+    value: ManuallyDrop::<[u8; 2usize]>,
 }
 
 // Full name: core::mem::maybe_uninit::MaybeUninit::<[u8; 1usize]>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<[u8; 1usize]> {
-  uninit: (),
-  value: ManuallyDrop::<[u8; 1usize]>,
+    uninit: (),
+    value: ManuallyDrop::<[u8; 1usize]>,
 }
 
 // Full name: core::ops::control_flow::ControlFlow::<Option::<!>, usize>
 #[diagnostic_item("ControlFlow")]
 pub enum ControlFlow::<Option::<!>, usize> {
-  Continue { _0: usize },
-  Break { _0: Option::<!> },
+    Continue { _0: usize },
+    Break { _0: Option::<!> },
 }
 
 // Full name: core::alloc::layout::Layout
 #[lang_item(AllocLayout)]
 pub struct Layout {
-  size: usize,
-  align: Alignment,
+    size: usize,
+    align: Alignment,
 }
 
 // Full name: core::option::Option::<(Layout, usize)>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<(Layout, usize)> {
-  None,
-  Some { _0: (Layout, usize) },
+    None,
+    Some { _0: (Layout, usize) },
 }
 
 // Full name: core::result::Result::<NonNull::<[u8]>, ()>
 #[diagnostic_item("Result")]
 pub enum Result::<NonNull::<[u8]>, ()> {
-  Ok { _0: NonNull::<[u8]> },
-  Err { _0: () },
+    Ok { _0: NonNull::<[u8]> },
+    Err { _0: () },
 }
 
 // Full name: core::ptr::non_null::NonNull::<[u8]>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<[u8]> {
-  pointer: *const [u8] is !null,
+    pointer: *const [u8] is !null,
 }
 
 // Full name: core::result::Result::<NonNull::<[u8]>, AllocError>
 #[diagnostic_item("Result")]
 pub enum Result::<NonNull::<[u8]>, AllocError> {
-  Ok { _0: NonNull::<[u8]> },
-  Err { _0: AllocError },
+    Ok { _0: NonNull::<[u8]> },
+    Err { _0: AllocError },
 }
 
 struct (_, _)::<Layout, usize> {
-  _0: Layout,
-  _1: usize,
+    _0: Layout,
+    _1: usize,
 }
 
 struct (_,)::<&'_ mut RawTableInner> {
-  _0: &'_ mut RawTableInner,
+    _0: &'_ mut RawTableInner,
 }
 
 // Full name: core::fmt::Arguments::<'_>
 #[lang_item(FormatArguments)]
 pub struct Arguments::<'_> {
-  template: NonNull::<u8>,
-  args: NonNull::<Argument::<'_>>,
+    template: NonNull::<u8>,
+    args: NonNull::<Argument::<'_>>,
 }
 
 struct (_, _)::<Option::<unsafe fn(*mut u8)>, usize> {
-  _0: Option::<unsafe fn(*mut u8)>,
-  _1: usize,
+    _0: Option::<unsafe fn(*mut u8)>,
+    _1: usize,
 }
 
 // Full name: core::mem::alignment::Alignment
 pub struct Alignment {
-  _inner_repr_trick: AlignmentEnum,
+    _inner_repr_trick: AlignmentEnum,
 }
 
 struct (_, _)::<&'_ Global, TableLayout> {
-  _0: &'_ Global,
-  _1: TableLayout,
+    _0: &'_ Global,
+    _1: TableLayout,
 }
 
 // Full name: core::ops::control_flow::ControlFlow::<Result::<!, AllocError>, NonNull::<u8>>
 #[diagnostic_item("ControlFlow")]
 pub enum ControlFlow::<Result::<!, AllocError>, NonNull::<u8>> {
-  Continue { _0: NonNull::<u8> },
-  Break { _0: Result::<!, AllocError> },
+    Continue { _0: NonNull::<u8> },
+    Break { _0: Result::<!, AllocError> },
 }
 
 // Full name: core::result::Result::<NonNull::<u8>, AllocError>
 #[diagnostic_item("Result")]
 pub enum Result::<NonNull::<u8>, AllocError> {
-  Ok { _0: NonNull::<u8> },
-  Err { _0: AllocError },
+    Ok { _0: NonNull::<u8> },
+    Err { _0: AllocError },
 }
 
 // Full name: core::option::Option::<NonNull::<u8>>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<NonNull::<u8>> {
-  None,
-  Some { _0: NonNull::<u8> },
+    None,
+    Some { _0: NonNull::<u8> },
 }
 
 // Full name: core::alloc::AllocError
@@ -643,26 +643,26 @@ pub struct Error {}
 
 // Full name: core::fmt::FormattingOptions
 pub struct FormattingOptions {
-  flags: u32,
-  width: u16,
-  precision: u16,
+    flags: u32,
+    width: u16,
+    precision: u16,
 }
 
 // Full name: core::num::niche_types::NonZeroUsizeInner
 pub struct NonZeroUsizeInner {
-  _0: usize is 1usize..=18446744073709551615usize,
+    _0: usize is 1usize..=18446744073709551615usize,
 }
 
 // Full name: core::num::niche_types::NonZeroU16Inner
 pub struct NonZeroU16Inner {
-  _0: u16 is 1u16..=65535u16,
+    _0: u16 is 1u16..=65535u16,
 }
 
 // Full name: core::ptr::non_null::NonNull::<str>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
-  pointer: *const str is !null,
+    pointer: *const str is !null,
 }
 
 // Full name: core::marker::PhantomData::<&'_ str>
@@ -672,139 +672,139 @@ pub struct PhantomData::<&'_ str> {}
 // Full name: core::result::Result::<!, AllocError>
 #[diagnostic_item("Result")]
 pub enum Result::<!, AllocError> {
-  Ok { _0: ! },
-  Err { _0: AllocError },
+    Ok { _0: ! },
+    Err { _0: AllocError },
 }
 
 // Full name: core::option::Option::<!>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<!> {
-  None,
-  Some { _0: ! },
+    None,
+    Some { _0: ! },
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 4usize]>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<[u8; 4usize]> {
-  value: [u8; 4usize],
+    value: [u8; 4usize],
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 8usize]>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<[u8; 8usize]> {
-  value: [u8; 8usize],
+    value: [u8; 8usize],
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<Tag>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<Tag> {
-  value: Tag,
+    value: Tag,
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 1usize]>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<[u8; 1usize]> {
-  value: [u8; 1usize],
+    value: [u8; 1usize],
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 2usize]>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<[u8; 2usize]> {
-  value: [u8; 2usize],
+    value: [u8; 2usize],
 }
 
 // Full name: core::mem::alignment::AlignmentEnum
 enum AlignmentEnum {
-  _Align1Shl0,
-  _Align1Shl1,
-  _Align1Shl2,
-  _Align1Shl3,
-  _Align1Shl4,
-  _Align1Shl5,
-  _Align1Shl6,
-  _Align1Shl7,
-  _Align1Shl8,
-  _Align1Shl9,
-  _Align1Shl10,
-  _Align1Shl11,
-  _Align1Shl12,
-  _Align1Shl13,
-  _Align1Shl14,
-  _Align1Shl15,
-  _Align1Shl16,
-  _Align1Shl17,
-  _Align1Shl18,
-  _Align1Shl19,
-  _Align1Shl20,
-  _Align1Shl21,
-  _Align1Shl22,
-  _Align1Shl23,
-  _Align1Shl24,
-  _Align1Shl25,
-  _Align1Shl26,
-  _Align1Shl27,
-  _Align1Shl28,
-  _Align1Shl29,
-  _Align1Shl30,
-  _Align1Shl31,
-  _Align1Shl32,
-  _Align1Shl33,
-  _Align1Shl34,
-  _Align1Shl35,
-  _Align1Shl36,
-  _Align1Shl37,
-  _Align1Shl38,
-  _Align1Shl39,
-  _Align1Shl40,
-  _Align1Shl41,
-  _Align1Shl42,
-  _Align1Shl43,
-  _Align1Shl44,
-  _Align1Shl45,
-  _Align1Shl46,
-  _Align1Shl47,
-  _Align1Shl48,
-  _Align1Shl49,
-  _Align1Shl50,
-  _Align1Shl51,
-  _Align1Shl52,
-  _Align1Shl53,
-  _Align1Shl54,
-  _Align1Shl55,
-  _Align1Shl56,
-  _Align1Shl57,
-  _Align1Shl58,
-  _Align1Shl59,
-  _Align1Shl60,
-  _Align1Shl61,
-  _Align1Shl62,
-  _Align1Shl63,
+    _Align1Shl0,
+    _Align1Shl1,
+    _Align1Shl2,
+    _Align1Shl3,
+    _Align1Shl4,
+    _Align1Shl5,
+    _Align1Shl6,
+    _Align1Shl7,
+    _Align1Shl8,
+    _Align1Shl9,
+    _Align1Shl10,
+    _Align1Shl11,
+    _Align1Shl12,
+    _Align1Shl13,
+    _Align1Shl14,
+    _Align1Shl15,
+    _Align1Shl16,
+    _Align1Shl17,
+    _Align1Shl18,
+    _Align1Shl19,
+    _Align1Shl20,
+    _Align1Shl21,
+    _Align1Shl22,
+    _Align1Shl23,
+    _Align1Shl24,
+    _Align1Shl25,
+    _Align1Shl26,
+    _Align1Shl27,
+    _Align1Shl28,
+    _Align1Shl29,
+    _Align1Shl30,
+    _Align1Shl31,
+    _Align1Shl32,
+    _Align1Shl33,
+    _Align1Shl34,
+    _Align1Shl35,
+    _Align1Shl36,
+    _Align1Shl37,
+    _Align1Shl38,
+    _Align1Shl39,
+    _Align1Shl40,
+    _Align1Shl41,
+    _Align1Shl42,
+    _Align1Shl43,
+    _Align1Shl44,
+    _Align1Shl45,
+    _Align1Shl46,
+    _Align1Shl47,
+    _Align1Shl48,
+    _Align1Shl49,
+    _Align1Shl50,
+    _Align1Shl51,
+    _Align1Shl52,
+    _Align1Shl53,
+    _Align1Shl54,
+    _Align1Shl55,
+    _Align1Shl56,
+    _Align1Shl57,
+    _Align1Shl58,
+    _Align1Shl59,
+    _Align1Shl60,
+    _Align1Shl61,
+    _Align1Shl62,
+    _Align1Shl63,
 }
 
 struct (_,)::<*mut u8> {
-  _0: *mut u8,
+    _0: *mut u8,
 }
 
 struct (_, _)::<&'_ mut hashbrown::map::equivalent_key::{closure}::{closure}, &'_ RawTable::<(u32, u32), Global>> {
-  _0: &'_ mut hashbrown::map::equivalent_key::{closure}::{closure},
-  _1: &'_ RawTable::<(u32, u32), Global>,
+    _0: &'_ mut hashbrown::map::equivalent_key::{closure}::{closure},
+    _1: &'_ RawTable::<(u32, u32), Global>,
 }
 
 struct (_,)::<&'_ (u32, u32)> {
-  _0: &'_ (u32, u32),
+    _0: &'_ (u32, u32),
 }
 
 struct (_,)::<&'_ u32> {
-  _0: &'_ u32,
+    _0: &'_ u32,
 }
 
 struct (_,)::<&'_ hashbrown::map::make_hasher::{closure}::{closure}> {
-  _0: &'_ hashbrown::map::make_hasher::{closure}::{closure},
+    _0: &'_ hashbrown::map::make_hasher::{closure}::{closure},
 }
 
 struct (_,)::<&'_ RandomState> {
-  _0: &'_ RandomState,
+    _0: &'_ RandomState,
 }
 
 // Full name: anon_const_0

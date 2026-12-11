@@ -5,26 +5,26 @@ struct () {}
 
 // Full name: test_crate::W::<[u16]>
 struct W::<[u16]> {
-  tag: u8,
-  data: [u16],
+    tag: u8,
+    data: [u16],
 }
 
 struct (_, _)::<u8, usize> {
-  _0: u8,
-  _1: usize,
+    _0: u8,
+    _1: usize,
 }
 
 // Full name: core::mem::maybe_uninit::MaybeUninit::<[u8; 8usize]>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<[u8; 8usize]> {
-  uninit: (),
-  value: ManuallyDrop::<[u8; 8usize]>,
+    uninit: (),
+    value: ManuallyDrop::<[u8; 8usize]>,
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 8usize]>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<[u8; 8usize]> {
-  value: [u8; 8usize],
+    value: [u8; 8usize],
 }
 
 // Full name: test_crate::A

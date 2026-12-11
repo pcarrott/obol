@@ -8,7 +8,7 @@ struct test_crate::main::{closure}::{closure} {}
 struct test_crate::main::{closure#1}::{closure} {}
 
 struct (_,)::<&'_ u16> {
-  _0: &'_ u16,
+    _0: &'_ u16,
 }
 
 // Full name: FakeTrait

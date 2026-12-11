@@ -5,7 +5,7 @@ struct () {}
 
 // Full name: test_crate::S
 struct S {
-  _0: *const (),
+    _0: *const (),
 }
 
 // Full name: anon_const_0

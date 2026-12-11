@@ -220,7 +220,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
         let parent_name = if let Some(parent) = def_id.parent() {
             self.def_id_to_name(parent)?
         } else {
-            Name { name: Vec::new() }
+            Name::default()
         };
         let mut name = parent_name;
 
@@ -301,7 +301,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
             }
         };
         if let Some(extra) = extra {
-            name.name.push(extra);
+            name.push(extra);
         }
 
         trace!("Computed name for `{def_id:?}`: `{name:?}`");
@@ -316,26 +316,22 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
         } else {
             match src {
                 // VTables may not have a def_id if they are for an auto-trait.
-                TransItemSource::VTable(_, _) => Name {
-                    name: vec![PathElem::Ident("unknown_trait".into(), Disambiguator::ZERO)],
-                },
-                TransItemSource::Global(id, ..) => Name {
-                    name: vec![PathElem::Ident(
-                        format!("anon_const_{}", id.to_index()).into(),
-                        Disambiguator::ZERO,
-                    )],
-                },
+                TransItemSource::VTable(_, _) => {
+                    Name::from_iter([PathElem::Ident("unknown_trait".into(), Disambiguator::ZERO)])
+                }
+                TransItemSource::Global(id, ..) => Name::from_iter([PathElem::Ident(
+                    format!("anon_const_{}", id.to_index()).into(),
+                    Disambiguator::ZERO,
+                )]),
                 // Builtins belong to no crate; they're named after themselves. The tuple's
                 // elements are appended below, as for any other monomorphized item.
-                TransItemSource::Tuple(tuple) => Name {
-                    name: vec![PathElem::Builtin(
-                        BuiltinPathElem::Tuple(tuple.fields.len()),
-                        Disambiguator::ZERO,
-                    )],
-                },
-                TransItemSource::Str => Name {
-                    name: vec![PathElem::Builtin(BuiltinPathElem::Str, Disambiguator::ZERO)],
-                },
+                TransItemSource::Tuple(tuple) => Name::from_iter([PathElem::Builtin(
+                    BuiltinPathElem::Tuple(tuple.fields.len()),
+                    Disambiguator::ZERO,
+                )]),
+                TransItemSource::Str => {
+                    Name::from_iter([PathElem::Builtin(BuiltinPathElem::Str, Disambiguator::ZERO)])
+                }
                 // Rendered `{impl Trait for Ty}`, like other trait impls.
                 TransItemSource::VTableImpl(self_ty, principal) => {
                     let id = self.id_map[src].as_trait_impl().copied().unwrap();
@@ -345,28 +341,26 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                     let mut bt_tcx = ItemTransCtx::new(None, self);
                     let impl_trait =
                         bt_tcx.translate_principal_ref(Span::dummy(), *self_ty, &principal)?;
-                    Name {
-                        name: vec![PathElem::Impl(ImplElem::Trait {
-                            impl_id: id,
-                            impl_trait: TraitImplHeader(HashConsed::new(Binder::new(
-                                BinderKind::TraitImplBlock,
-                                GenericParams::empty(),
-                                impl_trait,
-                            ))),
-                            is_negative: false,
-                        })],
-                    }
+                    Name::from_iter([PathElem::Impl(ImplElem::Trait {
+                        impl_id: id,
+                        impl_trait: TraitImplHeader(HashConsed::new(Binder::new(
+                            BinderKind::TraitImplBlock,
+                            GenericParams::empty(),
+                            impl_trait,
+                        ))),
+                        is_negative: false,
+                    })])
                 }
                 _ => unreachable!("Item source without def_id: {src:?}"),
             }
         };
 
         match src {
-            TransItemSource::Closure(..) => name.name.push(PathElem::Builtin(
+            TransItemSource::Closure(..) => name.push(PathElem::Builtin(
                 BuiltinPathElem::Closure,
                 Disambiguator::ZERO,
             )),
-            TransItemSource::ClosureAsFn(..) => name.name.push(PathElem::Builtin(
+            TransItemSource::ClosureAsFn(..) => name.push(PathElem::Builtin(
                 BuiltinPathElem::ClosureAsFn,
                 Disambiguator::ZERO,
             )),
@@ -375,7 +369,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
             | TransItemSource::Type(..)
             | TransItemSource::NamedConst(..) => 'add_generics: {
                 if let TransItemSource::IntrinsicFallback(_) = src {
-                    name.name.push(PathElem::Builtin(
+                    name.push(PathElem::Builtin(
                         BuiltinPathElem::IntrinsicFallback,
                         Disambiguator::ZERO,
                     ));
@@ -407,7 +401,7 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                 } else {
                     GenericParams::empty()
                 };
-                name.name.push(PathElem::Instantiated(Box::new(Binder {
+                name.push(PathElem::Instantiated(Box::new(Binder {
                     kind: BinderKind::Other,
                     params,
                     skip_binder: generics,
@@ -415,16 +409,15 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
             }
             // Append the element types, as we do for any other monomorphized item
             TransItemSource::Tuple(tuple) if !tuple.fields.is_empty() && !tuple.is_generic() => {
-                name.name
-                    .push(PathElem::Instantiated(Box::new(Binder::empty(
-                        BinderKind::Other,
-                        GenericArgs {
-                            const_generics: vec![].into(),
-                            types: tuple.fields.clone().into(),
-                            trait_refs: vec![].into(),
-                            regions: vec![].into(),
-                        },
-                    ))));
+                name.push(PathElem::Instantiated(Box::new(Binder::empty(
+                    BinderKind::Other,
+                    GenericArgs {
+                        const_generics: vec![].into(),
+                        types: tuple.fields.clone().into(),
+                        trait_refs: vec![].into(),
+                        regions: vec![].into(),
+                    },
+                ))));
             }
             TransItemSource::VTable(ty, tref) => {
                 let mut item_ctx = ItemTransCtx::new(None, self);
@@ -439,18 +432,16 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
                         regions: vec![].into(),
                     }
                 };
-                name.name
-                    .push(PathElem::Instantiated(Box::new(Binder::empty(
-                        BinderKind::Other,
-                        generics,
-                    ))));
-                name.name.splice(
-                    0..0,
-                    [PathElem::Builtin(
-                        BuiltinPathElem::VTable,
-                        Disambiguator::ZERO,
-                    )],
-                );
+                name.push(PathElem::Instantiated(Box::new(Binder::empty(
+                    BinderKind::Other,
+                    generics,
+                ))));
+                name = std::iter::once(PathElem::Builtin(
+                    BuiltinPathElem::VTable,
+                    Disambiguator::ZERO,
+                ))
+                .chain(name.elems().cloned())
+                .collect();
             }
             _ => {}
         }

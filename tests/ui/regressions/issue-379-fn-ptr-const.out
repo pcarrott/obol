@@ -5,7 +5,7 @@ struct () {}
 
 // Full name: test_crate::Holder
 struct Holder {
-  _0: *const (),
+    _0: *const (),
 }
 
 // Full name: test_crate::C

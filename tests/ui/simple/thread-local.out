@@ -10,7 +10,7 @@ pub struct PhantomData::<&'_ ()> {}
 // Full name: std::thread::local::LocalKey::<u32>
 #[diagnostic_item("LocalKey")]
 pub struct LocalKey::<u32> {
-  inner: fn(Option::<&'_ mut Option::<u32>>) -> *const u32,
+    inner: fn(Option::<&'_ mut Option::<u32>>) -> *const u32,
 }
 
 struct test_crate::main::{closure}::{closure} {}
@@ -18,23 +18,23 @@ struct test_crate::main::{closure}::{closure} {}
 // Full name: core::mem::maybe_uninit::MaybeUninit::<[u8; 8usize]>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<[u8; 8usize]> {
-  uninit: (),
-  value: ManuallyDrop::<[u8; 8usize]>,
+    uninit: (),
+    value: ManuallyDrop::<[u8; 8usize]>,
 }
 
 // Full name: core::option::Option::<&'_ mut Option::<u32>>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<&'_ mut Option::<u32>> {
-  None,
-  Some { _0: &'_ mut Option::<u32> },
+    None,
+    Some { _0: &'_ mut Option::<u32> },
 }
 
 // Full name: core::result::Result::<u32, AccessError>
 #[diagnostic_item("Result")]
 pub enum Result::<u32, AccessError> {
-  Ok { _0: u32 },
-  Err { _0: AccessError },
+    Ok { _0: u32 },
+    Err { _0: AccessError },
 }
 
 // Full name: std::thread::local::AccessError
@@ -44,94 +44,94 @@ pub struct AccessError {}
 // Full name: core::ops::control_flow::ControlFlow::<Result::<!, AccessError>, &'_ u32>
 #[diagnostic_item("ControlFlow")]
 pub enum ControlFlow::<Result::<!, AccessError>, &'_ u32> {
-  Continue { _0: &'_ u32 },
-  Break { _0: Result::<!, AccessError> },
+    Continue { _0: &'_ u32 },
+    Break { _0: Result::<!, AccessError> },
 }
 
 // Full name: core::result::Result::<&'_ u32, AccessError>
 #[diagnostic_item("Result")]
 pub enum Result::<&'_ u32, AccessError> {
-  Ok { _0: &'_ u32 },
-  Err { _0: AccessError },
+    Ok { _0: &'_ u32 },
+    Err { _0: AccessError },
 }
 
 // Full name: core::option::Option::<&'_ u32>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<&'_ u32> {
-  None,
-  Some { _0: &'_ u32 },
+    None,
+    Some { _0: &'_ u32 },
 }
 
 struct (_,)::<&'_ u32> {
-  _0: &'_ u32,
+    _0: &'_ u32,
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 8usize]>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<[u8; 8usize]> {
-  value: [u8; 8usize],
+    value: [u8; 8usize],
 }
 
 // Full name: core::option::Option::<u32>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<u32> {
-  None,
-  Some { _0: u32 },
+    None,
+    Some { _0: u32 },
 }
 
 // Full name: core::result::Result::<!, AccessError>
 #[diagnostic_item("Result")]
 pub enum Result::<!, AccessError> {
-  Ok { _0: ! },
-  Err { _0: AccessError },
+    Ok { _0: ! },
+    Err { _0: AccessError },
 }
 
 struct test_crate::FOO::{const}::{closure#1}::{closure} {}
 
 struct (_,)::<Option::<&'_ mut Option::<u32>>> {
-  _0: Option::<&'_ mut Option::<u32>>,
+    _0: Option::<&'_ mut Option::<u32>>,
 }
 
 // Full name: std::sys::thread_local::native::lazy::Storage::<u32, !>
 pub struct Storage::<u32, !> {
-  value: UnsafeCell::<MaybeUninit::<u32>>,
-  state: Cell::<State::<!>>,
+    value: UnsafeCell::<MaybeUninit::<u32>>,
+    state: Cell::<State::<!>>,
 }
 
 struct test_crate::FOO::{const}::{closure#1}::{closure}::{closure} {}
 
 // Full name: std::sys::thread_local::native::lazy::State::<!>
 enum State::<!> {
-  Uninitialized,
-  Alive,
-  Destroyed { _0: ! },
+    Uninitialized,
+    Alive,
+    Destroyed { _0: ! },
 }
 
 // Full name: core::cell::Cell::<State::<!>>
 #[diagnostic_item("Cell")]
 pub struct Cell::<State::<!>> {
-  value: UnsafeCell::<State::<!>>,
+    value: UnsafeCell::<State::<!>>,
 }
 
 // Full name: core::mem::maybe_uninit::MaybeUninit::<u32>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<u32> {
-  uninit: (),
-  value: ManuallyDrop::<u32>,
+    uninit: (),
+    value: ManuallyDrop::<u32>,
 }
 
 // Full name: core::cell::UnsafeCell::<MaybeUninit::<u32>>
 #[lang_item(UnsafeCell)]
 pub struct UnsafeCell::<MaybeUninit::<u32>> {
-  value: MaybeUninit::<u32>,
+    value: MaybeUninit::<u32>,
 }
 
 // Full name: core::cell::UnsafeCell::<State::<!>>
 #[lang_item(UnsafeCell)]
 pub struct UnsafeCell::<State::<!>> {
-  value: State::<!>,
+    value: State::<!>,
 }
 
 // Full name: std::sys::stdio::unix::Stderr
@@ -140,193 +140,193 @@ pub struct Stderr {}
 // Full name: core::result::Result::<(), core::io::error::Error>
 #[diagnostic_item("Result")]
 pub enum Result::<(), core::io::error::Error> {
-  Ok { _0: () },
-  Err { _0: core::io::error::Error },
+    Ok { _0: () },
+    Err { _0: core::io::error::Error },
 }
 
 // Full name: core::fmt::Arguments::<'_>
 #[lang_item(FormatArguments)]
 pub struct Arguments::<'_> {
-  template: NonNull::<u8>,
-  args: NonNull::<Argument::<'_>>,
+    template: NonNull::<u8>,
+    args: NonNull::<Argument::<'_>>,
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<u32>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<u32> {
-  value: u32,
+    value: u32,
 }
 
 struct str {
-  _0: [u8],
+    _0: [u8],
 }
 
 // Full name: core::ptr::non_null::NonNull::<u8>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<u8> {
-  pointer: *const u8 is !null,
+    pointer: *const u8 is !null,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Argument::<'_>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Argument::<'_>> {
-  pointer: *const Argument::<'_> is !null,
+    pointer: *const Argument::<'_> is !null,
 }
 
 // Full name: core::option::Option::<&'_ str>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<&'_ str> {
-  None,
-  Some { _0: &'_ str },
+    None,
+    Some { _0: &'_ str },
 }
 
 pub struct core::io::error::Error {
-  repr: Repr,
+    repr: Repr,
 }
 
 struct (_, _)::<Arguments::<'_>, bool> {
-  _0: Arguments::<'_>,
-  _1: bool,
+    _0: Arguments::<'_>,
+    _1: bool,
 }
 
 // Full name: core::fmt::Arguments::<'_>
 #[lang_item(FormatArguments)]
 pub struct Arguments::<'_> {
-  template: NonNull::<u8>,
-  args: NonNull::<Argument::<'_>>,
+    template: NonNull::<u8>,
+    args: NonNull::<Argument::<'_>>,
 }
 
 // Full name: core::result::Result::<usize, core::io::error::Error>
 #[diagnostic_item("Result")]
 pub enum Result::<usize, core::io::error::Error> {
-  Ok { _0: usize },
-  Err { _0: core::io::error::Error },
+    Ok { _0: usize },
+    Err { _0: core::io::error::Error },
 }
 
 // Full name: core::io::write::default_write_fmt::Adapter::<'_, Stderr>
 struct Adapter::<'_, Stderr> {
-  inner: &'_ mut Stderr,
-  error: Result::<(), core::io::error::Error>,
+    inner: &'_ mut Stderr,
+    error: Result::<(), core::io::error::Error>,
 }
 
 // Full name: core::result::Result::<(), core::fmt::Error>
 #[diagnostic_item("Result")]
 pub enum Result::<(), core::fmt::Error> {
-  Ok { _0: () },
-  Err { _0: core::fmt::Error },
+    Ok { _0: () },
+    Err { _0: core::fmt::Error },
 }
 
 // Full name: core::io::error::repr::Repr
 struct Repr {
-  _0: NonNull::<()>,
-  _1: PhantomData::<ErrorData::<CustomOwner>>,
+    _0: NonNull::<()>,
+    _1: PhantomData::<ErrorData::<CustomOwner>>,
 }
 
 // Full name: core::panic::panic_info::PanicInfo::<'_>
 #[lang_item(PanicInfo)]
 pub struct PanicInfo::<'_> {
-  message: &'_ Arguments::<'_>,
-  location: &'_ Location::<'_>,
-  can_unwind: bool,
-  force_no_backtrace: bool,
+    message: &'_ Arguments::<'_>,
+    location: &'_ Location::<'_>,
+    can_unwind: bool,
+    force_no_backtrace: bool,
 }
 
 // Full name: core::panic::location::Location::<'_>
 #[lang_item(PanicLocation)]
 pub struct Location::<'_> {
-  filename: NonNull::<str>,
-  line: u32,
-  col: u32,
-  _filename: PhantomData::<&'_ str>,
+    filename: NonNull::<str>,
+    line: u32,
+    col: u32,
+    _filename: PhantomData::<&'_ str>,
 }
 
 // Full name: core::io::error::ErrorData::<&'_ Custom>
 enum ErrorData::<&'_ Custom> {
-  Os { _0: i32 },
-  Simple { _0: ErrorKind },
-  SimpleMessage { _0: &'_ SimpleMessage },
-  Custom { _0: &'_ Custom },
+    Os { _0: i32 },
+    Simple { _0: ErrorKind },
+    SimpleMessage { _0: &'_ SimpleMessage },
+    Custom { _0: &'_ Custom },
 }
 
 // Full name: core::io::error::Custom
 pub struct Custom {
-  kind: ErrorKind,
-  error: NonNull::<(dyn core::error::Error)>,
-  error_drop: unsafe fn(NonNull::<(dyn core::error::Error)>),
-  outer_drop: unsafe fn(NonNull::<Custom>),
+    kind: ErrorKind,
+    error: NonNull::<(dyn core::error::Error)>,
+    error_drop: unsafe fn(NonNull::<(dyn core::error::Error)>),
+    outer_drop: unsafe fn(NonNull::<Custom>),
 }
 
 // Full name: core::io::error::ErrorKind
 #[non_exhaustive]
 #[diagnostic_item("io_errorkind")]
 pub enum ErrorKind {
-  NotFound,
-  PermissionDenied,
-  ConnectionRefused,
-  ConnectionReset,
-  HostUnreachable,
-  NetworkUnreachable,
-  ConnectionAborted,
-  NotConnected,
-  AddrInUse,
-  AddrNotAvailable,
-  NetworkDown,
-  BrokenPipe,
-  AlreadyExists,
-  WouldBlock,
-  NotADirectory,
-  IsADirectory,
-  DirectoryNotEmpty,
-  ReadOnlyFilesystem,
-  FilesystemLoop,
-  StaleNetworkFileHandle,
-  InvalidInput,
-  InvalidData,
-  TimedOut,
-  WriteZero,
-  StorageFull,
-  NotSeekable,
-  QuotaExceeded,
-  FileTooLarge,
-  ResourceBusy,
-  ExecutableFileBusy,
-  Deadlock,
-  CrossesDevices,
-  TooManyLinks,
-  InvalidFilename,
-  ArgumentListTooLong,
-  Interrupted,
-  Unsupported,
-  UnexpectedEof,
-  OutOfMemory,
-  InProgress,
-  TooManyOpenFiles,
-  InputOutputError,
-  Other,
-  Uncategorized,
+    NotFound,
+    PermissionDenied,
+    ConnectionRefused,
+    ConnectionReset,
+    HostUnreachable,
+    NetworkUnreachable,
+    ConnectionAborted,
+    NotConnected,
+    AddrInUse,
+    AddrNotAvailable,
+    NetworkDown,
+    BrokenPipe,
+    AlreadyExists,
+    WouldBlock,
+    NotADirectory,
+    IsADirectory,
+    DirectoryNotEmpty,
+    ReadOnlyFilesystem,
+    FilesystemLoop,
+    StaleNetworkFileHandle,
+    InvalidInput,
+    InvalidData,
+    TimedOut,
+    WriteZero,
+    StorageFull,
+    NotSeekable,
+    QuotaExceeded,
+    FileTooLarge,
+    ResourceBusy,
+    ExecutableFileBusy,
+    Deadlock,
+    CrossesDevices,
+    TooManyLinks,
+    InvalidFilename,
+    ArgumentListTooLong,
+    Interrupted,
+    Unsupported,
+    UnexpectedEof,
+    OutOfMemory,
+    InProgress,
+    TooManyOpenFiles,
+    InputOutputError,
+    Other,
+    Uncategorized,
 }
 
 // Full name: core::io::error::SimpleMessage
 pub struct SimpleMessage {
-  kind: ErrorKind,
-  message: &'_ str,
+    kind: ErrorKind,
+    message: &'_ str,
 }
 
 // Full name: core::ptr::non_null::NonNull::<()>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<()> {
-  pointer: *const () is !null,
+    pointer: *const () is !null,
 }
 
 // Full name: core::io::error::OsFunctions
 pub struct OsFunctions {
-  format_os_error: fn(i32, &'_ mut Formatter::<'_>) -> Result::<(), core::fmt::Error>,
-  decode_error_kind: fn(i32) -> ErrorKind,
-  is_interrupted: fn(i32) -> bool,
+    format_os_error: fn(i32, &'_ mut Formatter::<'_>) -> Result::<(), core::fmt::Error>,
+    decode_error_kind: fn(i32) -> ErrorKind,
+    is_interrupted: fn(i32) -> bool,
 }
 
 struct core::io::error::repr::{Repr}::data::{closure}::{closure} {}
@@ -334,52 +334,52 @@ struct core::io::error::repr::{Repr}::data::{closure}::{closure} {}
 // Full name: core::panic::location::Location::<'_>
 #[lang_item(PanicLocation)]
 pub struct Location::<'_> {
-  filename: NonNull::<str>,
-  line: u32,
-  col: u32,
-  _filename: PhantomData::<&'_ str>,
+    filename: NonNull::<str>,
+    line: u32,
+    col: u32,
+    _filename: PhantomData::<&'_ str>,
 }
 
 // Full name: core::panic::panic_info::PanicInfo::<'_>
 #[lang_item(PanicInfo)]
 pub struct PanicInfo::<'_> {
-  message: &'_ Arguments::<'_>,
-  location: &'_ Location::<'_>,
-  can_unwind: bool,
-  force_no_backtrace: bool,
+    message: &'_ Arguments::<'_>,
+    location: &'_ Location::<'_>,
+    can_unwind: bool,
+    force_no_backtrace: bool,
 }
 
 // Full name: core::option::Option::<ErrorKind>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<ErrorKind> {
-  None,
-  Some { _0: ErrorKind },
+    None,
+    Some { _0: ErrorKind },
 }
 
 // Full name: core::ptr::non_null::NonNull::<SimpleMessage>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<SimpleMessage> {
-  pointer: *const SimpleMessage is !null,
+    pointer: *const SimpleMessage is !null,
 }
 
 struct (_,)::<*mut Custom> {
-  _0: *mut Custom,
+    _0: *mut Custom,
 }
 
 // Full name: core::fmt::rt::Argument::<'_>
 #[lang_item(FormatArgument)]
 pub struct Argument::<'_> {
-  ty: ArgumentType::<'_>,
+    ty: ArgumentType::<'_>,
 }
 
 // Full name: core::io::error::ErrorData::<CustomOwner>
 enum ErrorData::<CustomOwner> {
-  Os { _0: i32 },
-  Simple { _0: ErrorKind },
-  SimpleMessage { _0: &'_ SimpleMessage },
-  Custom { _0: CustomOwner },
+    Os { _0: i32 },
+    Simple { _0: ErrorKind },
+    SimpleMessage { _0: &'_ SimpleMessage },
+    Custom { _0: CustomOwner },
 }
 
 // Full name: core::io::error::repr::{impl Drop for Repr}::drop::{closure}::{closure}
@@ -387,27 +387,27 @@ struct impl_Drop_for_Repr::drop::{closure}::{closure} {}
 
 // Full name: core::fmt::rt::ArgumentType::<'_>
 enum ArgumentType::<'_> {
-  Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), core::fmt::Error>, _lifetime: PhantomData::<&'_ ()> },
-  Count { _0: u16 },
+    Placeholder { value: NonNull::<()>, formatter: unsafe fn(NonNull::<()>, &'_ mut Formatter::<'_>) -> Result::<(), core::fmt::Error>, _lifetime: PhantomData::<&'_ ()> },
+    Count { _0: u16 },
 }
 
 // Full name: core::fmt::Formatter::<'_>
 #[diagnostic_item("Formatter")]
 pub struct Formatter::<'_> {
-  options: FormattingOptions,
-  buf: &'_ mut (dyn core::fmt::Write),
+    options: FormattingOptions,
+    buf: &'_ mut (dyn core::fmt::Write),
 }
 
 // Full name: core::io::error::CustomOwner
 pub struct CustomOwner {
-  _0: NonNull::<Custom>,
+    _0: NonNull::<Custom>,
 }
 
 // Full name: core::ptr::non_null::NonNull::<Custom>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Custom> {
-  pointer: *const Custom is !null,
+    pointer: *const Custom is !null,
 }
 
 pub struct core::fmt::Error {}
@@ -420,7 +420,7 @@ pub struct PhantomData::<ErrorData::<CustomOwner>> {}
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<str> {
-  pointer: *const str is !null,
+    pointer: *const str is !null,
 }
 
 // Full name: core::marker::PhantomData::<&'_ str>
@@ -431,27 +431,27 @@ pub struct PhantomData::<&'_ str> {}
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<(dyn core::error::Error)> {
-  pointer: *const (dyn core::error::Error) is !null,
+    pointer: *const (dyn core::error::Error) is !null,
 }
 
 // Full name: core::fmt::FormattingOptions
 pub struct FormattingOptions {
-  flags: u32,
-  width: u16,
-  precision: u16,
+    flags: u32,
+    width: u16,
+    precision: u16,
 }
 
 // Full name: core::mem::maybe_uninit::MaybeUninit::<[u8; 24usize]>
 #[lang_item(MaybeUninit)]
 pub union MaybeUninit::<[u8; 24usize]> {
-  uninit: (),
-  value: ManuallyDrop::<[u8; 24usize]>,
+    uninit: (),
+    value: ManuallyDrop::<[u8; 24usize]>,
 }
 
 // Full name: core::mem::manually_drop::ManuallyDrop::<[u8; 24usize]>
 #[lang_item(ManuallyDrop)]
 pub struct ManuallyDrop::<[u8; 24usize]> {
-  value: [u8; 24usize],
+    value: [u8; 24usize],
 }
 
 // Full name: anon_const_0

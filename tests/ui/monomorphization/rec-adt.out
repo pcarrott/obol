@@ -5,28 +5,28 @@ struct () {}
 
 // Full name: test_crate::LinkedList::<u8>
 pub struct LinkedList::<u8> {
-  head: Option::<NonNull::<Node::<u8>>>,
+    head: Option::<NonNull::<Node::<u8>>>,
 }
 
 // Full name: core::option::Option::<NonNull::<Node::<u8>>>
 #[lang_item(Option)]
 #[diagnostic_item("Option")]
 pub enum Option::<NonNull::<Node::<u8>>> {
-  None,
-  Some { _0: NonNull::<Node::<u8>> },
+    None,
+    Some { _0: NonNull::<Node::<u8>> },
 }
 
 // Full name: core::ptr::non_null::NonNull::<Node::<u8>>
 #[rustc_nonnull_optimization_guaranteed]
 #[lang_item(NonNull)]
 pub struct NonNull::<Node::<u8>> {
-  pointer: *const Node::<u8> is !null,
+    pointer: *const Node::<u8> is !null,
 }
 
 // Full name: test_crate::Node::<u8>
 struct Node::<u8> {
-  next: Option::<NonNull::<Node::<u8>>>,
-  element: u8,
+    next: Option::<NonNull::<Node::<u8>>>,
+    element: u8,
 }
 
 // Full name: FakeTrait

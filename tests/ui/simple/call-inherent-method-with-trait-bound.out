@@ -5,7 +5,7 @@ struct () {}
 
 // Full name: test_crate::HashMap::<()>
 pub struct HashMap::<()> {
-  _0: (),
+    _0: (),
 }
 
 // Full name: FakeTrait

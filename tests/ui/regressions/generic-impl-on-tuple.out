@@ -4,13 +4,13 @@
 struct () {}
 
 struct (_, _)::<u8, u16> {
-  _0: u8,
-  _1: u16,
+    _0: u8,
+    _1: u16,
 }
 
 struct (_, _)<T0, T1> {
-  _0: T0,
-  _1: T1,
+    _0: T0,
+    _1: T1,
 }
 
 // Full name: FakeTrait
